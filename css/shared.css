@@ -52,7 +52,7 @@
 
 .red{color: var(--red) !important; font-weight: bold;}
 .blue{color: var(--blue) !important; font-weight: bold;}
-
+.pp{color: var(--sec-3) !important; font-weight: bold;}
 /* ===== BASE ===== */
 html, body {
   height: 100%;
