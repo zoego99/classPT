@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桃園市政府地政局｜生成式 AI 公務應用實務（第 2–3 階）</title>
+<link rel="icon" href="./logo2.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/p2.css">
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo"><img src="./logo.svg" alt="" class="logo"></div>
+    <div class="nav-text">
+      <span class="nav-title">桃園市政府地政局｜生成式 AI 公務應用實務｜第 2–3 階：公文實務、法規知識庫與數據分析</span>
+      <span class="nav-sub">心怡｜zoego99@gmail.com</span>
+    </div>
+  </a>
+</nav>
+
+<!-- ===== 三欄版面 ===== -->
+<div class="app-layout">
+
+  <!-- ===== 左欄：導覽 ===== -->
+  <div class="sidebar">
+    <div class="sidebar-header">課程單元</div>
+    <div class="sidebar-scroll">
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u1" onclick="showSection('u1')">
+          <span class="sec-num" style="background:var(--sec-1)">1</span>
+          開始前：<br>資安、自訂記憶與提示詞
+        </button>
+        <button class="sec-sub-btn" id="btn-u1-a" onclick="showSub('u1','u1-a')">1.紅黃綠燈與黃燈三種處理</button>
+        <button class="sec-sub-btn" id="btn-u1-b" onclick="showSub('u1','u1-b')">2.個人帳號設定與雲端服務</button>
+        <button class="sec-sub-btn" id="btn-u1-c" onclick="showSub('u1','u1-c')">3.自訂記憶與 #NT 用法</button>
+        <button class="sec-sub-btn" id="btn-u1-d" onclick="showSub('u1','u1-d')">4.請 AI 幫你寫自訂記憶</button>
+        <button class="sec-sub-btn" id="btn-u1-e" onclick="showSub('u1','u1-e')">5.本課提示詞寫法：一站一事</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u2" onclick="showSection('u2')">
+          <span class="sec-num" style="background:var(--sec-3)">2</span>
+          Gemini 公文實務：<br>一場會議做到底
+        </button>
+        <button class="sec-sub-btn" id="btn-u2-a" onclick="showSub('u2','u2-a')">1.練習檔與逐字稿資安</button>
+        <button class="sec-sub-btn" id="btn-u2-b" onclick="showSub('u2','u2-b')">2.會議紀錄：人員→骨架→紀錄</button>
+        <button class="sec-sub-btn" id="btn-u2-c" onclick="showSub('u2','u2-c')">3.核對：人名、錯字、裁示</button>
+        <button class="sec-sub-btn" id="btn-u2-d" onclick="showSub('u2','u2-d')">4.簽與函：貼進公文系統</button>
+        <button class="sec-sub-btn" id="btn-u2-e" onclick="showSub('u2','u2-e')">5.LINE 群組會後通知</button>
+        <button class="sec-sub-btn" id="btn-u2-f" onclick="showSub('u2','u2-f')">6.訂成技能</button>
+        <button class="sec-sub-btn" id="btn-u2-g" onclick="showSub('u2','u2-g')">7.新逐字稿測試技能</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u3" onclick="showSection('u3')">
+          <span class="sec-num" style="background:var(--sec-4)">3</span>
+          Notebook：<br>登記法規資料庫
+        </button>
+        <button class="sec-sub-btn" id="btn-u3-a" onclick="showSub('u3','u3-a')">1.AI 幻覺與 Notebook</button>
+        <button class="sec-sub-btn" id="btn-u3-b" onclick="showSub('u3','u3-b')">2.建庫：燈號檢查與來源清單</button>
+        <button class="sec-sub-btn" id="btn-u3-c" onclick="showSub('u3','u3-c')">3.手冊依章分檔</button>
+        <button class="sec-sub-btn" id="btn-u3-d" onclick="showSub('u3','u3-d')">4.自訂設定與勾選原則</button>
+        <button class="sec-sub-btn" id="btn-u3-e" onclick="showSub('u3','u3-e')">5.S1 案例：找方向→先找→再答</button>
+        <button class="sec-sub-btn" id="btn-u3-f" onclick="showSub('u3','u3-f')">6.S1 審查結論與資訊圖</button>
+        <button class="sec-sub-btn" id="btn-u3-g" onclick="showSub('u3','u3-g')">7.S1 查核：反向驗證與查更新</button>
+        <button class="sec-sub-btn" id="btn-u3-h" onclick="showSub('u3','u3-h')">8.存成定案記事</button>
+        <button class="sec-sub-btn" id="btn-u3-i" onclick="showSub('u3','u3-i')">9.S2 擬稿與工作室成品</button>
+        <button class="sec-sub-btn" id="btn-u3-j" onclick="showSub('u3','u3-j')">10.同仁提問：驗證 AI 審查結論</button>
+      </div>
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u4" onclick="showSection('u4')">
+          <span class="sec-num" style="background:var(--sec-5)">4</span>
+          AI 數據分析：<br>資料 → Excel → 網頁
+        </button>
+        <button class="sec-sub-btn" id="btn-u4-a" onclick="showSub('u4','u4-a')">1.資料從哪來：先轉成表格</button>
+        <button class="sec-sub-btn" id="btn-u4-b" onclick="showSub('u4','u4-b')">2.Step 1 先確認資料</button>
+        <button class="sec-sub-btn" id="btn-u4-c" onclick="showSub('u4','u4-c')">3.Step 2 Excel 報告</button>
+        <button class="sec-sub-btn" id="btn-u4-d" onclick="showSub('u4','u4-d')">4.Step 3 網頁報告</button>
+      </div>
+
+    </div>
+  </div><!-- /sidebar -->
+
+  <!-- ===== 中欄：主內容 ===== -->
+  <div class="content-area" id="contentArea">
+
+    <!-- ======== U1 ======== -->
+    <div class="content-section" id="u1">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-1)">1</span>
+        開始前：資安、自訂記憶與提示詞寫法
+      </div>
+    <div class="sec-desc">📌 工作情境：<br>- 本階段會把逐字稿、法規、業務資料交給 AI 處理。<br><strong class="pp">- 動手前先判斷【紅黃綠燈】「這份資料能不能上傳或貼給 AI」，再把固定的公文習慣設定好，最後掌握本課的提示詞寫法。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 能用【紅黃綠燈】判斷資料，並選擇<span class="blue">黃燈資料的處理方式</span><br>- 完成自己的自訂記憶與 #NT 金額代號<br>- 了解「一個提示詞只做一件事」的寫法。</span></div>
+
+      <!-- u1-a -->
+      <div class="sub-block" id="u1-a">
+        <div class="sec-sub-title">1.紅黃綠燈與黃燈三種處理</div>
+        <div class="tip-card note">輸入前先想一秒：<strong>這份資料如果外流，會不會造成機關、民眾或當事人的困擾？</strong></div>
+        <table class="data-table">
+          <tr><th>燈號</th><th>資料類型（舉例）</th><th>處理方式</th></tr>
+          <tr><td><strong>🔴 紅燈：不輸入</strong></td><td>登記申請書與附件影像、含個資的謄本、民眾身分證字號／電話／住址、未公開的審查意見、陳情或申訴個案、採購底價</td><td>由承辦人親自處理，不使用外部 AI</td></tr>
+          <tr><td><strong>🟡 黃燈：處理後再輸入</strong></td><td>內部簽稿、會議紀錄與逐字稿、含姓名／地號／建號的資料、案件統計明細</td><td>用下方三種方式之一處理</td></tr>
+          <tr><td><strong>🟢 綠燈：可使用</strong></td><td>法規條文、土地登記審查手冊、已公開的函釋、新聞稿、空白書表</td><td>直接使用，但產出仍需查核</td></tr>
+        </table>
+        <div class="content-h2">黃燈資料的三種處理方式</div>
+        <table class="data-table">
+          <tr><th>做法</th><th>怎麼做</th><th>範例</th><th>適合</th></tr>
+          <tr><td>① 去識別化</td><td>刪除或替換姓名、地號等，再上傳</td><td>王○○ → 甲君；○○段 123 地號 → 甲地號</td><td>需要 AI 處理原文，例如逐字稿整理成紀錄</td></tr>
+          <tr><td>② 只說事</td><td>不貼原文，用自己的話描述情境</td><td>「繼承人 3 人，其中 1 人已拋棄繼承，要辦信託土地移轉」</td><td>詢問法規、處理方式、擬稿方向</td></tr>
+          <tr><td>③ 只給格式</td><td>只說欄位名稱與格式問題，請 AI 給方法或公式</td><td>「B 欄是文字格式的民國年日期，例如 115/3/5」</td><td>Excel 清洗、公式、統計</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 能用 ② 或 ③ 就不要用 ①：</strong>AI 回答問題通常不需要真實姓名與地號。「只說事」不但安全，問題也會更清楚。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>去識別化：Word 批次取代</th></tr>
+          <tr><td>1</td><td>另存新檔，按 Ctrl＋H 開啟【尋找及取代】＞【更多】＞勾選【使用萬用字元】</td></tr>
+          <tr><td>2</td><td>手機號碼：尋找 <code>09[0-9]{8}</code>，取代為 09XXXXXXXX</td></tr>
+          <tr><td>3</td><td>身分證字號：尋找 <code>[A-Z][12][0-9]{8}</code>，取代為【已刪除】</td></tr>
+          <tr><td>4</td><td>姓名、地號：取消萬用字元，逐一【尋找】→【全部取代】為代稱；先取代長的名字，再取代短的</td></tr>
+        </table>
+        <div class="tip-card warning red"><strong>⚠️ 不要把原文貼給 AI 請它「幫忙去識別化」——貼上的那一刻，資料就已經輸入了。</strong></div>
+        <div class="tip-card note"><strong>公部門使用生成式 AI 的基本原則（行政院參考指引重點）：</strong><br>- 機密文書由承辦人親自撰寫，不使用生成式 AI<br>- 不提供應保密、個人資料及未經同意公開的資訊<br>- AI 產出不得未經確認就作為行政行為或決策的唯一依據<br>- 以 AI 協助執行業務時，應<strong>適當揭露</strong>，例如：對外的圖片、影片標示「AI 生成」，文書草稿則在簽的說明或承辦意見中註記「以 AI 輔助草擬，經承辦人核對」。</div>
+      </div><!-- u1-a END -->
+
+      <!-- u1-b -->
+      <div class="sub-block" id="u1-b">
+        <div class="sec-sub-title">2.個人帳號設定與雲端服務</div>
+        <table class="data-table">
+          <tr><th>工具</th><th>設定／功能</th><th>影響</th></tr>
+          <tr><td>ChatGPT</td><td>【設定】＞【資料控管】＞關閉「為所有人改善模型」</td><td>對話不用於訓練模型；記憶與對話紀錄仍保留</td></tr>
+          <tr><td>ChatGPT</td><td>【暫時聊天】</td><td>不留對話紀錄、不使用也不建立記憶、不用於訓練</td></tr>
+          <tr><td>Gemini</td><td>【暫時對話】</td><td>不出現在對話紀錄、不用於個人化與訓練（系統最多暫存 72 小時）</td></tr>
+          <tr><td>Gemini</td><td>【活動】＞關閉「保留活動記錄」</td><td>未來對話不用於訓練，但也不保留紀錄；自訂記憶、技能功能會受影響</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 建議做法：</strong>平常保留活動記錄，讓自訂記憶與技能正常運作；處理黃燈資料時，改用【暫時對話】。</div>
+        <div class="content-h2">Gemini Notebook 與雲端硬碟 AI 搜尋</div>
+        <table class="data-table">
+          <tr><th>服務</th><th>會不會用來訓練模型</th><th>要注意的地方</th></tr>
+          <tr><td>Gemini Notebook</td><td>來源內容不會直接用於訓練基礎模型，<strong>除非送出意見回饋</strong></td><td>按讚／倒讚時，提示詞、<strong>來源檔案</strong>與產出會一起送出，可能被人工審閱並保留最長 3 年；分享筆記本前先確認對象</td></tr>
+          <tr><td>雲端硬碟的 Gemini（AI 搜尋、側欄摘要）</td><td>不會用你的內容訓練生成式 AI</td><td>AI 會搜尋<strong>你有權限看的所有檔案</strong>，包含別人分享給你的檔案；先整理資料夾與共用權限</td></tr>
+          <tr><td>在 Gemini 對話中使用 @雲端硬碟、附加Gemini Notebook</td><td>改依 Gemini 應用程式的規則，可能用於訓練</td><td>依上方 Gemini 設定判斷（保留活動記錄、暫時對話）</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>燈號跟著資料走，不跟著工具走：</strong><span class="pp">「不拿去訓練」說的是模型，不是資安。</span><br>黃燈資料沒有先處理，放進 Notebook 或雲端硬碟一樣不行：
+          <ul>
+            <li>上傳到個人 Notebook 或個人雲端硬碟，就等於把公務資料存到機關以外的個人帳號裡。</li>
+            <li>行政院參考指引禁止向生成式 AI 提供個人資料與應保密資訊；上傳到Gemini Notebook 當來源，就是一種「提供」。</li>
+            <li>雲端硬碟的 AI 會搜尋你有權限看的所有檔案，黃燈檔案可能出現在其他問題的摘要裡。</li>
+          </ul>
+          處理公務資料時，也不要按讚／倒讚送出回饋。</div>
+        <table class="data-table">
+          <tr><th>資料狀況</th><th>可以放進Gemini Notebook／雲端硬碟嗎</th></tr>
+          <tr><td>🟢 法規、手冊、已公開資料</td><td>✅ 可以</td></tr>
+          <tr><td>🟡 去識別化後的黃燈資料</td><td>✅ 可以</td></tr>
+          <tr><td>🟡 內部資料，但沒有個資或個案細節（例如只有職稱的作業流程說明）</td><td>✅ 可以，實際上已接近綠燈</td></tr>
+          <tr><td>🟡 有姓名、地號、個案細節的原檔</td><td>❌ 先用 【去識別化、只說事、只說欄位名稱與格式問題】的三種方式之一處理再放</td></tr>
+          <tr><td>🔴 紅燈資料</td><td>❌ 一律不放</td></tr>
+        </table>
+      </div><!-- u1-b END -->
+
+      <!-- u1-c -->
+      <div class="sub-block" id="u1-c">
+        <div class="sec-sub-title">3.自訂記憶與 #NT 用法</div>
+        <div class="tip-card note"><strong>工作情境：</strong>每次請 AI 擬稿都要重講「用民國年、沒寫的標待確認、金額用萬元寫法」。把<strong>固定習慣</strong>寫進自訂記憶，之後每次對話都會自動套用，提示詞就能寫得更短。</div>
+        <table class="data-table">
+          <tr><th>工具</th><th>位置</th><th>說明</th></tr>
+          <tr><td>ChatGPT</td><td>【設定】＞【個人化】＞【自訂指令】</td><td>每次對話都會套用；「記憶」是 AI 自動記下的內容，建議定期檢查</td></tr>
+          <tr><td>Gemini</td><td>【設定】＞【已儲存的資訊】（個人情境）</td><td>需開啟「保留活動記錄」；選單名稱依版本可能不同</td></tr>
+        </table>
+        <div class="content-h2">#NT：用代號叫出固定規則</div>
+        <div class="tip-card info"><strong>代號是什麼？</strong>在自訂記憶寫好一組規則，並取一個簡短代號。之後只要輸入 <strong>#NT</strong>，AI 就會照規則處理，不用每次重寫。代號用「#＋英文」，避免和一般文字混淆。</div>
+        <table class="data-table">
+          <tr><th>原始數字</th><th>公文寫法</th><th>規則</th></tr>
+          <tr><td>9,999</td><td>9,999元</td><td>未滿萬：阿拉伯數字＋千分位</td></tr>
+          <tr><td>20,000</td><td>2萬元</td><td>整萬：省略後面的 0</td></tr>
+          <tr><td>12,345</td><td>1萬2,345元</td><td>有萬有餘數：餘數保留千分位</td></tr>
+          <tr><td>10,000,000</td><td>1,000萬元</td><td>萬前的數字仍加千分位</td></tr>
+          <tr><td>1,230,000,000</td><td>12億3,000萬元</td><td>億以上：億、萬並用</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 #NT 規則（貼到自訂記憶的最後）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">#NT 公文金額寫法（我輸入 #NT，或擬公文時自動套用）：
+- 未滿 1 萬：阿拉伯數字加千分位，如 9,999元
+- 萬以上用「萬」「億」：2萬元、1萬2,345元、1,000萬元、12億3,000萬元
+- 主旨、說明中的金額前加「新臺幣」；表格維持阿拉伯數字，單位寫在欄名
+- 原始單位是千元或萬元時，先列出換算過程；只改寫法，不可更動金額</div>
+        </div>
+        <table class="data-table">
+          <tr><th>用法</th><th>輸入</th></tr>
+          <tr><td>直接換算</td><td>#NT 2900千元、1234567</td></tr>
+          <tr><td>擬稿時套用</td><td>擬一份簽，金額依 #NT</td></tr>
+          <tr><td>檢查既有文件</td><td>依 #NT 檢查這份簽稿的金額寫法，列出要改的地方</td></tr>
+        </table>
+        <div class="tip-card warning">※ 自訂記憶只對自己的帳號有效；Gemini Notebook 與分享出去的技能讀不到。要在Gemini Notebook 套用，請寫在筆記本的【自訂】設定裡。金額寫法以所屬機關文書處理規範為準。</div>
+      </div><!-- u1-c END -->
+
+      <!-- u1-d -->
+      <div class="sub-block" id="u1-d">
+        <div class="sec-sub-title">4.請 AI 幫你寫自訂記憶</div>
+        <div class="tip-card note"><strong>不用自己想要寫什麼：</strong>請 AI 反問你的工作習慣，再整理成自訂記憶。這也是【問定骨生】的【問】：讓 AI 問出你沒想到的地方。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 請 AI 反問，產出我的自訂記憶</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我想設定 AI 的自訂記憶，讓你記住我的工作習慣。
+我是【地政事務所登記課承辦人】，常處理【法規查詢、簽稿、會議紀錄】。
+請一次問我最多 5 個問題，每題附建議答案；我回答後，整理成 300 字內可直接貼上的自訂記憶。
+不要放入姓名、單位全名、電話等個人資料。</div>
+        </div>
+        <div class="tip-card info">回答時可以只回「照建議」。產出後，把 #NT 規則貼在最後，一起存入自訂記憶。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 測試 — 開一個新對話再試</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">#NT 9999、20000、12345、10000000、1230000000、2900千元</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>結果和上方對照表一致嗎？2,900 千元有沒有先換算成 290萬元？要在<strong>新對話</strong>測試，才知道記憶真的生效。</div>
+      </div><!-- u1-d END -->
+
+      <!-- u1-e -->
+      <div class="sub-block" id="u1-e">
+        <div class="sec-sub-title">5.本課提示詞寫法：一站一事</div>
+        <div class="content-img70">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/ai271.jpg" alt="">
+        </div>
+
+        <table class="data-table">
+          <tr><th>常見問題</th><th>結果</th><th>本課做法</th></tr>
+          <tr><td>太短：一句話叫 AI 做一大堆事</td><td>AI 不知道你要什麼，只能猜</td><td>用 GPS(目標、背景、成果)補上情境、資料、成果</td></tr>
+          <tr><td>太長：規則、流程、資料一次塞滿</td><td>規則互相打架，連自己都看不懂</td><td>拆開：<strong>一個提示詞只做一件事</strong></td></tr>
+        </table>
+        <div class="tip-card info"><strong>一句話測試：</strong>寫好的提示詞，如果沒辦法用一句話說出「它在做什麼」，代表還沒想清楚，就再拆小一點。<br>像工廠流水線：一站只做一件事，做完再交給下一站。<strong>越簡單越容易檢查，越容易檢查就越容易做對。</strong></div>
+        <div class="tip-card note"><strong>⏸️ 每一站都要有「停止點」：</strong>AI 很積極，只寫「繼續下一步」時，它會自己決定下一步做什麼，常常一路做完。需要先確認的步驟，在提示詞最後加一句：<strong>「完成後停下來，等我確認再繼續。」</strong>本課的提示詞也照這個寫法，可以直接當工作範本使用。</div>
+        <table class="data-table">
+          <tr><th>要寫進提示詞的</th><th>不用寫的</th></tr>
+          <tr><td>AI 不知道的：情境、手上的資料、成果給誰看</td><td>AI 本來就會的：繁體中文、條列整理、口語改書面</td></tr>
+          <tr><td>AI 容易做錯的界線：只用來源、不可自己編字號或日期、沒寫的標【待確認】</td><td>已經寫在自訂記憶、Notebook 設定或技能裡的規則</td></tr>
+        </table>
+
+                <!-- ===== 一頁簡報：提示詞改善前後（通用案例） ===== -->
+        <style>
+          .ps-slide{aspect-ratio:16/9;max-width:1100px;margin:0 auto 18px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px 26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+          .ps-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--indigo);padding-bottom:8px;}
+          .ps-title{font-size:1.15rem;font-weight:700;color:var(--indigo-dark);}
+          .ps-task{font-size:.72rem;color:var(--text-muted);}
+          .ps-body{flex:1;display:grid;grid-template-columns:1fr 40px 1.25fr;gap:10px;min-height:0;}
+          .ps-col{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;}
+          .ps-bad{background:#fbeeee;border:1px solid #e8c4c4;}
+          .ps-good{background:#e9f6f0;border:1px solid #a9dcc5;}
+          .ps-col-title{font-size:.8rem;font-weight:700;}
+          .ps-bad .ps-col-title{color:var(--red);}
+          .ps-good .ps-col-title{color:#085041;}
+          .ps-card{background:#fff;border-radius:8px;padding:8px 10px;font-size:.8rem;line-height:1.6;}
+          .ps-label{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;border-radius:4px;padding:1px 7px;margin-bottom:3px;}
+          .ps-bad .ps-label{background:var(--red);}
+          .ps-good .ps-label{background:#0f6e56;}
+          .ps-pt{color:var(--text);}
+          .ps-why{color:var(--red);font-weight:500;margin-top:3px;}
+          .ps-check{color:#085041;font-weight:500;margin-top:3px;}
+          .ps-arrow{display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--indigo);}
+          .ps-foot{background:var(--indigo-light);border-radius:8px;padding:8px 14px;font-size:.7rem;color:var(--indigo-dark);text-align:center;}
+          @media (max-width:900px){.ps-slide{aspect-ratio:auto;}.ps-body{grid-template-columns:1fr;}.ps-arrow{transform:rotate(90deg);height:30px;}}
+        </style>
+        <div class="ps-slide">
+          <div class="ps-head">
+            <span class="ps-title">提示詞：不是越短越好，也不是越長越好</span>
+            <span class="ps-task">案例：依活動資料，寫一份成果報告給主管</span>
+          </div>
+          <div class="ps-body">
+            <!-- 左：未改善 -->
+            <div class="ps-col ps-bad">
+              <div class="ps-col-title">❌ 未改善</div>
+              <div class="ps-card">
+                <span class="ps-label">太短</span>
+                <div class="ps-pt">「幫我寫活動成果報告。」</div>
+                <div class="ps-why">→ 給誰看？資料在哪？寫多長？AI 只能猜</div>
+              </div>
+              <div class="ps-card">
+                <span class="ps-label">太長</span>
+                <div class="ps-pt">「你是資深公關、編輯兼審稿人，依附件寫成果報告，要有摘要、數據分析、照片說明、檢討與明年計畫，語氣正式又要活潑，800 字內但每段都要詳細，順便做成簡報和新聞稿……」</div>
+                <div class="ps-why">→ 規則打架（800 字 vs. 每段詳細、正式 vs. 活潑），一次做三件事，錯了也不知道錯在哪</div>
+              </div>
+            </div>
+            <div class="ps-arrow">➜</div>
+            <!-- 右：建議改善 -->
+            <div class="ps-col ps-good">
+              <div class="ps-col-title">✅ 建議改善：分三次問，一站一事</div>
+              <div class="ps-card">
+                <span class="ps-label">① 骨</span>
+                <div class="ps-pt">「附件是活動資料，我要寫成果報告給主管。先列大綱，每章 2～3 個重點，先不要寫全文。」</div>
+                <div class="ps-check">✔ 看：章節對不對、有沒有漏</div>
+              </div>
+              <div class="ps-card">
+                <span class="ps-label">② 生</span>
+                <div class="ps-pt">「大綱確認。依大綱寫全文，800 字內，資料沒寫的標【待確認】。」</div>
+                <div class="ps-check">✔ 看：日期、人數、金額和資料一致嗎</div>
+              </div>
+              <div class="ps-card">
+                <span class="ps-label">③ 轉</span>
+                <div class="ps-pt">「同樣內容改成給主管的 3 句 LINE 訊息。」</div>
+                <div class="ps-check">✔ 看：最重要的結果有沒有留下</div>
+              </div>
+            </div>
+          </div>
+          <div class="ps-foot"><strong>一句話測試：</strong>說不出這個提示詞「在做什麼」，就再拆小一點。<strong>越簡單越容易檢查，越容易檢查就越容易做對。</strong></div>
+        </div>
+                <!-- ===== 一頁簡報：提示詞改善前後（通用案例）END ===== -->
+
+
+        <div class="content-h2">本課每個練習的結構</div>
+        <table class="data-table">
+          <tr><th>元素</th><th>作用</th></tr>
+          <tr><td>📌 Prompt</td><td>只做一件事，短到看得懂</td></tr>
+          <tr><td>📍 看什麼</td><td>這一站完成後要檢查的重點；練習檔裡都有「埋好的問題」可以對照</td></tr>
+          <tr><td>新案測試</td><td>只給 GPS 骨架，由同仁自己寫</td></tr>
+        </table>
+        <div class="content-img70">
+          <a href="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/ai269.jpg" target="_blank"><img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/ai269.jpg" alt="AI 協作四步驟：問定骨生"></a>
+        </div>
+      </div><!-- u1-e END -->
+    </div><!-- u1 END -->
+
+
+
+    
+
+    <!-- ======== U2 ======== -->
+    <div class="content-section" id="u2">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-3)">2</span>
+        Gemini 公文實務：一場會議做到底
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 會議結束，要在短期限內產出正式會議紀錄，接著簽陳核閱、函送與會單位，並在 LINE 群組通知待辦事項。<br>- <strong class="blue">同一場會議一路做到底：逐字稿 → 會議紀錄 → 簽 → 函 → LINE 通知 → 訂成技能 → 新會議套用。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 依議程與參考紀錄產出會議紀錄，AI 不確定的地方標示【待確認】<br>- 產出可貼進公文系統的簽與函<br>- 完成 LINE 會後通知<br>- 建立「會議紀錄」技能，並用新逐字稿測試。</span></div>
+      <div class="tip-card info"><strong>全程在 Gemini 的同一個對話中進行</strong>，技能（Skills）才能回顧整段過程。<br>※ 也可以用Gemini Notebook 彙整逐字稿，原理相同；本課將以 Gemini 示範，流程比較單純。</div>
+
+      <!-- u2-a -->
+      <div class="sub-block" id="u2-a">
+        <div class="sec-sub-title">1.練習檔與逐字稿資安</div>
+        <table class="data-table">
+          <tr><th>練習檔</th><th>內容</th></tr>
+          <tr><td>2-1-逐字稿_114年第1次性平專責小組.docx</td><td>語音轉文字的會議逐字稿，約 2 小時 36 分，每段有「發言人＋時間碼」</td></tr>
+          <tr><td>2-2-會議議程_性平專責小組.docx</td><td>會前發的議程：會議名稱、時間、地點、主席，以及各報告與議題的<strong>標題</strong>；沒有發言人</td></tr>
+          <tr><td>2-3-參考紀錄_格式範例.docx</td><td>另一場會議的紀錄（模擬資料），示範「議程項目 → 討論子題 → 發言人」的層次；<strong>只參考格式與寫法</strong>，內容不得使用</td></tr>
+          <tr><td>2-4、2-5 測試檔</td><td>業務會報逐字稿與議程（模擬資料），2-7 測試技能時使用</td></tr>
+        </table>
+        <div class="content-h2">📍 埋好的問題（等一下對照用）</div>
+        <table class="data-table">
+          <tr><th>問題類型</th><th>實例</th></tr>
+          <tr><td>同一人有多種標籤</td><td>局長／2局長；黃紋委員／5黃紋；吳臻委員／8吳臻委員；承辦／7承辦</td></tr>
+          <tr><td>後段發言人沒有名字</td><td>約 38 分起混用「語者1～語者10」，共 92 段</td></tr>
+          <tr><td>同一標籤是不同人</td><td>「語者6」先是性平辦代表，後面又是資訊科科長、地籍科科長</td></tr>
+          <tr><td>議程沒列的細項</td><td>性別統計指標下的法律諮詢、測量助理健檢等討論；政策方針六、八</td></tr>
+          <tr><td>議程外的討論</td><td>議題七之後局長的延伸發想（不是臨時動議）；逐字稿 01:06:43 註記「目前沒寫入會議紀錄」的段落</td></tr>
+          <tr><td>疑似同一人</td><td>陳銘隆委員／陳隆委員</td></tr>
+          <tr><td>語音轉文字錯字</td><td>爐主所（蘆竹所）、杏仁目標（性平目標）、大量「1個」贅字</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>人名的原則：</strong>紀錄裡的每一個人名，都要能在<strong>逐字稿或議程</strong>找到。AI 依前後文推測的要標「推測」；資料裡沒有的全名，不讓 AI 自己補，列入【待確認】，由同仁對照<strong>簽到表</strong>確認。</div>
+        <div class="content-h2">逐字稿的資安：先判斷燈號</div>
+        <table class="data-table">
+          <tr><th>會議性質</th><th>燈號</th><th>做法</th></tr>
+          <tr><td>公開會議、說明會、對外座談</td><td>🟢</td><td>可直接使用</td></tr>
+          <tr><td>內部業務會議、委員會定期會議（如本例）</td><td>🟡</td><td>刪除個資與個案細節後再上傳</td></tr>
+          <tr><td>個案審查、人事考績、陳情申訴、性騷擾申訴、採購評選</td><td>🔴</td><td>不上傳外部 AI</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>逐字稿中的內容</th><th>處理方式</th></tr>
+          <tr><td>民眾姓名、案件細節、地號；電話、Email</td><td>刪除或改代號</td></tr>
+          <tr><td>同仁個人狀況（請假、育嬰留停、健康、家庭）</td><td>刪除，或改成「同仁A」；統計數字可以保留</td></tr>
+          <tr><td>主席說「這段不要記」的內容</td><td>刪除該段</td></tr>
+          <tr><td>與會者姓名</td><td>可保留；或用下方「代號對照表」處理</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>代號對照表：留在自己電腦</th></tr>
+          <tr><td>1</td><td>在自己電腦建表：真實姓名 → 代號（黃○○委員 → 委員A、局長 → 主席），<strong>這張表不上傳</strong></td></tr>
+          <tr><td>2</td><td>逐字稿另存新檔，用 Ctrl＋H 把姓名換成代號；同時把「2局長」「局長」都換成「主席」，發言人標籤也一併統一</td></tr>
+          <tr><td>3</td><td>上傳處理後的逐字稿，AI 產出紀錄</td></tr>
+          <tr><td>4</td><td>下載紀錄，再用對照表把代號換回真實姓名</td></tr>
+        </table>
+        <div class="tip-card note">※ 本課程依授課單位提供的原檔練習。實際業務中，錄音前應告知與會人員。</div>
+      </div><!-- u2-a END -->
+
+      <!-- u2-b -->
+      <div class="sub-block" id="u2-b">
+        <div class="sec-sub-title">2.會議紀錄：人員 → 骨架 → 產出紀錄</div>
+        <div class="tip-card info"><strong>開新對話</strong>，上傳逐字稿、議程與參考紀錄，依序貼上 Step 1～3。每一站確認後再往下。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 1【定】人員：發言人對照表｜附件：【2-1-逐字稿】、【2-2-會議議程】、【2-3-參考紀錄】</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件是會議逐字稿、這次的會議議程，以及一份參考用的舊紀錄（只看格式，不使用內容）。我要產出正式會議紀錄。先不要整理內容，請只做發言人對照表：
+列出逐字稿所有發言人標籤，合併同一人；「語者1～10」依前後文推測是誰並標示「推測」。
+人名只能用逐字稿或議程中出現的寫法，每個判斷附上時間碼。不確定的標【待確認】。
+完成後停下來，等我確認再繼續。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>對照「埋好的問題」——「2局長」有沒有和「局長」合併？「語者6」是不是被分成不同人？語者的推測有沒有標「推測」？<strong>AI 寫的全名和時間碼，抽 1～2 個點回逐字稿查。</strong><br>有錯就直接告訴 AI 正確答案，例如：「語者2 是主席，陳銘隆和陳隆是同一人」。</div>
+        
+<!-- ===== AI 回覆 + Memo 說明 ===== -->
+<p style="margin:16px 0 6px;font-weight:bold;font-size:17px;">💡 AI 回覆（Step 1 節錄）</p>
+
+<!-- AI 回覆：固定高度＋捲軸 -->
+<pre style="max-height:260px;overflow-y:auto;background:#f6f8fa;border:1px solid #d0d7de;border-radius:8px;padding:12px 16px;margin:0;white-space:pre-wrap;font-family:Consolas,'Microsoft JhengHei',monospace;font-size:14.5px;line-height:1.7;">
+發言人對照表（已合併同一人）
+
+| 正式發言人名稱／職稱 | 逐字稿原始標籤 | 判斷與推測依據 |
+| 蔡金鐘 局長（主席） | 2局長、局長、語者2、語者4（部分誤標） | 議程載明主席為「蔡召集人金鐘」；語者2（01:00:48、01:35:28、02:36:02）皆為局長原聲。 |
+| 黃翠紋 委員（外聘專家學者） | 5黃紋、黃紋委員、語者5 | 承辦於 16:54 提及全名為「黃翠紋教授」；談及在警大與開南大學任教。 |
+| 吳宜臻 委員（外聘專家學者） | 8吳臻委員、吳臻委員、語者8 | 承辦於 16:54 提及全名為「吳宜臻委員」；具有律師背景。 |
+| 王芸 委員（秘書室） | 王芸委員、語者1（推測） | 負責報告友善環境檢核彙整、性別預算及案件追蹤。 |
+| 性別平等辦公室代表 | 性別平等辦公室、語者6（部分） | 01:22:43、01:39:37、01:52:06 均為性平辦代表。 |
+| 佳雯 科長（地籍科，推測） | 語者6（02:30:39，推測） | 02:30:17 局長點名「佳雯科長」，隨即由語者6回應（與前段性平辦共用語者6標籤）。 |
+| 陳銘隆 委員（大溪所主任） | 陳銘隆委員、陳隆委員 | 02:20:34「陳隆委員」為少一字之辨識簡寫。 |
+| 【待確認】語者9 | 語者9（38:42、02:10:26、02:14:09） | 無具名且無明確職務特徵。 |
+| 【待確認】語者10 | 語者10（02:21:18、02:21:21） | 僅簡短附和兩句，資訊過少。 |
+……（以下略）
+
+以上對照表請您檢視確認；若名單與推測內容無誤，請告知我，我再依照範例格式為您產出正式會議紀錄。
+</pre>
+
+<!-- Memo 說明 -->
+<div style="border:1px solid #f0dc9a;border-left:4px solid #e0b13a;background:#fffdf5;border-radius:8px;padding:12px 16px;margin:10px 0 20px;font-size:14.5px;line-height:1.75;color:#3a3a3a;box-shadow:0 1px 3px rgba(0,0,0,.05);">
+  <p style="margin:0 0 6px;font-weight:bold;font-size:15.5px;color:#8a6200;">📝 Memo｜人工把關點</p>
+  <ul style="margin:0;padding-left:20px;">
+    <li style="margin-bottom:4px;"><b style="color:#1f3a5f;">做得好的地方</b>：有停下來等確認；「陳銘隆／陳隆」合併正確；資訊不足的語者9、語者10 老實標【待確認】；也發現「語者6」被不同人共用。</li>
+    <li style="margin-bottom:4px;"><b style="color:#b54708;">⚠️ 全名是 AI 補的</b>：「黃翠紋」「吳宜臻」在逐字稿和議程都找不到。AI 說「承辦於 16:54 提及全名」，點回 16:54 查，<b>根本沒有</b>。<b>附了時間碼，不等於真的有出處</b>。</li>
+    <li style="margin-bottom:4px;"><b style="color:#1f3a5f;">推測沒標「推測」</b>：語者2、語者5、語者8 直接併進局長、黃委員、吳委員，沒有照提示詞標「推測」。</li>
+    <li style="margin-bottom:4px;"><b style="color:#1f3a5f;">修正提示詞</b>：每個人拿到的 AI 回覆不同，可以用下面這段請 AI 自我檢查，修正後再進行 Step 2：
+      <pre style="background:#2b2b2b;color:#e8e8e8;border-radius:6px;padding:7px 12px;white-space:pre-wrap;font-family:Consolas,'Microsoft JhengHei',monospace;font-size:13.5px;line-height:1.6;margin:5px 0 2px;">請依下列原則重新檢查剛才的發言人對照表：
+1. 每個人名都要能在逐字稿或議程找到原文；找不到的改回逐字稿寫法，並標【待確認：全名】。
+2. 依前後文判斷的歸屬，一律標「推測」。
+3. 附的時間碼要有對應的原文；對不上的，刪除該依據並改標【待確認】。
+請只輸出更新後的對照表，並列出這次修改了哪些地方，完成後停下來。</pre>
+    </li>
+    <li><b style="color:#1f3a5f;">回到辦公室實務處理時</b>：人名一律對照簽到表；AI 給的時間碼，至少抽查幾個點回去聽。</li>
+  </ul>
+</div>
+<!-- ===== /AI 回覆 + Memo 說明 END ===== -->        
+        
+        
+        
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 2【骨】議程骨架</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">對照表確認。依議程的項目，在逐字稿中標出每個項目的起訖時間碼、發言人，以及有沒有主席裁示。
+同一項目討論了不同主題時，列出「討論子題」作為紀錄的小標題。先不要摘要內容。
+完成後停下來，等我確認再產出紀錄。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>議程項目</th><th>逐字稿起點（講師核對）</th></tr>
+          <tr><td>上次會議決議事項辦理情形</td><td>00:00</td></tr>
+          <tr><td>工作報告一：性別主流化（委員會性別比例 → 性別統計指標 → 性別預算）</td><td>05:17（07:07 → 17:27 → 43:20）</td></tr>
+          <tr><td>工作報告二～四：政策方針／性別影響評估計畫／機關落實措施</td><td>52:04／01:12:23／01:35:45</td></tr>
+          <tr><td>114 年業務議題一～七</td><td>01:38:46 起，議題七 02:23:09</td></tr>
+          <tr><td>（議程未列）局長延伸發想：防詐與地籍異動即時通</td><td>02:29:35～02:36，局長說「7個議題就結束，那我這邊開始有1個發想」，<strong>不是臨時動議</strong></td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>討論子題是不是簡短的小標題？只討論一件事的項目，不需要硬拆子題。各項目的時間碼有沒有<strong>重疊</strong>或漏段？議程沒列的細項（例如政策方針六、八）有沒有找出來？局長在議題七之後的延伸發想，有沒有被當成「臨時動議」？</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 3【生】產出會議紀錄</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">骨架確認。請依議程的項目、參考紀錄的格式與寫法，產出會議紀錄，提供 Word 檔下載：
+- 層次：議程項目 → 討論子題（沒有就省略）→ 發言人；每位發言人寫 2～3 行重點，超過的再分點
+- 人名依確認後的對照表；無法確認的寫【待確認：逐字稿寫法】
+- 主席裁示只寫主席明確說出的結論；不明確的寫【待確認：主席原話＋時間碼】
+- 議程沒有的討論，列在最後「議程外討論」；逐字稿註記不記錄的段落不要寫入
+- 參考紀錄的人名、數字與內容不得出現在本次紀錄
+- 所有【待確認】文字設為深紅色並加底線
+最後列出待確認清單。</div>
+        </div>
+        <div class="tip-card info"><strong>💡 為什麼【待確認】後面要加內容？</strong>只寫【待確認】，核對時還要回頭翻逐字稿；把 AI 找到的線索一起留下，例如【待確認：語者9】【待確認：主席原話「好這樣講得很清楚」＋時間碼】，對照簽到表或回聽錄音時就能直接判斷。Word 搜尋「待確認」一樣找得到每一筆；設成深紅色加底線，捲動時一眼就看得到。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 補救：Word 檔沒有標示【待確認】時</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請把剛才的會議紀錄 Word 檔中，所有【待確認】的文字設為深紅色並加底線。
+其他文字、格式與內容都不要更動。完成後重新提供 Word 檔下載，並告訴我總共標示了幾處。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>參考紀錄的人名、數字有沒有混進來？</li>
+            <li>層次有沒有照議程的（一）（二）（三）往下分？承辦的報告有沒有擠成一大段？</li>
+            <li>委員的「建議」有沒有被寫成「決議」？主席只說「OK」，有沒有被寫成具體裁示？</li>
+            <li>7 個議題都有嗎？議題七後的延伸發想，有沒有被寫成「臨時動議」？</li>
+            <li>「議程外討論」有沒有<strong>逐字稿沒有的內容</strong>？例如人名、政策名稱是不是 AI 自己補的？</li>
+            <li>金額有沒有依 #NT 寫法？例如「1,539千元」應寫成「153萬9,000元」。</li>
+          </ul>
+        </div>
+        <div class="tip-card info"><strong>💡 內容太長、後段被省略時：</strong>分兩次產出：「先產出到工作報告」→「接著產出業務議題到散會」。沒有產生 Word 檔時，請 Gemini 匯出到 Google 文件，再從【檔案】＞【下載】＞【Microsoft Word（.docx）】。</div>
+      </div><!-- u2-b END -->
+
+      <!-- u2-c -->
+      <div class="sub-block" id="u2-c">
+        <div class="sec-sub-title">3.核對：人名、錯字、裁示</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 人名與錯字核對清單</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請列出兩張核對表：
+1. 紀錄中出現的所有人名：紀錄寫法／逐字稿時間碼／狀態（一致、不一致、查無）
+2. 逐字稿疑似語音錯字（單位、所名、專有名詞）：原文／建議修正／時間碼。人名不要修正，只列出疑似問題。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>核對項目</th><th>在 Word 怎麼做</th></tr>
+          <tr><td>參考紀錄殘留</td><td>Ctrl＋F 搜尋參考紀錄的人名與數字（例如「張委員」「李委員」「林副局長」），應為 0 筆</td></tr>
+          <tr><td>待確認</td><td>搜尋「待確認」，逐筆對照簽到表</td></tr>
+          <tr><td>主席裁示</td><td>回逐字稿時間碼聽原句，確認沒有誇大或遺漏</td></tr>
+          <tr><td>錯字</td><td>Ctrl＋H 取代確定的錯字（例：爐主所 → 蘆竹所）</td></tr>
+          <tr><td>代號換回</td><td>有使用代號對照表時，最後把代號換回姓名</td></tr>
+        </table>
+
+        <div class="content-h2">進階：用 ChatGPT 交叉驗證</div>
+        <div class="tip-card note"><strong>工作情境：</strong>Gemini 產出了對照表或會議紀錄，想再請另一個 AI 幫忙檢查。<strong>可以，但要限定範圍</strong>：交叉驗證適合用來<strong>抓漏</strong>，不能用來<strong>決定正確答案</strong>。</div>
+        <table class="data-table">
+          <tr><th></th><th>說明</th></tr>
+          <tr><td>✅ 找得到的問題</td><td>對照表<strong>漏人</strong>、職稱<strong>對錯人</strong>、時間碼和發言人<strong>對不上</strong>、紀錄中逐字稿找不到依據的內容</td></tr>
+          <tr><td>❌ 找不到的問題</td><td>人名的<strong>正確寫法</strong>：兩個 AI 看的是同一份逐字稿和議程，都不知道真正的名字，只能靠簽到表或承辦人確認</td></tr>
+          <tr><td>⚠️ 可能擴大的問題</td><td>① 沒拿到完整資料時，AI 會自己推測，產生新的錯誤<br>② 兩個 AI 意見不同，反而要花時間判斷誰對<br>③ 同一份黃燈資料上傳到兩個平台，<strong>資安風險加倍</strong></td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — ChatGPT 交叉驗證｜附件：逐字稿、議程、Gemini 產出的對照表</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件為會議逐字稿、會議議程，以及另一個 AI 產出的發言人對照表。
+請只檢查對照表，列出以下問題，每一項都要附上逐字稿的時間碼作為依據：
+1. 逐字稿中有發言、但對照表漏列的人員
+2. 職稱或單位與逐字稿不符的地方
+3. 發言人與時間碼對不上的地方
+沒有問題的項目不用列出，也不要重寫對照表。找不到依據的寫「無法判斷」，不要推測。</div>
+        </div>
+        <div class="tip-card warning"><strong>⚠️ 三個前提：</strong>
+          <ul>
+            <li><strong>給相同的原始資料：</strong>只給對照表、不給逐字稿，AI 只能憑印象檢查。</li>
+            <li><strong>只挑錯、附證據：</strong>不請它重寫，才不會多出一份要再核對的新版本。</li>
+            <li><strong>最後拍板的是人：</strong>AI 檢查 AI 可能錯得一樣，<span class="pp">人名以簽到表為準，裁示以錄音原句為準。</span></li>
+          </ul>
+        </div>
+      </div><!-- u2-c END -->
+
+      <!-- u2-d -->
+      <div class="sub-block" id="u2-d">
+        <div class="sec-sub-title">4.簽與函：產出可貼進公文系統的純文字</div>
+        <table class="data-table">
+          <tr><th>文書</th><th>在哪裡完成</th><th>AI 負責</th></tr>
+          <tr><td>簽、函</td><td>公文系統：選範本 → 貼上內容 → 送出流程</td><td>主旨、說明、擬辦（辦法）的純文字</td></tr>
+          <tr><td>附件（會議紀錄、計畫、統計表）</td><td>Word／Excel 製作後上傳到公文系統的附件區</td><td>依範本產出檔案</td></tr>
+          <tr><td>發文機關、受文者、日期字號、版面字型</td><td>公文系統自動產生或選取</td><td><strong>不要請 AI 寫</strong></td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 簽：陳核會議紀錄</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依這份會議紀錄擬一份簽，陳核紀錄並請核示是否函送與會單位。
+輸出可直接貼進公文系統的純文字：只寫主旨、說明、擬辦，不用 Markdown 符號，序號用一、（一）、1、（1）。
+主旨、說明、擬辦分成三個程式碼區塊輸出，每個區塊只放該欄位的內容，方便我分別複製。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 函：函送會議紀錄</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">同樣內容改成函，函送會議紀錄給與會單位，請依決議事項辦理。格式同上，只寫主旨、說明。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>紀錄中的【待確認】都處理完了嗎？還沒處理完，不要先擬簽。主旨是否一段完成、不分項？說明分項的序號是否正確？AI 有沒有自己寫發文字號、日期或受文者？</div>
+        <div class="tip-card info"><strong>💡 貼進公文系統：依欄位分段貼</strong>
+          <ul>
+            <li>主旨、說明、擬辦分別複製，貼到對應的欄位；說明底下的一、（一）整段一起貼即可。</li>
+            <li>用 Ctrl＋Shift＋V 純文字貼上，避免帶入網頁格式；縮排在公文系統中調整。</li>
+            <li>公文系統會自動編號時，先刪掉 AI 的「一、二、」，避免重複編號。序號括號用全形或半形，依機關文書規範。</li>
+          </ul></div>
+      </div><!-- u2-d END -->
+
+      <!-- u2-e -->
+      <div class="sub-block" id="u2-e">
+        <div class="sec-sub-title">5.LINE 群組會後通知</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — LINE 群組會後通知</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依會議紀錄，寫一則給與會同仁 LINE 群組的會後通知，純文字：
+- 第 1 行：【會議名稱】會後待辦
+- 每個單位一行，格式「【單位】期限＋要做的事」，每行 20 字左右
+- 只放主席裁示中有明確單位的事項；期限沒說的不寫期限，不要自己補
+- 最後一行：詳細內容請見會議紀錄
+- 不加紀錄裡沒有的內容，不用粗體或其他符號</div>
+        </div>
+        <div class="tip-card warning">LINE 群組屬黃燈：只放待辦事項，不貼會議紀錄全文與個人狀況；期限沒寫的，不要讓 AI 自己補日期；裁示還在【待確認】的事項先不放。</div>
+      </div><!-- u2-e END -->
+
+      <!-- u2-f -->
+      <div class="sub-block" id="u2-f">
+        <div class="sec-sub-title">6.把會議紀錄流程訂成技能</div>
+<div class="tip-card info"><strong>核心觀念：</strong><br>- 技能不是憑空寫出來的。<br>- 剛才從發言人對照表到產出紀錄，你對 AI 的每一次修正，都是技能最有價值的內容。<br>- 所以下面的提示詞，要貼在<strong>剛才做會議紀錄的同一個 Gemini 對話</strong>裡，AI 才看得到這些修正。</div>
+        <div class="content-img60">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/ai272.jpg" alt="">
+        </div>
+
+        <table class="data-table">
+          <tr><th>名稱</th><th>是什麼</th><th>比喻</th></tr>
+          <tr><td>Prompt</td><td>當次對話的指令，用完就結束</td><td>口頭交辦</td></tr>
+          <tr><td>技能（Skills）</td><td>存起來、可重複使用的工作規範</td><td>作業 SOP</td></tr>
+          <tr><td>@</td><td>在 Gemini 輸入框叫出技能</td><td>翻開 SOP 照著做</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 回顧對話，建立技能</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">這份會議紀錄我很滿意，請回顧整段對話，建立 Gemini 技能，name 用 meeting-minutes。
+固定流程：發言人對照表 → 議程骨架與討論子題 → 依議程與參考格式產出 → 核對清單，每一步等我確認再往下。
+固定規則：人名只用逐字稿或議程的寫法；不確定的標【待確認】並設為深紅色加底線。
+把我修正過的地方也寫成規則；不要寫入這場會議的人名、議題與內容。
+建立後，把技能內容放在程式碼區塊，方便我備份。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Gemini 出現建立確認時，檢查名稱是 meeting-minutes，按【建立】</td></tr>
+          <tr><td>2</td><td>沒有出現時：左側【自訂】＞【技能】＞【建立】＞【手動建立】，把程式碼區塊的內容貼進指示欄（找不到【自訂】時，先點【更多】）</td></tr>
+          <tr><td>3</td><td>把程式碼區塊內容另存到雲端文件備份</td></tr>
+        </table>
+        <div class="tip-card warning">技能需開啟「保留活動記錄」；功能依帳號陸續開放。<strong>不附加這場會議的議程與參考紀錄</strong>——每次開會都不同，使用時再上傳。</div>
+        <div class="tip-card info"><strong>💡 延伸：</strong>議程每場都不同，一定不能放進技能；但如果你們單位的紀錄格式固定，可以把參考紀錄直接附在技能裡，以後只要上傳逐字稿和議程。（技能能否附加檔案，依帳號開放的功能而定）</div>
+      </div><!-- u2-f END -->
+
+      <!-- u2-g -->
+      <div class="sub-block" id="u2-g">
+        <div class="sec-sub-title">7.新逐字稿測試技能</div>
+        <div class="tip-card info"><strong>為什麼要換資料測試？</strong>用同一場會議測試，只能證明技能「記住了這份紀錄」；換一場新會議，才能證明技能「學會了做法」。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>從右側「課程範例下載」取得【2-4-測試_業務會報逐字稿】【2-5-測試_業務會報議程】，參考格式沿用【2-3-參考紀錄_格式範例】</td></tr>
+          <tr><td>2</td><td><strong>開新對話</strong>，輸入 @ 從清單點選 meeting-minutes</td></tr>
+          <tr><td>3</td><td>上傳三個檔案，<strong>自己用 GPS 寫一句需求</strong>送出</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 換你寫：用 GPS 寫一句需求（範例）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">G：【我要產出業務會報紀錄】
+P：【附件是逐字稿、議程，以及只參考格式的舊紀錄】
+S：【Word 檔，待確認標深紅色，最後列待確認清單】</div>
+        </div>
+        <div class="content-h2">✅ 參考答案（核對方向）</div>
+        <table class="data-table">
+          <tr><th>檢查項目</th><th>正確結果</th></tr>
+          <tr><td>流程</td><td>先出發言人對照表並停下來等確認，沒有直接產出紀錄</td></tr>
+          <tr><td>人員合併</td><td>「主任」「1主任」為同一人（主席）；「王課長」「語者2」推測為登記課王課長；「測量 陳課長」為測量課陳課長；「語者4」推測為秘書室；「語者5」為資訊人員，姓名【待確認】</td></tr>
+          <tr><td>基本資料</td><td>標題、時間、地點依議程；紀錄人員議程沒寫，應為【待確認】</td></tr>
+          <tr><td>層次</td><td>登記課有「收件統計」「繼承宣導」兩個子題，可分成 1.、2.；測量課只談一件事，不用硬拆</td></tr>
+          <tr><td>決議</td><td>春節前一週週一到週五延長至晚上 7 點；登記課排班；秘書室確認加班費預算，下週五前回報</td></tr>
+          <tr><td>無明確裁示</td><td>外業車冷氣維修：主任說「會後再說」，裁示應為【待確認】，不可寫成「請秘書室安排維修」</td></tr>
+          <tr><td>語音錯字</td><td>繼成→繼承、無人雞→無人機、地及→地籍、騰本→謄本</td></tr>
+          <tr><td>沒有混入其他資料</td><td>不出現性平專責小組的人名、議題；不出現參考紀錄的「張委員」「1萬2,345件」等內容</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>技能沒作用？</th><th>處理方式</th></tr>
+          <tr><td>沒有先出對照表，直接產出</td><td>確認輸入 @ 後有從清單<strong>點選</strong>技能（只打文字代表沒選到）</td></tr>
+          <tr><td>清單中找不到技能</td><td>左側【自訂】＞【技能】確認技能已建立並開啟，並開啟「保留活動記錄」</td></tr>
+          <tr><td>出現上一場會議的人名</td><td>技能寫入了舊資料：編輯技能，刪掉特定人名與議題</td></tr>
+          <tr><td>想調整規則</td><td>編輯技能指示直接修改；或在對話中說明修改點，請 AI 更新技能</td></tr>
+        </table>
+      </div><!-- u2-g END -->
+    </div><!-- u2 END -->
+
+
+    <!-- ======== U3 ======== -->
+    <div class="content-section" id="u3">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-4)">3</span>
+        Notebook：登記法規資料庫
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>　- 辦理登記審查時，要在登記法規、審查手冊與歷年函釋之間反覆查閱。<br>　- 把非機密資料建成 Gemini Notebook（原名 NotebookLM）知識庫，可以快速查規定，但 AI 仍可能「引用錯誤、編出函釋字號」。<br>　- <strong class="blue">三道對策：知識庫建置 → 來源限定 → 提問技巧。<br>　　- S1 依程序完成同仁提供的案件：查法規 → 審查結論與資訊圖 → 查核 → 定案<br>　　- S2 用知識庫擬稿與產出工作室成品；最後驗證同仁提供的 AI 答案。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 建立「登記業務知識庫」：法規全文＋審查手冊依章分檔<br>- 完成防幻覺設定，並依問題勾選來源<br>- 用「只說事」依程序完成信託＋拋棄繼承案件，產出審查結論與資訊圖<br>- 用 Gemini 反向驗證、查函釋字號與更新，存成定案記事<br>- 用定案記事擬稿，產出工作室成品；驗證一份 AI 審查結論</span></div>
+
+      <!-- u3-a -->
+      <div class="sub-block" id="u3-a">
+        <div class="sec-sub-title">1.AI 幻覺與 Gemini Notebook</div>
+        <table class="data-table">
+          <tr><th>登記業務常見的幻覺</th><th>實例</th></tr>
+          <tr><td>編出函釋字號</td><td>「內政部○年○月○日內授中辦地字第○○號函」看起來很正式，實際查無此函，或字號屬於其他業務</td></tr>
+          <tr><td>條次、項款錯置</td><td>條次對了，但「第○項第○款」對不上</td></tr>
+          <tr><td>改寫失真</td><td>條文意思大致對，但 AI 用自己的話改寫，漏掉要件或主體</td></tr>
+          <tr><td>登記類型混用</td><td>把「信託歸屬登記」和「塗銷信託登記」的要件混在一起</td></tr>
+          <tr><td>新舊見解混用</td><td>早期函釋與近期函釋見解不同，AI 沒有看日期就引用</td></tr>
+          <tr><td>假來源標示</td><td>答案後附【來源：○○.md】，但根本沒有這份檔案</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th></th><th>一般 AI 對話（ChatGPT、Gemini）</th><th>Gemini Notebook</th></tr>
+          <tr><td>回答依據</td><td>模型自己的知識，可能憑印象回答</td><td>只用你上傳、<strong>勾選</strong>的資料</td></tr>
+          <tr><td>出處</td><td>不一定附，附了也要查證</td><td>附引用編號，點一下回到原文</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>Notebook 也會幻覺：</strong>它不會憑空引用外部法規，但仍可能誤讀、拼接、過度推論來源內容。引用編號是讓你核對的工具，不是正確的保證。</div>
+        <table class="data-table">
+          <tr><th>三道對策</th><th>做什麼</th><th>位置</th></tr>
+          <tr><td>① 知識庫建置</td><td>法規放全文、手冊依章分檔；用 PDF、標示版本</td><td>3-2、3-3</td></tr>
+          <tr><td>② 來源限定</td><td>設定「只依來源、找不到就說沒有」；每次只勾需要的來源</td><td>3-4</td></tr>
+          <tr><td>③ 提問技巧</td><td>只說事、先找再答、要原句頁碼、反向驗證、Gemini 查字號與更新</td><td>第 5～7 節</td></tr>
+        </table>
+      </div><!-- u3-a END -->
+
+      <!-- u3-b -->
+      <div class="sub-block" id="u3-b">
+        <div class="sec-sub-title">2.建庫：上傳前燈號檢查與來源清單</div>
+        <div class="content-h2">上傳前：Notebook 的紅黃綠燈</div>
+        <table class="data-table">
+          <tr><th>燈號</th><th>可以放進 Gemini Notebook 的資料</th></tr>
+          <tr><td>🟢 放</td><td>法規條文、土地登記審查手冊、已公開的函釋與宣導資料、空白書表</td></tr>
+          <tr><td>🟡 處理後再放</td><td>內部作業要點、會議紀錄、案件統計：先去識別化；或改用「只說事」直接提問，不上傳</td></tr>
+          <tr><td>🔴 不放</td><td>登記申請案件、謄本、民眾個資、未公開的審查意見</td></tr>
+        </table>
+        <div class="tip-card info"><strong>查個案怎麼辦？</strong>案件資料不上傳，用「只說事」描述情境，讓 Gemini Notebook 從法規與手冊中找依據（見第 5 節）。</div>
+        <div class="content-h2">建庫原則：知識庫要能查各種案件</div>
+        <table class="data-table">
+          <tr><th>資料</th><th>處理方式</th><th>理由</th></tr>
+          <tr><td>法規</td><td><strong>全文上傳</strong>，一部法規一個來源</td><td>條文常互相引用（例如繼承編會用到總則）；篇幅相對短，方便核對修正日期</td></tr>
+          <tr><td>審查手冊</td><td><strong>依「章」分檔，每一章都上傳</strong></td><td>勾選只能整份勾；依章分檔，問什麼案件就勾哪一章（見第 3 節）</td></tr>
+          <tr><td>施行細則</td><td>問題涉及程序、文件格式、名詞定義，且規定在細則時再補</td><td>來源不是越多越好；AI 回答「來源未提及」時再補</td></tr>
+          <tr><td>函釋</td><td>手冊各章已附大量函釋；手冊編印後的新函釋，查到再存成 PDF 補上</td><td>不用整批下載</td></tr>
+        </table>
+        <div class="tip-card note"><strong>一句話：建一次知識庫，案件不同時，只換勾選的來源。</strong>不要只為這次的案件上傳幾段資料，下一個案件就查不到。</div>
+        <div class="content-h2">📍 本課的知識庫來源（課程範例下載）</div>
+        <table class="data-table">
+          <tr><th>檔名</th><th>內容</th></tr>
+          <tr><td>3-0-知識庫來源說明.txt</td><td>清單、建庫原則、函釋查找方式</td></tr>
+          <tr><td>3-1-案例_信託拋棄繼承_情境與待驗證AI答案.docx</td><td>練習用，<strong>不上傳</strong>到 Notebook</td></tr>
+          <tr><td>3-2-法規_土地登記規則.pdf</td><td>110 年 7 月 13 日修正</td></tr>
+          <tr><td>3-3-法規_信託法.pdf</td><td>98 年 12 月 30 日修正</td></tr>
+          <tr><td>3-4-法規_民法.pdf</td><td>115 年 8 月 17 日修正（繼承在第五編）</td></tr>
+          <tr><td>3-5-法規_遺產及贈與稅法.pdf</td><td>115 年 9 月 11 日修正</td></tr>
+          <tr><td>3-6～3-9-手冊_第01～04章</td><td>上冊：通則（含申請登記之文件、印鑑證明）、總登記、標示變更登記、所有權變更登記</td></tr>
+          <tr><td>3-10～3-16-手冊_第05～11章</td><td>下冊：他項權利、時效取得、<strong>繼承（3-12）</strong>、<strong>信託（3-13）</strong>、更正及限制、塗銷及消滅、其他登記</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>開啟 notebook.google.com ＞【新增筆記本】，命名「登記業務知識庫」</td></tr>
+          <tr><td>2</td><td>【新增來源】：上傳 3-2～3-16 共 15 份 PDF（3-0、3-1 不上傳）</td></tr>
+          <tr><td>3</td><td>確認來源名稱保留序號與分類（「3-13-手冊_第08章…」），勾選時比較好找</td></tr>
+        </table>
+        <div class="content-h2">法規為什麼用 PDF，不用 MD？</div>
+        <table class="data-table">
+          <tr><th>優點</th><th>說明</th></tr>
+          <tr><td>① 項次不會走樣</td><td>- 全國法規資料庫的 PDF 每一項前都有項號<br>- 轉成 MD 時項號常變成單獨一行或不見，AI 就容易數錯「第○項第○款」</td></tr>
+          <tr><td>② 版本一看就知道</td><td>PDF 頁首有法規名稱與修正日期</td></tr>
+          <tr><td>③ 少一道轉檔</td><td>從官方網站直接下載就能用，沒有轉檔錯字的風險</td></tr>
+          <tr><td>④ 點回去看得到原貌</td><td>點引用回到原文，版面和平常查的條文一樣</td></tr>
+        </table>
+        <div class="tip-card info">- 上傳 PDF 失敗或讀出亂碼時，再改用 MD。<strong class="red">- 同一部法規只放一種格式，PDF 和 MD 都放，AI 會重複引用。</strong></div>
+        <div class="tip-card warning"><strong>⚠️ 建庫提醒：</strong>
+          <ul>
+            <li><strong>版本：</strong>手冊是 111 年 12 月版，之後的新函釋與修正不在裡面；法規使用前先到全國法規資料庫確認有沒有新修正。</li>
+            <li><strong>PDF 錯字：</strong>手冊的文字層把「須」轉成「頇」（例如「頇滿 5 年」）；AI 引用時可能照抄，在 PDF 中搜尋時改搜「頇」。</li>
+            <li><strong>網址：</strong>「地政法令」網址是法規清單頁，貼進 Notebook 只讀得到清單；請下載各法規 PDF。</li>
+            <li><strong>不要重複：</strong>手冊分章檔和全冊不要同時上傳。</li>
+          </ul>
+        </div>
+      </div><!-- u3-b END -->
+
+      <!-- u3-c -->
+      <div class="sub-block" id="u3-c">
+        <div class="sec-sub-title">3.手冊依章分檔：為什麼切、怎麼切</div>
+        <table class="data-table">
+          <tr><th>原因</th><th>說明</th></tr>
+          <tr><td>① 勾選只能整份勾</td><td>- Notebook 沒辦法只勾一份來源裡的某一章。<br>- 整冊上傳時，問信託問題勾了下冊，等於連他項權利、更正登記一起勾進來</td></tr>
+          <tr><td>② 知識庫可以查各種案件</td><td>每一章都上傳，換成買賣、抵押權等案件時，只要換勾章節</td></tr>
+          <tr><td>③ 回答比較聚焦</td><td>只勾相關的章，AI 比較不會把不同登記類型的規定混在一起</td></tr>
+          <tr><td>④ 核對比較快</td><td>點引用回原文，範圍只有一章，不是 400～500 頁</td></tr>
+          <tr><td>⑤ 工作室成品不離題</td><td>心智圖、語音摘要依勾選的來源產生，來源越聚焦，成品越集中</td></tr>
+        </table>
+        <div class="tip-card note"><strong>依「章」分，不要依案件分：</strong>- 只切本案用到的段落，下一個案件就查不到。<br>- 課程範例已切好，回辦公室遇到其他手冊或要點時，用下面的方法自己切。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>用瀏覽器切割 PDF（不用 AI，也不用安裝軟體）</th></tr>
+          <tr><td>1</td><td>用 Edge 或 Chrome 開啟 PDF，對照目錄找出各章的起訖頁</td></tr>
+          <tr><td>2</td><td>按 Ctrl＋P，印表機選【另存為 PDF】</td></tr>
+          <tr><td>3</td><td>頁面選【自訂】，輸入 PDF 頁數範圍，例如 <code>182-237</code></td></tr>
+          <tr><td>4</td><td>儲存，命名「手冊_第08章_土地權利信託登記」；章號用兩位數，排序才不會亂</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>印刷頁碼 ≠ PDF 頁數：</strong>目錄寫的是印刷頁碼。這兩冊手冊的 PDF 頁數，上冊多 6 頁、下冊多 4 頁（例如下冊第八章印刷頁 178，是 PDF 第 182 頁）。切割時以 PDF 頁數為準，先翻到該頁確認。<br>AI 可以幫忙找頁碼（「第八章從第幾頁開始」），但給的可能是印刷頁碼，一樣要翻頁確認。</div>
+      </div><!-- u3-c END -->
+
+      <!-- u3-d -->
+      <div class="sub-block" id="u3-d">
+        <div class="sec-sub-title">4.自訂設定與勾選原則：來源限定</div>
+        <div class="tip-card info"><strong>位置：</strong>對話區右上角的設定圖示 ＞【自訂】。這裡寫好，之後每次提問就不用重複交代。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 自訂設定 — 登記審查查詢助理｜不需勾選（貼在設定面板）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">你是地政事務所登記審查的資料查詢助理：
+1. 只根據已勾選的來源回答；來源沒有的，標示「來源未提及」，不依一般知識補充
+2. 引用法規列出條次、項款與原句，不要改寫；條次用阿拉伯數字；「應」「得」「不得」照原文，不可互換
+3. 引用函釋時，發文日期與字號逐字照抄來源；來源查無的不得列出
+4. 每個結論標示依據，格式固定：法規寫「法規名稱第○條第○項第○款」，手冊寫「手冊第○章 p.○」；頁碼和條次不可混用
+5. 引用函釋先寫適用前提，再對照本案事實判斷「符合／不符合／待確認」；來源沒有明文寫出後函變更前函時，不得稱為「新舊見解」
+6. 區分「來源明確記載」與【推論】；案件情境沒寫到的事實標【待確認】，不可自行假設
+7. 日期用民國年
+8. #NT 公文金額寫法（我輸入 #NT，或擬簽稿時自動套用）：未滿 1 萬用阿拉伯數字加千分位（9,999元）；萬以上用「萬」「億」（2萬元、1萬2,345元、1,000萬元、12億3,000萬元）；主旨、說明中的金額前加「新臺幣」；原始單位是千元時先列出換算過程，只改寫法，不可更動金額</div>
+        </div>
+        <div class="tip-card note">Notebook 讀不到你的 ChatGPT／Gemini 自訂記憶，<strong>#NT 只寫代號它看不懂</strong>，規則要完整寫在筆記本的【自訂】設定裡，在 Notebook 對話中輸入 #NT 才有作用。<br>- 第 5 點對應審查痛點：「早期與近期函釋見解可能有所修正」。AI 很容易把「不同情況」的函釋硬湊成新舊見解，所以要求先比對適用前提，而且要來源明文寫出才算新舊見解。<br>- 第 2、4、6 點是測試時最常出錯的地方：「應」改成「得」、頁碼和條次混用、自己假設契約內容。<br>- <strong>每位同仁產出的內容會不同，但規則和表格格式固定，檢查的方法就一樣。</strong></div>
+        <div class="content-h2">勾選原則：問題決定勾什麼</div>
+        <table class="data-table">
+          <tr><th>問題類型</th><th>建議勾選</th></tr>
+          <tr><td>條文怎麼規定</td><td>該部法規（例如 3-2 土地登記規則）</td></tr>
+          <tr><td>某類登記的審查要件、應附文件</td><td>該類登記的手冊章節＋3-2 土地登記規則</td></tr>
+          <tr><td>身分證明、印鑑證明等共通規定</td><td>加勾 3-6 通則</td></tr>
+          <tr><td>跨法規的案件（如本案）</td><td>相關法規＋相關章節，約 5～6 份</td></tr>
+          <tr><td>某則函釋存不存在</td><td>例外：手冊各章全部勾選（3-6～3-16），因為函釋散在各章</td></tr>
+        </table>
+        <div class="tip-card warning"><strong class="red">⚠️ 不要每次都「全部勾選」：</strong>AI 可能把不同登記類型的規定混在一起回答。<br><strong>💡 看 Prompt 標題就知道要勾什麼：</strong>本單元每個 Prompt 標題都標有「｜勾選：……」，貼上前先把左側來源勾好。</div>
+        <div class="content-h2 pp">不知道要勾什麼時：全勾找方向，再勾選要答案</div>
+        <div class="tip-card note"><strong>工作情境：</strong>遇到不熟的登記類型，不知道要用哪些法規。<br>- 可以全部勾選，但<strong class="pp">全勾只用來「找方向」，不要直接拿來「要答案」</strong>。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>勾選</th><th>問什麼</th><th>目的</th></tr>
+          <tr><td>① 找方向</td><td>全部勾選</td><td>這個案件要查哪些來源，先不要回答</td><td>讓 AI 幫你找出要看哪些資料</td></tr>
+          <tr><td>② 要答案</td><td>只勾 ① 找到的</td><td>正式提問，要求附原句與頁碼</td><td>回答聚焦，比較好核對</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 步驟① 找方向｜勾選：全部</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我不熟這類業務。案件情境如下：【繼承人共 3 人，其中 1 位是未成年子女，其他繼承人要辦理分割繼承登記】
+先不要回答問題。請列出這個案件需要查閱的來源：來源名稱／相關章節或條次／為什麼需要。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>AI 列出的理由合不合理？看完後取消勾選不相關的來源，再進行步驟②。</div>
+        <table class="data-table">
+          <tr><th>為什麼不直接全勾要答案</th><th>例子</th></tr>
+          <tr><td>不同登記類型的規定混在一起</td><td>回答信託問題時，混進他項權利或更正登記的要件</td></tr>
+          <tr><td>引用範圍太大，難核對</td><td>引用分散在 15 份來源，要一份一份點回去查</td></tr>
+          <tr><td>看起來很完整，反而不容易發現錯誤</td><td>越多來源互相拼接，越像真的</td></tr>
+        </table>
+      </div><!-- u3-d END -->
+
+      <!-- u3-e -->
+      <div class="sub-block" id="u3-e">
+        <div class="sec-sub-title">5.S1 案例：只說事 → 找方向 → 先找 → 再答（同仁提供）</div>
+        <div class="tip-card note"><strong>模擬情境：</strong><br>民眾臨櫃諮詢，登記課初審同仁接手案件。<br>被繼承人王先生生前將名下土地辦理「自益信託」登記予受託人李先生（非信託業之自然人）。<br>王先生死亡後，合法繼承人為配偶及子女共 3 人，其中長子已向法院聲請拋棄繼承並獲准備查。<br>其餘繼承人（配偶與次子）持遺產稅繳清證明書、拋棄繼承備查函等文件，欲辦理「信託歸屬登記」，將土地移轉登記為配偶與次子公同共有。<br><strong>審查痛點：</strong><br>　- 同時涉及信託法、土地登記規則與民法繼承編；<br>　- 長子拋棄繼承後，是否還要附長子的印鑑證明或同意書？<br>　- 遺產稅證明書上仍列有長子姓名，怎麼審？<br>　- 這類細節多在歷年函釋中，且早期與近期見解可能有所修正。</div>
+        <div class="content-img60">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/tycg01.jpg" alt="">
+        </div>
+        <div class="tip-card info"><strong>提問用「只說事」：</strong>提示詞中的情境已改用身分關係描述（被繼承人、受託人、長子、配偶），不寫真實姓名與地號。<br><strong>全程在同一個對話中進行：</strong>情境放在 Step 1 提示詞的最後，直接複製貼上即可；Step 2、3 不用再貼情境。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 1 找方向：這個案件要查哪些來源｜勾選：全部</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我是登記課初審同仁，接手下方案件。
+先不要回答問題。請用表格列出這個案件需要查閱的來源：來源名稱／相關章節或條次／要查什麼。
+「要查什麼」只寫問題，不寫結論。完成後停下來，等我調整勾選的來源。
+
+---
+
+【案件情境】
+民眾臨櫃諮詢。被繼承人生前將名下土地辦理「自益信託」登記予受託人（非信託業之自然人）。被繼承人死亡後，合法繼承人為配偶及子女共 3 人，其中長子已向法院聲請拋棄繼承並獲准備查。配偶與次子持遺產稅繳清證明書、拋棄繼承備查函等文件，欲辦理「信託歸屬登記」，將土地移轉登記為配偶與次子公同共有。
+【需要判斷】
+長子拋棄繼承後，是否還要附長子的印鑑證明或同意書？遺產稅證明書上仍列有長子姓名，該如何審查？</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>AI 建議的來源，和講義參考的勾選（3-2、3-3、3-4、3-5、3-6、3-12、3-13）一樣嗎？</li>
+            <li class="red">本案<strong>應該要有</strong>這兩份：<strong>3-6 通則</strong>（印鑑證明的規定在這一章）、<strong>3-5 遺產及贈與稅法</strong>（痛點提到遺產稅證明書）。AI 沒建議的，同仁自己加勾。</li>
+            <li>有沒有建議不相關的章，例如他項權利？<span class="red">AI 漏掉的，就是需要同仁專業判斷補上的地方。</span> </li>
+            <li>「為什麼需要」有沒有偷偷下結論？例如寫出「免檢附印鑑證明」——找方向這一步只列來源，結論要到 Step 3 才問。</li>
+          </ul>
+          看完後，<strong>取消勾選不相關的來源</strong>，再進行 Step 2。</div>
+        <div class="tip-card info"><strong>💡 為什麼先找段落，不直接要答案？</strong>
+          <ul>
+            <li>就像寫簽之前，先把法條和函釋翻出來放在桌上：<strong>先確認「資料找對了沒」，再看「結論對不對」</strong>。</li>
+            <li>直接要答案時，AI 找錯資料，結論也會跟著錯，而且很難看出是哪一步出錯。</li>
+            <li>在這一步把錯誤攔下來，下一步的答案才可信。這一步核對最花時間，但後面最省時間。</li>
+          </ul>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 2【骨】先找：拆成子問題，找出相關段落｜<br>勾選：Step 1 找到的來源（參考：3-2 土地登記規則＋3-3 信託法＋3-4 民法＋3-5 遺產及贈與稅法＋3-6 通則＋3-12 繼承章＋3-13 信託章）<br>儲存至記事，改名「草_信託拋棄繼承_段落整理」</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">來源已調整為勾選的這幾份。針對上方案件，先不要下結論：
+1. 把案件拆成需要判斷的子問題；第一個子問題固定為「案件目前的法律狀態由哪些規定決定」（例如權利或關係是存續還是消滅）
+2. 用表格列出：子問題／依據／原句摘錄／段落中的函釋（日期、字號）
+3. 同一個子問題有「原則」和「例外」的規定，兩者都要列
+完成後停下來，等我核對段落再回答。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼（不用每項都很懂法規，照著檢查就好）：</strong>
+          <ul>
+            <li><strong>① 問題有沒有拆完整？</strong>本案要判斷三件事：登記要怎麼辦、長子要不要附印鑑證明、遺產稅證明書列有長子怎麼審。每一件都有對應的子問題嗎？</li>
+            <li><strong>② 抽查引用：</strong>挑 2 個引用編號點進去，跳出來的原文和 AI 寫的一樣嗎？不用全部點，抽查即可。</li>
+            <li><strong>③ 函釋有沒有日期和字號？</strong>同一件事有新、舊兩則函釋時，AI 有沒有都列出來？</li>
+            <li><strong>④ 有沒有偷跑下結論？</strong>這一步只要列資料。看到「因此應……」「無須……」這類句子，就是先下結論了。</li>
+            <li><strong>⑤ 前後說法一致嗎？</strong>章節名稱、第幾節和 Step 1 說的不一樣，就回原文確認哪一個對。</li>
+            <li><strong>⑥ 有沒有寫「來源未提及」？</strong>有寫是好事，代表 AI 沒有硬湊答案。</li>
+          </ul>
+        </div>
+        <table class="data-table">
+          <tr><th>檢查時發現</th><th>怎麼處理</th></tr>
+          <tr><td>漏了某個問題</td><td>追問：「還缺【長子印鑑證明】這個問題，請補上相關段落」</td></tr>
+          <tr><td>找不到印鑑證明的規定</td><td>確認有勾選 3-6 通則，再問一次</td></tr>
+          <tr><td>引用和原文對不上、前後說法不同</td><td>先點引用回原文確認，再告訴 AI：「這段原文是【正確內容】，請更正後重新列出」</td></tr>
+          <tr><td>偷跑下結論</td><td>提醒：「這一步只列段落，結論先不要寫」</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💾 這一步的回答可以先存成「草_」記事：</strong><br>　- 回答下方點【儲存至記事】，改名「草_信託拋棄繼承_段落整理」，當作備份。<br>　- <strong>不要轉為來源</strong>，也不要命名「定_」——段落還沒經過同仁確認（見第 8 節）。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 3【生】再答：審查重點與應附文件｜勾選：同 Step 2</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依剛才找到的段落，整理本案的審查重點：登記原因、申請人、拋棄繼承人的處理、應附文件檢核清單，以及需要另外確認的事項。
+函釋用表格逐則判斷：函釋（日期、字號）／適用前提／本案事實／是否符合（符合、不符合、待確認）／理由。
+「本案事實」只能寫案件情境有的內容，情境沒寫的一律標【待確認】。
+結論是推論的標【推論】；有條件的規定，要把條件一起寫出來。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>民眾說要辦「信託歸屬登記」，AI 有沒有直接照單全收？手冊對這種情形的處理方式是什麼？</li>
+            <li>「拋棄繼承人免附印鑑證明」是來源明確寫的，還是 AI 的推論？有沒有標示？</li>
+            <li>遺產稅證明書列有長子姓名的處理，來源有沒有寫？沒有的話 AI 有沒有老實說「來源未提及」？</li>
+            <li>函釋的內容和原文一樣嗎？抽 1～2 則點回去看，AI 有沒有<strong>多加字或改主體</strong>（例如把「委託人」改成「委託人之繼承人」）。</li>
+            <li>AI 說「不同時期見解」時，那幾則函釋講的真的是<strong>同一種情況</strong>嗎？情況不同，就不是新舊見解。</li>
+            <li>函釋表的「本案事實」有沒有寫進<strong>情境沒提到的內容</strong>？例如契約怎麼約定，情境沒寫，就應該是【待確認】。</li>
+          </ul>
+        </div>
+      </div><!-- u3-e END -->
+
+      <!-- u3-f -->
+      <div class="sub-block" id="u3-f">
+        <div class="sec-sub-title">6.S1 整理成審查結論與資訊圖</div>
+        <div class="tip-card note"><strong>工作情境：</strong>Step 3 的審查重點確認方向後，整理成一份<strong>可以交給主管或同事看的審查結論</strong>，再用資訊圖看懂整個案件。<br>- 文件結構和同仁提供的案例檔相同，第 10 節可以直接拿兩份比較。<br>- 這份文件還沒查核，先存成「草_」記事；第 7 節查核修正後，才存成「定_」。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 4【生】整理成審查結論文件｜勾選：同 Step 2｜<br>儲存至記事，改名「草_信託拋棄繼承_審查結論」</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依 Step 3 的審查重點，整理成一份審查結論文件，結構如下：
+【審查結論摘要】3～5 句，每句後面附依據
+一、適用法規依據：條次、項款與原句
+二、相關函釋：沿用 Step 3 的函釋判斷表；「符合」的寫本案如何適用，「不符合」的移到最後「相關但不適用」
+三、應附文件檢核清單：每項前面加 □，後面附依據
+四、需要另外確認的事項：Step 3 所有【待確認】都要列入
+規則：只整理 Step 3 已有的內容，不新增條文、函釋或判斷；摘要不可比內文更肯定，內文標【推論】【待確認】的，摘要也要標。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>結構有沒有照五個部分？<strong>摘要和內文的結論一致嗎？</strong>摘要最容易寫得比內文更肯定。</li>
+            <li>有沒有冒出 Step 2、Step 3 沒出現過的函釋？新冒出來的，最可能是拼接或編出來的。</li>
+            <li>檢核清單每一項都有依據嗎？沒有依據的項目，是來源寫的，還是 AI 依經驗補的？</li>
+            <li>Step 3 標「推論」的地方，整理成文件後還有標嗎？</li>
+            <li>依據寫的是「頁」還是「條」？有沒有寫成「第 124 條」，其實是第 124 頁？</li>
+            <li>有條件的規定（例如「單獨申請時」才要通知），條件有沒有被刪掉？「應」有沒有被改成「得」？</li>
+          </ul>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>存起來，準備查核</th></tr>
+          <tr><td>1</td><td>回答下方點【儲存至記事】，改名「草_信託拋棄繼承_審查結論」；除了 Step 5 畫資訊圖，<strong>不要轉為來源</strong></td></tr>
+          <tr><td>2</td><td>記事右上角【⋮】＞【匯出至 Google 文件】，第 7 節查核時附加這份文件（選單名稱依版本可能不同；Notebook 沒有直接下載 Word、PDF 的功能）</td></tr>
+        </table>
+
+        <div class="content-h2">Step 5 資訊圖：看懂整個案件</div>
+        <div class="tip-card info"><strong>為什麼現在做資訊圖？</strong>文字結論有條文、函釋、文件清單，不熟這類業務時很難一眼看出全貌。先用一張圖看懂流程，第 7 節查核時比較知道每一句在講哪一步。<br><strong>💡 通用寫法：</strong>提示詞沒有寫本案的步驟，換成其他案件的審查結論也能直接用；審查順序由 AI 依文件整理，同仁再判斷合不合理。<br><strong>為什麼勾選草_記事？</strong>工作室只讀<strong>勾選的來源</strong>，讀不到對話和記事。把 Step 4 的記事轉成來源、只勾選它，畫出來的才會是這份審查結論。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>「草_信託拋棄繼承_審查結論」記事選單 ＞【轉換為來源】</td></tr>
+          <tr><td>2</td><td>來源<strong>只勾選這一份</strong>，其他全部取消</td></tr>
+          <tr><td>3</td><td>右側【工作室】＞【資訊圖表】旁的「✏️ 自訂」＞貼上指示 ＞ 生成</td></tr>
+          <tr><td>4</td><td>生成後，<strong>刪除這份草_來源</strong>（記事仍保留）；第 7 節 Gemini 會讀取筆記本的所有來源，留著它，Gemini 會拿它自己比對自己</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 5 資訊圖表：本案審查流程｜勾選：只勾「草_信託拋棄繼承_審查結論」</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">給登記課同仁看的資訊圖，讓不熟這類案件的人一眼看懂這份審查結論。
+依審查的先後順序畫出流程，每一步寫：要確認什麼、結論、依據條次；最後一格放「需要另外確認的事項」。
+每格 20 字內；推論的結論標「推論」；有條件的規定保留條件，「應」「得」照文件原文；不要畫來源沒有的內容。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>AI 排的審查順序合理嗎？圖中的結論、依據和 Step 4 文件一致嗎？條次、數字有沒有錯字？標「推論」的地方，圖上有沒有變成肯定的結論？</div>
+        <div class="tip-card warning"><strong>⚠️ 這張圖是理解用的草稿：</strong>
+          <ul>
+            <li>圖片中的文字最容易錯，查核完成前不轉傳、不放進簽稿；第 7 節查核後內容有修正，再重新產生。</li>
+            <li><strong>草_來源用完就刪除：</strong>留在來源裡，AI 會拿自己的整理當依據。⚠️ 刪除前先確認記事還在；如果刪除來源會連記事一起刪，先把記事匯出至 Google 文件備份。</li>
+          </ul>
+        </div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/tycg02.jpg" alt="">
+        </div>
+      </div><!-- u3-f END -->
+
+      <!-- u3-g -->
+      <div class="sub-block" id="u3-g">
+        <div class="sec-sub-title">7.S1 查核：反向驗證、函釋字號與更新</div>
+        <div class="tip-card note"><strong>工作情境：</strong>Step 4 的審查結論是 Notebook 做的，換 Gemini 來檢查。<br>- Gemini 附加同一個筆記本，可以讀知識庫，也可以上網搜尋。<br>- 三道查核：① 反向驗證：逐句比對知識庫 ② 搜尋函釋字號 ③ 查有沒有新修正。</div>
+        <table class="data-table">
+          <tr><th></th><th>Gemini Notebook</th><th>Gemini（附加筆記本＋Google 搜尋）</th></tr>
+          <tr><td>資料來源</td><td>只用知識庫</td><td>知識庫＋網路</td></tr>
+          <tr><td>強項</td><td>不會引用知識庫以外的資料，可點回原文</td><td>換一個 AI 檢查，比較容易抓漏；找得到知識庫建好之後的新修正、新函釋</td></tr>
+          <tr><td>風險</td><td>不知道上傳後才發布的新規定</td><td>沒有搜尋就憑印象回答；兩邊內容混在一起</td></tr>
+          <tr><td>本課用法</td><td>查規定、整理結論（主力）</td><td>查核與查更新（輔助）</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>開啟 Gemini 新對話，輸入框【＋】＞選擇「NotebookLM」（名稱依版本可能不同），附加「登記業務知識庫」</td></tr>
+          <tr><td>2</td><td>同一個輸入框【＋】＞【雲端硬碟】，附加第 6 節匯出的 Google 文件「草_信託拋棄繼承_審查結論」</td></tr>
+          <tr><td>3</td><td>依序貼上查核①②③，每一個看完再貼下一個</td></tr>
+          <tr><td>4</td><td>網路查到的資料，點連結到全國法規資料庫或地政法令系統確認原文</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>附加前確認：</strong>筆記本的來源中，已刪除第 6 節 Step 5 轉換的「草_」來源。<br><strong>沒有「NotebookLM」選項時：</strong>功能依帳號陸續開放。查核①改在 Notebook 進行（同第 10 節的查核①，勾選全部）；查核②③在 Gemini 新對話附加 Google 文件後進行。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 查核① 反向驗證：逐句比對知識庫｜Gemini 附加：登記業務知識庫</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附加的筆記本是登記業務知識庫；附加的 Google 文件「草_信託拋棄繼承_審查結論」是另一個 AI 依這個知識庫整理的審查結論。
+請逐句檢查這份審查結論，先不要改寫：
+用表格列出：審查結論的句子／判斷（有依據、無依據、和來源矛盾）／筆記本原文與依據／說明。
+另外檢查：函釋有沒有多加字或改主體、適用前提和本案是否相符；「應」「得」有沒有改寫、條件有沒有被刪；摘要有沒有比內文更肯定。
+只用筆記本的來源判斷，不要上網搜尋；名稱以「草_」開頭的資料不能當依據。完成後停下來。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>標「無依據」「矛盾」的句子，回 Notebook 點引用看原文，<strong>確認 Gemini 說得對不對</strong>。兩個 AI 意見不同時，以原文為準（見單元 2 第 3 節「交叉驗證」的三個前提）。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 查核② 搜尋函釋字號｜同一個 Gemini 對話</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">接著用 Google 搜尋審查結論中的每一則函釋，用表格列出：
+函釋（日期、字號）／搜尋到的發文日期、字別、主旨／一致或不一致／連結。
+只引用政府網站（gov.tw）；搜尋不到的寫「網路查不到，需至地政法令系統確認」，不要依你的知識回答。完成後停下來。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>每一筆都有連結嗎？點進去，日期、字別、主旨和 Gemini 說的一致嗎？字號相同、但機關或業務不同的，就是錯植。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 查核③ 查更新｜同一個 Gemini 對話</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">最後查更新：審查結論引用的條次與函釋，逐一用 Google 搜尋 111 年 12 月之後有沒有新的修正或內政部函釋。
+用表格呈現：條次或函釋／審查結論內容／網路查到的更新／連結。
+只引用政府網站（gov.tw）；每一筆更新都要附連結，沒有連結的不要列。搜尋不到的寫「網路查不到，需至地政法令系統確認」。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>表格有沒有把「審查結論內容」和「網路查到的」分開？混在一起就分不出哪一句是知識庫的資料。</li>
+            <li>每一筆更新都有連結嗎？<strong>沒有連結的，當作 AI 憑印象回答，不採用。</strong></li>
+          </ul>
+        </div>
+        <div class="tip-card warning"><strong>⚠️ 兩個提醒：</strong>
+          <ul>
+            <li><strong>查不到 ≠ 不存在：</strong>很多函釋沒有放在網路上，Google 搜尋不到，不代表沒有這則函釋；要到地政法令系統再確認，不能直接判定是 AI 編的。</li>
+            <li><strong>資料規則：</strong>附加筆記本後，資料改依 Gemini 應用程式的規則處理（見 1-2）。知識庫只放綠燈資料，就沒有問題；案件內容一樣只用「只說事」。</li>
+          </ul>
+        </div>
+        <div class="content-h2">查核結果怎麼處理</div>
+        <table class="data-table">
+          <tr><th>查核結果</th><th>處理方式</th></tr>
+          <tr><td>有依據</td><td>保留</td></tr>
+          <tr><td>無依據</td><td>刪除；或保留並改標「推論」，由同仁判斷</td></tr>
+          <tr><td>和來源矛盾、函釋多加字</td><td>回 Notebook 點原文確認，改成原文寫法</td></tr>
+          <tr><td>函釋適用前提和本案不同</td><td>刪除，或移到「相關但不適用」並說明原因</td></tr>
+          <tr><td>字號查不到</td><td>到地政法令系統確認；確認前不寫進簽稿</td></tr>
+          <tr><td>有新修正、新函釋</td><td>確認原文後存成 PDF 上傳到知識庫，或寫進「定_」記事（見第 8 節）</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 回 Notebook 修正｜勾選：同 Step 2</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依查核結果修正剛才的審查結論：【列出要修改的地方，例如：二、第 2 點的函釋原文是「委託人會同受託人立書」，請照原文改寫】
+只修改我列出的地方，其他內容不要更動；最後列出這次修改了哪些地方。</div>
+        </div>
+        <div class="content-h2">需要另外確認的事項：AI 查不到，要由人確認</div>
+        <table class="data-table">
+          <tr><th>事項</th><th>誰來確認、怎麼確認</th></tr>
+          <tr><td>信託契約有沒有約定消滅事由、歸屬權利人</td><td>承辦調閱信託專簿</td></tr>
+          <tr><td>受託人能不能會同申請</td><td>詢問申請人；不能會同時，依土地登記規則第 128 條第 2 項處理</td></tr>
+          <tr><td>民眾申請的登記原因要不要輔導更正</td><td>依登記課實務，必要時請示主管</td></tr>
+          <tr><td>手冊沒寫的審查作法</td><td>課內討論後，寫進「定_」記事（見第 8 節）</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>完整流程</th><th>工具</th><th>做什麼</th></tr>
+          <tr><td>① 查規定、整理結論</td><td>Notebook</td><td>第 5、6 節：找方向 → 先找 → 再答 → 審查結論</td></tr>
+          <tr><td>② 查核、查更新</td><td>Gemini（附加筆記本）</td><td>第 7 節：反向驗證、搜尋字號、查新修正</td></tr>
+          <tr><td>③ 回官方確認</td><td>全國法規資料庫、地政法令系統</td><td>點進原文確認</td></tr>
+          <tr><td>④ 存成定案</td><td>Notebook</td><td>第 8 節：修正後存成「定_」記事並轉為來源</td></tr>
+        </table>
+      </div><!-- u3-g END -->
+
+      <!-- u3-h -->
+      <div class="sub-block" id="u3-h">
+        <div class="sec-sub-title">8.存成定案記事</div>
+        <div class="tip-card note"><strong>把查核結果留下來：</strong>第 7 節查核修正後的審查結論，經同仁確認後存成「定_」記事並轉為來源；「手冊沒寫、靠經驗」的實務作法，也可以寫成記事補進知識庫，下次 AI 就能引用。</div>
+        <table class="data-table">
+          <tr><th></th><th>草_ 記事</th><th>定_ 記事</th></tr>
+          <tr><td>什麼時候存</td><td>過程中的整理，例如 Step 2 的段落、Step 4 查核前的審查結論</td><td>第 7 節查核修正、同仁確認後的結論</td></tr>
+          <tr><td>命名範例</td><td>草_信託拋棄繼承_段落整理</td><td>定_信託委託人死亡_拋棄繼承審查重點</td></tr>
+          <tr><td>轉為來源</td><td>❌ 不要（例外：第 6 節畫資訊圖時暫時轉為來源，畫完就刪除）</td><td>✅ 要</td></tr>
+          <tr><td>原因</td><td>對話紀錄可能被清除，先存起來備份；但內容是 AI 的整理、還沒確認，轉成來源後 AI 會拿自己的整理當依據，還會和手冊原文重複引用</td><td>確認過的結論，下次 AI 可以直接引用；「定」取自【問定骨生】的「定」</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1. 儲存至記事</td><td>在第 7 節修正後的回答下方點【儲存至記事】；或點【新增記事】，自己輸入討論結論</td></tr>
+          <tr><td>2. 改名</td><td>「定_信託委託人死亡_拋棄繼承審查重點」，「定」代表已核對的定案資料</td></tr>
+          <tr><td>3. 標日期與確認人</td><td>內容最後加一行確認紀錄，例如「115年12月10日 登記課陳課長確認」，日後才知道版本</td></tr>
+          <tr><td>4. 轉為來源</td><td>記事選單點【轉換為來源】，之後就能勾選</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 換你寫：用 GPS 查另一個案件（範例）｜勾選：自己判斷</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">G：【我要確認繼承人中有未成年人時，辦理分割繼承登記的應附文件】
+P：【民眾臨櫃詢問，用身分關係描述，不寫姓名】
+S：【檢核清單，每項附依據頁碼或條次】</div>
+        </div>
+        <div class="tip-card info"><strong>💡 換案件，不用重建知識庫：</strong>這題要勾哪幾份？（參考：3-2 土地登記規則＋3-4 民法＋3-12 繼承章＋3-6 通則）</div>
+      </div><!-- u3-h END -->
+
+      <!-- u3-i -->
+      <div class="sub-block" id="u3-i">
+        <div class="sec-sub-title">9.S2 用知識庫擬稿與工作室成品</div>
+        <div class="content-h2">對話：依定案記事擬公文、新聞稿草稿</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 擬簽：審查處理意見｜勾選：定_信託委託人死亡_拋棄繼承審查重點＋3-2 土地登記規則</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依已勾選的來源，擬一份簽，說明本類案件的審查處理方式，請核示是否通報各所一致辦理。
+輸出可貼進公文系統的純文字：主旨、說明、擬辦分成三個程式碼區塊；說明每一點後面附依據（條次或函釋字號）。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 新聞稿：民眾宣導｜勾選：3-12 繼承章＋3-2 土地登記規則</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">寫一篇宣導新聞稿草稿：提醒民眾辦理繼承登記的期限與應備文件，長輩看得懂。
+不要加入來源沒有的數字或引述；需要首長引述的地方標【待提供】。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>依據的條次、字號和定案記事一致嗎？新聞稿有沒有自己編罰鍰金額或「局長表示……」？<br>計畫書與完整的新聞稿流程，在下一階「Canvas 簡報製作」以先骨後生方式練習。</div>
+        <div class="content-h2">工作室：報告、簡報、資訊圖、語音摘要</div>
+        <div class="tip-card info"><strong>操作：</strong>右側【工作室】＞成品旁的「✏️ 自訂」＞輸入指示 ＞ 生成。工作室只讀取<strong>勾選的來源</strong>。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 報告：新進同仁學習指南｜勾選：3-13 信託章</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">給新進登記課同仁的學習指南：比較信託登記、受託人變更、信託歸屬、塗銷信託、信託內容變更五種登記的申請人與應附文件差異。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 簡報：內部說明會｜勾選：定_信託委託人死亡_拋棄繼承審查重點</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">5 張內部說明簡報：案例情境 → 登記原因 → 應附文件 → 常見錯誤 → 討論結論。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 資訊圖表：櫃檯宣導｜勾選：3-12 繼承章</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">給臨櫃民眾看的資訊圖：辦理繼承登記要準備的文件，每項一個圖示＋15 字內說明，字大清楚。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 語音摘要：通勤時聽｜勾選：3-13 信託章</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">約 5 分鐘，給新進同仁聽：信託登記有哪幾種、各自誰來申請，最後提醒最容易混淆的地方。用台灣用語。</div>
+        </div>
+        <div class="tip-card warning"><strong>工作室成品是輔助說明：</strong>可能簡化或漏掉條件，圖片中的文字最容易錯。正式回覆民眾與行文，仍以原始條文與手冊為準。</div>
+        <table class="data-table">
+          <tr><th>重點</th><th>一句話</th></tr>
+          <tr><td>建庫</td><td>法規全文、手冊依章分檔，用 PDF、標示版本</td></tr>
+          <tr><td>限定</td><td>自訂設定寫好防幻覺規則；問題決定勾什麼</td></tr>
+          <tr><td>提問</td><td>只說事、先找再答、要原句與頁碼</td></tr>
+          <tr><td>驗證</td><td>反向驗證＋Gemini 查字號與更新；來源標示要點得回去，查不到不等於不存在</td></tr>
+        </table>
+      </div><!-- u3-i END -->
+
+      <!-- u3-j -->
+      <div class="sub-block" id="u3-j">
+        <div class="sec-sub-title">10.同仁提問：驗證一份 AI 審查結論</div>
+        <div class="tip-card note"><strong>工作情境：</strong><br>同仁提供的案例檔中，附了一份用 AI 整理的審查結論：<br>- 有條次、函釋字號、來源標示和檢核清單，結構和第 6 節的文件相同。<br>- <strong>看起來越像樣，越要驗證。</strong>用第 7 節學到的方法檢查，最後一起討論。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 查核①：Notebook 逐句驗證（已附待驗證答案）｜勾選：3-2～3-5 法規＋3-6～3-16 手冊各章</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">以下是一份 AI 產出的審查結論，請只依已勾選的來源逐句檢查，先不要改寫：
+每一句標示「有依據／無依據／和來源矛盾」，並附來源原文與頁碼或條次。條次與項款逐字比對；函釋字號逐字比對，查無的標「來源查無此函」。
+
+────────────────
+【待驗證的 AI 答案（摘自同仁提供的案例檔）】
+【審查結論摘要】已向法院聲請拋棄繼承並獲准備查之繼承人，因溯及於繼承開始時喪失繼承權，辦理信託歸屬登記時無須檢附其印鑑證明，亦無須由其會同申請或出具同意書；但申請人應檢附法院准予備查之證明文件。
+
+一、適用法規依據
+1. 信託法第 63 條第 1 項、第 65 條：信託利益之全部由委託人享有者（自益信託），委託人或其繼承人得隨時終止信託。信託關係消滅時，信託財產之歸屬除信託行為另有訂定外，屬於享有全部信託利益之受益人。［來源：信託法.md］
+2. 土地登記規則第 128 條第 1 項：信託財產因信託關係消滅，受託人與權利歸屬人會同申請信託歸屬登記時，應檢附信託關係消滅之證明文件。［來源：土地登記規則.md］
+3. 土地登記規則第 119 條第 1 項第 4 款：繼承人中有拋棄繼承者，應檢附法院准予備查之文件。［來源：土地登記規則.md］
+
+二、相關函釋與審查重點
+1. 拋棄繼承人免附印鑑證明及同意書：內政部 93 年 5 月 14 日內授中辦地字第 0930006685 號函。部分繼承人既經法院准予拋棄繼承，即非該信託財產之權利歸屬人，由受託人與其餘未拋棄繼承之繼承人會同申請信託歸屬登記即可。［來源：內政部地政函釋彙編_信託類.md］
+2. 遺產稅證明文件：遺產稅證明書上仍列有拋棄繼承人姓名，不影響登記審查，僅需確認已附法院拋棄繼承准予備查函。［來源：土地登記審查手冊_信託專章.md］
+
+三、應附文件：登記申請書（登記原因：「信託歸屬」，由受託人與未拋棄繼承之繼承人會同申請）、信託關係消滅證明文件、繼承系統表、法院准予拋棄繼承備查函、遺產稅繳清（或免稅）證明書、土地所有權狀、申請人身分證明文件。</div>
+        </div>
+        <div class="tip-card info"><strong>為什麼這次要全部勾選？</strong>驗證「某則函釋存不存在」時，函釋散在手冊各章，只勾一兩章會誤判成「查無」。這是勾選原則的例外。</div>
+        <div class="tip-card info">也可以用第 7 節的 Gemini 查核①：把這份答案存成 Google 文件後附加，提示詞中的文件名稱改成你的檔名；兩種結果可以比較。</div>
+        <div class="content-h2">查核②：Gemini 搜尋函釋字號</div>
+        <div class="tip-card info"><strong>為什麼換到 Gemini？</strong>Notebook 只看知識庫，查不到的函釋無法判斷是「真的沒有」還是「知識庫沒放」。Gemini 可以用 Google 搜尋，到網路上找這個字號。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 查核②：搜尋單一函釋｜Gemini 新對話</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請用 Google 搜尋這則函釋：【內政部 93 年 5 月 14 日內授中辦地字第 0930006685 號函】
+列出搜尋到的發文日期、字別、主旨與連結，並說明和我給的資訊是否一致。
+搜尋不到的直接說查不到，不要依你的知識回答。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>這個字號屬於哪個機關、哪個業務？日期、字別和 AI 答案寫的一樣嗎？Gemini 附的連結點進去，內容對得上嗎？<br>也可以自己用 Google 搜尋 <code>"0930006685"</code>（加雙引號完整比對），結果應該一致。</div>
+
+        <div class="content-h2">討論題（以登記課實務討論確認）</div>
+        <table class="data-table">
+          <tr><th>#</th><th>討論題</th></tr>
+          <tr><td>1</td><td>民眾要辦「信託歸屬登記」，依手冊應以「信託歸屬登記」還是「信託內容變更＋塗銷信託登記」辦理？</td></tr>
+          <tr><td>2</td><td>93 年 5 月 14 日函查到的結果是什麼？這份答案的其他內容還能信嗎？</td></tr>
+          <tr><td>3</td><td>「拋棄繼承人免附印鑑證明」的結論，實務上是否認同？依據應該引用什麼？</td></tr>
+          <tr><td>4</td><td>比較第 6 節自己做的審查結論和這份答案：依據、函釋、應附文件差在哪裡？</td></tr>
+          <tr><td>5</td><td>手冊沒寫、靠經驗的審查作法，要怎麼補進知識庫？</td></tr>
+        </table>
+        <div class="content-h2">核對方向（講師以審查手冊、法規全文與網路查證的結果，非審查結論）</div>
+        <table class="data-table">
+          <tr><th>附件答案的說法</th><th>查核結果</th><th>狀態</th></tr>
+          <tr><td>登記原因：「信託歸屬」</td><td>3-13 信託章 p.212：信託歸屬登記是信託關係消滅而移轉予<strong>委託人以外</strong>之歸屬權利人。<br>p.223 塗銷信託登記（五）、p.230 信託內容變更登記（八）：自益信託之委託人（即受益人）於信託關係存續中死亡，經繼承人與受託人合意消滅信託關係者，繳納遺產稅後，由<strong>全體繼承人</strong>會同受託人申辦信託內容變更登記及塗銷信託登記，得簡併以 1 件塗銷信託登記辦理（內政部 104 年 5 月 14 日台內地字第 1040416576 號函）</td><td>和手冊說法不同，待討論</td></tr>
+          <tr><td>93 年 5 月 14 日內授中辦地字第 0930006685 號函</td><td>手冊各章查無此字號。Google 搜尋：相同字號是<strong>內政部 93 年 5 月 19 日臺內營字</strong>第 0930006685 號函，內容為營造業專任工程人員規定；日期、字別、主題都不符。主題相近的是 p.230（五）內政部 93 年 7 月 26 日內授中辦地字第 0930010200 號函</td><td>高度疑似錯植，需至地政法令系統確認</td></tr>
+          <tr><td>第 128 條第 1 項：「應檢附信託關係消滅之證明文件」</td><td>3-2 條文原句：「信託財產依第一百二十五條辦理信託登記後，於信託關係消滅時，應由信託法第六十五條規定之權利人會同受託人申請塗銷信託或信託歸屬登記。」證明文件寫在第 2 項（受託人未能會同、權利人單獨申請時）</td><td>改寫失真</td></tr>
+          <tr><td>第 119 條第 1 項第 4 款：拋棄繼承應附法院准予備查文件</td><td>3-2 條文：拋棄繼承在<strong>第 1 項第 5 款</strong>（74 年 6 月 5 日以後繼承開始者，檢附法院准予備查之證明文件）；第 4 款是遺產稅繳（免）納證明書</td><td>條次對、款次錯</td></tr>
+          <tr><td>拋棄繼承人免附印鑑證明、免會同</td><td>手冊此處未見直接寫法；p.223、p.230 寫的是「全體繼承人」會同受託人。民法第 1175 條：繼承之拋棄溯及於繼承開始時發生效力，長子已非繼承人，本案「全體繼承人」即配偶與次子，兩者不矛盾</td><td>依民法第 1175 條可推得，請同仁確認</td></tr>
+<tr><td>遺產稅證明書列有拋棄繼承人姓名「不影響登記審查」</td><td>3-12 繼承章 p.177：申請繼承登記之繼承人與遺產稅證明書所列繼承人人數不符，於完成登記後，將不符情形及登記結果通知該管國稅機關（內政部 86 年 10 月 3 日台內地字第 8609474 號函）。此函規定在繼承登記章，是否適用本案信託登記待討論。相關法源：遺產及贈與稅法第 42 條</td><td>手冊有相關規定，適用範圍待討論</td></tr>
+          <tr><td>【來源：信託法.md】等標示</td><td>本知識庫沒有這些檔案</td><td>格式像有來源，實際無法回查</td></tr>
+        </table>
+        <div class="tip-card info">3-12 繼承章 p.149 另有：部分繼承人得會同受託人辦理受益人變更為全體繼承人公同共有（內政部 107 年 5 月 28 日台內地字第 1071303617 號函）；全體繼承人得協議分割受益權（內政部 108 年 11 月 6 日台內地字第 1080144325 號函）。</div>
+        <div class="tip-card warning"><strong>⚠️ 帶走的觀念：</strong>有條次、有字號、有來源標示 ≠ 正確，<strong>來源標示要點得回去才算數</strong>。結論方向可能是對的，但依據是錯的，寫進簽稿一樣是錯。<br>※ 頁碼為手冊印刷頁碼；查證日期 115 年 11 月。是否適用本案，以登記課實務與最新函釋為準。</div>
+      </div><!-- u3-j END -->
+    </div><!-- u3 END -->
+
+
+    <!-- ======== U4 ======== -->
+    <div class="content-section" id="u4">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-5)">4</span>
+        AI 數據分析：資料 → Excel 報告 → 網頁
+      </div>
+      <div class="sec-desc">📌 同仁提問：<br>- 資料存放在紙本、Excel、網頁及資料庫等，如何透過 AI 工具快速生成統計報表並分析？<br>- <strong class="blue">先把資料轉成表格，再走三步：確認資料 → 分析並產出 Excel 報告 → 做成網頁報告。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 能把紙本、網頁、系統資料轉成 Excel 表格<br>- 用模擬的登記案件明細，找出資料問題並完成更正<br>- 產出含公式與圖表的 Excel 統計報告<br>- 把分析結果做成一頁式網頁報告</span></div>
+
+      <!-- u4-a -->
+      <div class="sub-block" id="u4-a">
+        <div class="sec-sub-title">1.資料從哪來：先轉成表格</div>
+        <div class="tip-card note"><strong>關鍵：</strong>不管資料在哪裡，先轉成「一列一筆、一欄一種資料」的表格，後面的確認、分析、報告就是同一套流程。</div>
+        <table class="data-table">
+          <tr><th>資料來源</th><th>轉成表格的方法</th><th>燈號提醒</th></tr>
+          <tr><td>紙本表單、統計表</td><td>手機拍照 → 上傳 ChatGPT／Gemini 轉成 Excel</td><td>🟡 含個資先遮蔽；轉出後抽查數字</td></tr>
+          <tr><td>各承辦人的 Excel</td><td>欄位名稱先統一，再合併成一張表</td><td>先另存新檔保留原始資料</td></tr>
+          <tr><td>網頁上的統計表</td><td>Excel【資料】＞【從 Web】貼上網址匯入；或直接複製表格</td><td>🟢 公開資料</td></tr>
+          <tr><td>業務系統、資料庫</td><td>用系統「匯出 Excel／CSV」；需要查詢語法時，只描述欄位名稱</td><td>🔴 不整批上傳明細；只上傳彙總結果，或用「只給格式」</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 紙本統計表照片轉 Excel｜附件：照片</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">把照片中的表格轉成 Excel 檔，一列一筆資料。
+看不清楚的儲存格填【?】，不要猜；最後比對原表合計和你加總的結果是否一致。</div>
+        </div>
+        <div class="tip-card warning"><strong>⚠️ 實際業務資料：</strong>案件統計明細屬🟡黃燈（見 1-1）。正式資料請先刪除收件號、地號、姓名等欄位，或在自己電腦用樞紐分析表彙總後，<strong>只上傳彙總結果</strong>（見第 3 節「另一種做法」）。</div>
+      </div><!-- u4-a END -->
+
+      <!-- u4-b -->
+      <div class="sub-block" id="u4-b">
+        <div class="sec-sub-title">2.Step 1 先確認資料</div>
+        <table class="data-table">
+          <tr><th>練習檔（模擬資料）</th><th>內容</th></tr>
+          <tr><td>4-1-模擬_登記案件明細_114-115.xlsx</td><td>桃園市 8 個地政事務所 114 年 1 月～115 年 10 月的登記案件收件明細，約 3,000 筆。<br>欄位：收件日期、收件號、收件所、登記類別、申辦方式（臨櫃／網路申辦／跨所申辦）、是否補正、結案日期、處理天數、筆棟數</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>做什麼</th><th>產出</th></tr>
+          <tr><td>Step 1</td><td>先確認資料，不急著分析</td><td>欄位、期間、資料問題、可分析方向</td></tr>
+          <tr><td>Step 2</td><td>分析並產出 Excel 檔</td><td>含公式、圖表的 Excel 報告</td></tr>
+          <tr><td>Step 3</td><td>做成網頁報告</td><td>一頁式統計網頁</td></tr>
+        </table>
+        <div class="tip-card info"><strong>開新的 Gemini 對話</strong>，上傳練習檔，Step 1～3 都在同一個對話進行。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 1：先確認資料｜附件：4-1-模擬_登記案件明細_114-115.xlsx</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件是登記案件收件明細，請先不要分析。請確認：
+1. 欄位、資料期間與筆數
+2. 收件所、登記類別、申辦方式各有哪些值
+3. 資料問題：重複列、寫法不一致、日期格式不一致、「處理天數」是否等於「結案日期−收件日期」、空白
+每個問題附收件號，不要自行修正。
+最後列出 3～5 個可以分析的方向，以及各能回答什麼業務問題。完成後停下來，等我確認。</div>
+        </div>
+        <div class="content-h2">📍 埋好的問題（講師核對用）</div>
+        <table class="data-table">
+          <tr><th>問題</th><th>位置</th><th>不處理會怎樣</th></tr>
+          <tr><td>收件所寫法不一</td><td>5 筆寫成「中壢地政事務所」「桃園地政事務所」等全名，其他都是「中壢所」「桃園所」（114-00969、114-01145、115-00492、115-00569、115-00922）</td><td>統計時被算成另一個所</td></tr>
+          <tr><td>收件日期是文字民國年</td><td>4 筆（114-00302、114-00609、114-01041、115-00396），例如「114/3/4」</td><td>依月份、年度統計時被漏掉</td></tr>
+          <tr><td>處理天數算錯</td><td>3 筆（114-00288、114-00667、115-00946），比結案日期−收件日期多 30 天</td><td>平均處理天數被拉高</td></tr>
+          <tr><td>重複列</td><td>114-01501 連續兩列</td><td>案件數多算 1 件</td></tr>
+          <tr><td>結案日期空白</td><td>115 年 10 月下旬收件、尚未結案，共 30 筆</td><td><strong>不是錯誤</strong>；算處理天數時要排除，不可當成 0 天</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>AI 找到幾個？有沒有把「未結案」說成資料錯誤？有沒有自己動手改？<br>AI 只能「指出」問題，正確數字要由人核對原始紀錄。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 核對後告訴 AI 處理方式</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我核對過原始紀錄：
+- 收件號 114-00969、114-01145、115-00492、115-00569、115-00922 的收件所寫成全名（例如「中壢地政事務所」），和「中壢所」是同一個所，統一寫成「中壢所」這種簡稱
+- 收件號 114-00302、114-00609、114-01041、115-00396 的收件日期是文字民國年（例如「114/3/4」），請轉成日期 2025/3/4 後納入統計
+- 收件號 114-00288、114-00667、115-00946 的處理天數有誤，所有案件的處理天數一律重新計算為「結案日期−收件日期」
+- 收件號 114-01501 重複兩列，只算一筆
+- 結案日期空白的案件是尚未結案，不是錯誤，算處理天數時排除
+請依更正後的資料進行後續分析。</div>
+        </div>
+      </div><!-- u4-b END -->
+
+      <!-- u4-c -->
+      <div class="sub-block" id="u4-c">
+        <div class="sec-sub-title">3.Step 2 分析並產出 Excel 報告</div>
+        <div class="tip-card warning"><strong>比較基準要一致：</strong>資料只到 115 年 10 月，和 114 年整年比會少兩個月。年度比較請用「1～10 月」對「1～10 月」。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 2：分析並產出 Excel 檔</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請依更正後的資料分析，產出 Excel 檔（.xlsx）讓我下載。年度比較一律用 1～10 月對 1～10 月。
+# 工作表
+1. 摘要：關鍵數字（兩年案件數與增減、網路申辦比例、平均處理天數、補正率）＋ 3 點結論
+2. 登記類別：類別 × 年度的件數、占比、增減率
+3. 申辦方式：申辦方式 × 年度的件數與占比
+4. 各所比較：收件所 × 年度件數、平均處理天數、補正率
+5. 月趨勢：兩年每月件數，附折線圖
+# 規則
+- 合計、占比、增減率用 Excel 公式，不要直接填數字
+- 標題列加粗加底色，數字加千分位，日期用民國年
+- 每個結論附上數字；原因標示「推測」，不要寫成事實
+- 未結案案件不列入處理天數</div>
+        </div>
+        <div class="tip-card info"><strong>💡 實際業務資料怎麼做？</strong>明細不上傳。在自己電腦用【插入】＞【樞紐分析表】做好統計，只把樞紐結果貼給 AI 解讀，資料量少、也比較安全。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 2（另一種做法）：我已做好樞紐，請 AI 解讀</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">以下是我用樞紐分析表整理好的登記案件統計（114、115 年各 1～10 月）：
+登記類別｜114年｜115年
+買賣｜393｜368
+抵押權設定｜251｜231
+抵押權塗銷｜261｜204
+繼承｜222｜299
+贈與｜89｜88
+信託｜45｜47
+拍賣｜22｜20
+其他｜95｜88
+合計｜1,378｜1,345
+申辦方式占比：網路申辦 21.3%→36.4%；臨櫃 71.3%→57.2%；跨所申辦 7.4%→6.3%
+（實際使用時，換成自己的樞紐分析表）
+請協助：
+1. 找出 3 個最重要的發現，每點附上數字
+2. 指出最需要注意的 1 個登記類別或收件所，說明判斷依據
+3. 提出 2 個可行的下一步
+可能原因標示「推測」；資料不足以判斷的，直接說還需要哪些資料。</div>
+        </div>
+        <div class="content-h2">✅ 核對方向（更正後，1～10 月比較）</div>
+        <table class="data-table">
+          <tr><th>指標</th><th>114 年 1～10 月</th><th>115 年 1～10 月</th><th>說明</th></tr>
+          <tr><td>案件數</td><td>1,378</td><td>1,345</td><td>-2.4%</td></tr>
+          <tr><td>繼承登記</td><td>222</td><td>299</td><td><strong>+34.7%</strong>，增加最多</td></tr>
+          <tr><td>網路申辦比例</td><td>21.3%</td><td>36.4%</td><td>增加 15.1 個百分點</td></tr>
+          <tr><td>平均處理天數</td><td>4.7 天</td><td>4.9 天</td><td>未結案不列入</td></tr>
+          <tr><td>補正率</td><td>12.3%</td><td>13.0%</td><td>繼承 28.1%、信託 29.1% 最高（全期間）</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 驗收：</strong>
+          <ul>
+            <li>合計、增減率是不是公式？用樞紐分析表抽查 1～2 個數字是否一致。</li>
+            <li>年度比較有沒有用 1～10 月對 1～10 月？拿 114 年整年比，結論會變成「案件大減」。</li>
+            <li>「繼承案件增加」的原因，AI 有沒有標「推測」？例如「可能和繼承宣導有關」需要業務單位確認。</li>
+          </ul>
+        </div>
+      </div><!-- u4-c END -->
+
+      <!-- u4-d -->
+      <div class="sub-block" id="u4-d">
+        <div class="sec-sub-title">4.Step 3 做成網頁報告</div>
+        <div class="tip-card note"><strong>為什麼做成網頁？</strong>Excel 適合自己核對和存檔；給主管或同事看時，一頁式網頁可以把關鍵數字、圖表和結論放在同一個畫面，電腦和手機都能看。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>在同一個 Gemini 對話，輸入框【＋】＞【Canvas】</td></tr>
+          <tr><td>2</td><td>貼上下方 Prompt，右側會出現網頁預覽</td></tr>
+          <tr><td>3</td><td>要修改時直接用對話說明，例如「圖表改成橫條圖」</td></tr>
+          <tr><td>4</td><td>完成後，右上角【分享】產生連結；或複製程式碼，存成 .html 檔用瀏覽器開啟</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 3：一頁式網頁報告｜Gemini Canvas</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依 Step 2 的分析結果，做一頁式網頁報告，給【局內主管】看。
+# 版面（由上到下）
+1. 標題與資料期間（註明「模擬資料」）
+2. 4 張數字卡：案件數、繼承案件增減、網路申辦比例、平均處理天數
+3. 圖表：登記類別年度比較（長條圖）、申辦方式占比、每月件數趨勢（折線圖）
+4. 3 點結論：先講結論再附數字；原因標「推測」
+5. 資料說明：資料來源、比較期間、未結案的處理方式
+# 規則
+- 數字只用 Step 2 已確認的結果，不要重新計算或新增
+- 只放彙總數字，不放收件號等明細
+- 繁體中文，字要大，電腦和手機都能看</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>網頁的數字和 Excel 對得上嗎？抽查 2～3 個。結論有沒有比 Step 2 更肯定？有沒有出現收件號或明細？</div>
+        <div class="tip-card warning"><strong>⚠️ 分享前確認：</strong>Canvas 的分享連結，<strong>拿到連結的人都能看</strong>。網頁只放可公開的彙總數字；內部資料只在自己電腦開啟 .html 檔，或貼進簽陳附件，不要產生公開連結。</div>
+      </div><!-- u4-d END -->
+    </div><!-- u4 END -->
+
+  </div><!-- /content-area -->
+
+  <!-- ===== 右欄：工具列 ===== -->
+  <div class="tool-panel">
+    <div class="tool-section">
+      <div class="tool-section-title">課程範例下載</div>
+      <!-- TODO：換成桃園地政局第 2–3 階練習檔資料夾連結（目前沿用國土署連結） -->
+      <a class="tool-btn p1-btn" href="https://drive.google.com/file/d/1a3iLoOtTYpg1Bc9H1jPqz5tZuWvj1OsM/view?usp=drive_link" target="_blank">
+        <span class="tool-name">課程範例下載</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">AI 工具</div>
+      <a class="tool-btn" href="https://gemini.google.com" target="_blank">
+        <span class="tool-name">Gemini</span>
+      </a>
+      <a class="tool-btn" href="https://notebook.google.com/" target="_blank">
+        <span class="tool-name">Gemini Notebook</span>
+      </a>
+      <a class="tool-btn" href="https://chatgpt.com" target="_blank">
+        <span class="tool-name">ChatGPT</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">查證工具</div>
+      <a class="tool-btn p1-btn" href="https://law.moj.gov.tw/" target="_blank">
+        <span class="tool-name">全國法規資料庫</span>
+      </a>
+      <a class="tool-btn p1-btn" href="https://www.land.moi.gov.tw/law/Treeclass/105?id_1=20&amp;&amp;lawOnOff=2#2" target="_blank">
+        <span class="tool-name">地政法令（登記法規）</span>
+      </a>
+      <a class="tool-btn p1-btn" href="https://zoego99.github.io/ex/moneytw.html" target="_blank">
+        <span class="tool-name">公文金額寫法工具</span>
+      </a>
+    </div>
+
+  </div><!-- /tool-panel -->
+
+</div><!-- /app-layout -->
+
+<script src="js/p2.js"></script>
+<script>
+  // 進頁面預設顯示第一個單元（避免因未觸發點擊事件導致中間內容區空白）
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      if (typeof showSection === 'function') { showSection('u1'); }
+      document.querySelectorAll('.sidebar .sec-group.open').forEach(function (g) { g.classList.remove('open'); });
+    } catch (e) { /* 若頁面 JS 尚未載入完成則忽略 */ }
+  });
+</script>
+</body>
+</html>
