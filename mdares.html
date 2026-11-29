@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>農業部苗栗區農業改良場｜AI 應用在 LibreOffice</title>
+<link rel="icon" href="./logo2.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/p2.css">
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo"><img src="./logo.svg" alt="" class="logo"></div>
+    <div class="nav-text">
+      <span class="nav-title">農業部苗栗區農業改良場｜AI 應用在 LibreOffice</span>
+      <span class="nav-sub">心怡｜zoego99@gmail.com</span>
+    </div>
+  </a>
+</nav>
+
+<!-- ===== 三欄版面 ===== -->
+<div class="app-layout">
+
+  <!-- ===== 左欄：導覽 ===== -->
+  <div class="sidebar">
+    <div class="sidebar-header">課程單元</div>
+    <div class="sidebar-scroll">
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u1" onclick="showSection('u1')">
+          <span class="sec-num" style="background:var(--sec-1)">1</span>
+          AI 指令設計與<br>公部門使用原則
+        </button>
+        <button class="sec-sub-btn" id="btn-u1-a" onclick="showSub('u1','u1-a')">1.公部門使用 AI 的基本原則</button>
+        <button class="sec-sub-btn" id="btn-u1-b" onclick="showSub('u1','u1-b')">2.GPS 三步驟：把需求說清楚</button>
+        <button class="sec-sub-btn" id="btn-u1-c" onclick="showSub('u1','u1-c')">3.問定骨生：讓 AI 先問清楚</button>
+        <button class="sec-sub-btn" id="btn-u1-d" onclick="showSub('u1','u1-d')">4.AI 與 LibreOffice 銜接</button>
+        <button class="sec-sub-btn" id="btn-u1-e" onclick="showSub('u1','u1-e')">5.練1：口語說需求 → 復函</button>
+        <button class="sec-sub-btn" id="btn-u1-f" onclick="showSub('u1','u1-f')">6.練2：來文摘要與簽稿</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u2" onclick="showSection('u2')">
+          <span class="sec-num" style="background:var(--sec-3)">2</span>
+          AI＋Writer<br>會議紀錄整理
+        </button>
+        <button class="sec-sub-btn" id="btn-u2-a" onclick="showSub('u2','u2-a')">1.練習檔與逐字稿資安</button>
+        <button class="sec-sub-btn" id="btn-u2-b" onclick="showSub('u2','u2-b')">2.人員 → 骨架 → 紀錄</button>
+        <button class="sec-sub-btn" id="btn-u2-c" onclick="showSub('u2','u2-c')">3.回到 Writer 核對完成</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u3" onclick="showSection('u3')">
+          <span class="sec-num" style="background:var(--sec-4)">3</span>
+          把工作流程<br>訂成技能（Skill）
+        </button>
+        <button class="sec-sub-btn" id="btn-u3-a" onclick="showSub('u3','u3-a')">1.認識技能（Skill）</button>
+        <button class="sec-sub-btn" id="btn-u3-b" onclick="showSub('u3','u3-b')">2.回顧對話，建立技能</button>
+        <button class="sec-sub-btn" id="btn-u3-c" onclick="showSub('u3','u3-c')">3.新逐字稿測試技能</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u4" onclick="showSection('u4')">
+          <span class="sec-num" style="background:var(--sec-5)">4</span>
+          Gemini Notebook<br>業務知識庫
+        </button>
+        <button class="sec-sub-btn" id="btn-u4-a" onclick="showSub('u4','u4-a')">1.建立筆記本</button>
+        <button class="sec-sub-btn" id="btn-u4-b" onclick="showSub('u4','u4-b')">2.勾選來源</button>
+        <button class="sec-sub-btn" id="btn-u4-c" onclick="showSub('u4','u4-c')">3.依來源對話與回查</button>
+        <button class="sec-sub-btn" id="btn-u4-d" onclick="showSub('u4','u4-d')">4.工作室：圖表、簡報、影片</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u5" onclick="showSection('u5')">
+          <span class="sec-num" style="background:var(--sec-6)">5</span>
+          LibreOffice<br>環境確認
+        </button>
+        <button class="sec-sub-btn" id="btn-u5-a" onclick="showSub('u5','u5-a')">1.介面與基本設定</button>
+        <button class="sec-sub-btn" id="btn-u5-b" onclick="showSub('u5','u5-b')">2.Word 文件轉入 Writer</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u6" onclick="showSection('u6')">
+          <span class="sec-num" style="background:var(--sec-2,#5b8def)">6</span>
+          Writer<br>段落排版技巧
+        </button>
+        <button class="sec-sub-btn" id="btn-u6-a" onclick="showSub('u6','u6-a')">1.段落縮排與行距</button>
+        <button class="sec-sub-btn" id="btn-u6-b" onclick="showSub('u6','u6-b')">2.練習檔：段落設定逐頁練</button>
+        <button class="sec-sub-btn" id="btn-u6-c" onclick="showSub('u6','u6-c')">3.清除格式與常規表達式</button>
+        <button class="sec-sub-btn" id="btn-u6-d" onclick="showSub('u6','u6-d')">4.實作：整理 AI 貼入的文字</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u7" onclick="showSection('u7')">
+          <span class="sec-num" style="background:var(--sec-7,#8a6bd1)">7</span>
+          AI 輔助 Calc<br>公式與數據分析
+        </button>
+        <button class="sec-sub-btn" id="btn-u7-a" onclick="showSub('u7','u7-a')">1.公式：截圖給 AI</button>
+        <button class="sec-sub-btn" id="btn-u7-b" onclick="showSub('u7','u7-b')">2.數據分析 Step 1 先判斷資料</button>
+        <button class="sec-sub-btn" id="btn-u7-c" onclick="showSub('u7','u7-c')">3.Step 2 摘要分析並下載</button>
+        <button class="sec-sub-btn" id="btn-u7-d" onclick="showSub('u7','u7-d')">4.下載檔轉成 Calc 格式</button>
+      </div>
+
+    </div>
+  </div><!-- /sidebar -->
+
+  <!-- ===== 中欄：主內容 ===== -->
+  <div class="content-area" id="contentArea">
+
+    <!-- ======== U1 ======== -->
+    <div class="content-section" id="u1">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-1)">1</span>
+        AI 指令設計與公部門使用原則
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- AI 能大幅縮短文書整理時間，但公部門使用必須兼顧資訊安全與承辦人的最終判斷責任。<br><strong class="blue">- 先守住資安、學會「說清楚」，再用兩個練習把來文、函稿交給 AI 擬第一版。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 能用【紅黃綠燈】判斷資料能不能交給 AI<br>- 用 GPS 三步驟與【問定骨生】把需求說清楚<br>- 練1：口語說需求 → AI 反問 → 依範本產出復函<br>- 練2：來文 → 摘要 → 期限 → 依範本產出簽稿</span></div>
+
+      <!-- u1-a -->
+      <div class="sub-block" id="u1-a">
+        <div class="sec-sub-title">1.公部門使用 AI 的基本原則</div>
+        <div class="tip-card note">輸入前先想一秒：<strong>這份資料如果外流，會不會造成機關、農友或廠商的困擾？</strong></div>
+        <table class="data-table">
+          <tr><th>燈號</th><th>資料類型（舉例）</th><th>處理方式</th></tr>
+          <tr><td><strong>🔴 紅燈：不輸入</strong></td><td>機密文書、個人資料（身分證字號、電話、住址）、未公開的審查意見、採購底價與評選資料</td><td>由承辦人親自處理，不使用外部 AI</td></tr>
+          <tr><td><strong>🟡 黃燈：處理後再輸入</strong></td><td>內部簽稿、會議紀錄、含農友姓名／地號／金額的資料、未發表的試驗數據</td><td>先去識別化、只取需要的段落，並確認機關規範</td></tr>
+          <tr><td><strong>🟢 綠燈：可使用</strong></td><td>已公開的法規、新聞稿、技術專刊、公開計畫、空白表單、一般性問題</td><td>直接使用，但產出仍需查核</td></tr>
+        </table>
+        <div class="tip-card note"><strong>行政院使用生成式 AI 參考指引重點：</strong>
+          <ul>
+            <li>機密文書由業務承辦人親自撰寫，不使用生成式 AI。</li>
+            <li>不向生成式 AI 提供應保密、個人資料及未經機關同意公開的資訊。</li>
+            <li>AI 產出不得未經確認就直接作為行政行為或決策的唯一依據。</li>
+            <li>以 AI 協助執行業務時，應適當揭露。</li>
+          </ul>
+          ※ 實際使用範圍與方式，以所屬機關訂定之資訊安全與 AI 使用規範為準。</div>
+        <div class="tip-card info"><strong>💡 建議做法：</strong>處理黃燈資料時，改用 Gemini【暫時對話】或 ChatGPT【暫時聊天】，對話不留紀錄、不用於訓練。<br><strong class="red">任何設定都不等於可以輸入機密資料，紅燈資料一律不輸入。</strong></div>
+        <div class="content-img80">
+          <a href="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares01.jpg" target="_blank"><img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares01.jpg" alt="會問，AI 才能真正幫上忙"></a>
+        </div>
+      </div><!-- u1-a END -->
+
+      <!-- u1-b -->
+      <div class="sub-block" id="u1-b">
+        <div class="sec-sub-title">2.GPS 三步驟：把需求說清楚</div>
+        <div class="tip-card note">問 AI 卻得不到想要的答案，問題往往出在沒說清楚「<strong>要做什麼、手上有什麼、最後要交出什麼</strong>」。</div>
+        <table class="data-table">
+          <tr><th>GPS</th><th>要說清楚什麼</th><th>農改場範例</th></tr>
+          <tr><td><strong>G－Goal</strong><br>目標</td><td>我是誰？要達成什麼？</td><td>我是【推廣承辦人】，要讓農友報名【有機栽培講習會】</td></tr>
+          <tr><td><strong>P－Position</strong><br>背景資料</td><td>現在的情境、手上的資料、限制</td><td>講習在【本場會議室】，名額【40 人】；資料沒寫的不要猜</td></tr>
+          <tr><td><strong>S－Shape</strong><br>成果格式</td><td>最後要交付的格式</td><td>一份【報名通知】＋一則【LINE 短訊】</td></tr>
+        </table>
+        <div class="content-h2">實作：同一個需求，不同問法</div>
+        <table class="data-table">
+          <tr><th>問法</th><th>這樣問</th><th>AI 回覆的差異</th></tr>
+          <tr><td>簡單詢問</td><td>幫我寫一份講習會通知。</td><td>內容籠統，日期、地點、對象都是 AI 自己編的</td></tr>
+          <tr><td>GPS 問法</td><td>見下方 Prompt</td><td>依實際資料產出，缺的資訊標【待確認】，直接修改使用</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt｜GPS 問法（請把【 】改成自己的狀況）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我是【農業試驗單位的推廣承辦人】，要邀請【轄區農友】報名【有機水稻栽培講習會】。
+資料：日期【115 年 3 月 12 日（四）上午 9:00–12:00】、地點【本場第一會議室】、名額【40 人】、報名方式【電話或洽所屬農會】。
+請產出：
+1. 一份正式的報名通知（標題、說明、時間地點、報名方式、注意事項）
+2. 一則 80 字內的 LINE 短訊版本
+資料沒寫的地方標示【待確認】，不要自行補充。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 這一步要看什麼：</strong>
+          <ul>
+            <li>日期、星期、時間有沒有被 AI 改掉？</li>
+            <li>報名電話、費用等資料中沒有的內容，有沒有被「編」出來？還是有標【待確認】？</li>
+          </ul>
+        </div>
+        <div class="content-img70">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares02.jpg" alt="小技巧：詢問多個問題時分批進行">
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt｜分批進行：加在提示詞最後</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">列完後停止，等我確認要先談哪一個主題。
+這個主題確認後，我會再說「下一個主題」。</div>
+        </div>
+      </div><!-- u1-b END -->
+
+      <!-- u1-c -->
+      <div class="sub-block" id="u1-c">
+        <div class="sec-sub-title">3.【問定骨生】：讓 AI 先問清楚再寫</div>
+        <div class="tip-card note">用 AI【問】出溝通盲點、【定】出正確標準、接著拉出邏輯【骨】架、最後才【生】出成品。</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares03.jpg" alt="問定骨生四步驟">
+        </div>
+        <table class="data-table">
+          <tr><th>工作情況</th><th>建議流程</th><th>本課練習</th></tr>
+          <tr><td>需求很清楚、任務簡單</td><td>直接問（GPS）</td><td>第 2 節講習會通知</td></tr>
+          <tr><td>有想法，但說不完整</td><td>問 → 定</td><td>練1：口語說需求 → 復函</td></tr>
+          <tr><td>有來文、有範本的公文</td><td>定 → 骨 → 生</td><td>練2：來文摘要與簽稿</td></tr>
+        </table>
+        <div class="content-h2">常用追問句</div>
+        <table class="data-table">
+          <tr><th>想要</th><th>可以這樣說</th></tr>
+          <tr><td>更短</td><td>請濃縮成 3 行，給主管在手機上看</td></tr>
+          <tr><td>更具體</td><td>請把每一點改成：做什麼、誰負責、什麼時候完成</td></tr>
+          <tr><td>換對象</td><td>同樣內容，改成給農友看的白話說明</td></tr>
+          <tr><td>找依據</td><td>每一點請標示在原文的哪一段</td></tr>
+          <tr><td>找漏掉的</td><td>還有哪些資訊不清楚、需要我再確認的？</td></tr>
+        </table>
+      </div><!-- u1-c END -->
+
+      <!-- u1-d -->
+      <div class="sub-block" id="u1-d">
+        <div class="sec-sub-title">4.AI 與 LibreOffice 銜接</div>
+        <div class="tip-card info"><strong>AI 負責內容與結構，Writer 負責正式格式。</strong><br>- 提問時可用 Markdown（MD）讓層次清楚。<br>- 輸出時請 AI 改用「一、（一）、1.」編號，貼回 Writer 就不必再刪 #、** 等符號。<br>- AI 產出的 Word 檔（.docx）可以直接用 Writer 開啟編修；開啟後的檢查重點見單元 5。</div>
+        <table class="data-table">
+          <tr><th>用途</th><th>快速鍵／語法</th></tr>
+          <tr><td>純文字貼入（不帶 AI 網頁格式）</td><td>Ctrl＋Shift＋V（Writer：選【未格式化文字】）</td></tr>
+          <tr><td>輸入框內換行，不送出</td><td>Shift＋Enter</td></tr>
+          <tr><td>項目降階／升階</td><td>Tab／Shift＋Tab</td></tr>
+          <tr><td>提問用 MD：標題／項目符號</td><td>#、##、###／- 項目</td></tr>
+        </table>
+      </div><!-- u1-d END -->
+
+      <!-- u1-e -->
+      <div class="sub-block" id="u1-e">
+        <div class="sec-sub-title">5.【練1】口語說需求 → AI 反問 → 依範本產出復函</div>
+        <div class="tip-card note"><strong>工作情境：</strong>要寫一份完整提示詞太累，常常乾脆不用 AI。其實<strong>不用一次寫完整</strong>：先用口語把想到的說出來（手機語音輸入也可以），讓 AI 反問你、提醒你沒想到的地方，確認後再產出。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>你做什麼</th><th>AI 做什麼</th></tr>
+          <tr><td>① 說</td><td>用口語把想到的全部說出來，不用排順序</td><td>整理成背景／目標／限制／格式</td></tr>
+          <tr><td>② 問</td><td>回答 AI 的反問，或回覆「照建議」</td><td>反問缺少的資訊，並提醒「你可能沒想到」的地方</td></tr>
+          <tr><td>③ 生</td><td>確認後說「開始」</td><td>依範本產出成品</td></tr>
+        </table>
+        <div class="tip-card info"><strong>📂 練習檔：</strong>1-3-函稿範本_蔬菜安全用藥宣導會.docx（本場的函稿格式範本，模擬）<br><strong>開一個新的 Gemini 對話</strong>：先貼 Prompt ①②，把【用口語說出來】換成下方口述；AI 反問後回答，再上傳範本、貼 Prompt ③。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt ①② — 用 AI 問 AI（萬用開頭，可存起來每次用）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我接下來會用口語隨便講我的需求，先不要產出成品。請你：
+1. 把我的話整理成：背景／目標／限制／輸出格式
+2. 問我最多 5 個需要補充的問題（一次問完），每一題都直接附上你的「建議答案」
+3. 提醒我「可能沒想到」的地方：容易漏掉的單位、期限、費用、格式要求
+4. 我可以逐題回答，也可以只回覆「照建議」；等我說「開始」後，才產出成品
+
+我的需求：【用口語說出來】</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📄 我的口述（模擬，可改用語音輸入自己講一次）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我要回一份函給苗栗縣○○鄉農會，他們前幾天來函，想請我們派講師去講草莓炭疽病的防治。
+時間是 12 月 10 號星期四下午，在他們農會二樓會議室。
+我們同意，派作物環境課的研究人員 1 位去講。
+講義我們會先寄電子檔，他們自己印，大概要印 60 份。
+請他們準備投影機跟麥克風，講師的交通我們自己處理。
+副本給我們推廣課。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 AI 反問時要看什麼：</strong>
+          <ul>
+            <li>AI 有沒有問到「來函日期、文號」？口述故意沒講，這是 AI 應該反問的。</li>
+            <li>下午「幾點到幾點」沒講，AI 有沒有問？</li>
+            <li>講座鐘點費口述沒提到，AI 有沒有提醒？不知道的就回答「不確定，標待確認」。</li>
+          </ul>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt ③ — 開始：依範本產出復函｜附件：1-3-函稿範本_蔬菜安全用藥宣導會.docx</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">開始。依附件函稿範本的格式，把剛才確認的內容寫成復函，提供 Word 檔下載：
+- 沿用範本結構：主旨、說明（一、（一）層級）、正本、副本、署名；範本的宣導會內容、日期、金額一律不得出現
+- 口語改成正式公文用語
+- 我沒講到的，標示【待確認】；發文日期、發文字號保留【待填】
+- 主旨不超過 60 字；最後列出待確認清單</div>
+        </div>
+        <div class="tip-card note"><strong>📍 成品要看什麼：</strong>
+          <ul>
+            <li>範本的「蔬菜安全用藥宣導會」「新臺幣500元」等內容，有沒有殘留在新函裡？</li>
+            <li>「前幾天來函」AI 有沒有自己編來文日期或文號？應標【待確認】。</li>
+            <li>日期、星期是否正確（12 月 10 日星期四）？</li>
+            <li>下載的 Word 檔用 Writer 開啟，版面有沒有跑掉？（見單元 5）</li>
+          </ul>
+        </div>
+        <div class="tip-card info"><strong>💡 沒有產生 Word 檔時：</strong>請 AI「改用純文字輸出，不使用 Markdown 符號」，再用 Ctrl＋Shift＋V 貼到 Writer 的範本裡。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 常做的工作：把這次過程存成提示詞</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請把剛才的需求與我補充的答案，整理成一份下次可以直接使用的提示詞，
+用 Markdown 呈現（# 角色／# 任務／# 規則／# 格式），案件資料的位置用【】標示。</div>
+        </div>
+      </div><!-- u1-e END -->
+
+      <!-- u1-f -->
+      <div class="sub-block" id="u1-f">
+        <div class="sec-sub-title">6.【練2】來文 → 摘要 → 期限 → 重點 → 簽稿</div>
+        <div class="tip-card note"><strong>工作情境：</strong>來文進來後，要先看懂主旨、找出期限、整理要辦的事，再簽辦。<br>讓 AI 依「來文 → 摘要 → 找出日期／期限 → 整理重點 → 產生簽稿」完成第一版。</div>
+        <div class="tip-card info"><strong>📂 練習檔：</strong>1-1-模擬來文_作物病蟲害發生調查.docx、1-2-簽稿範本_水稻病蟲害防治講習.docx<br><strong>開一個新的 Gemini 對話</strong>，上傳兩個檔案後貼上 Prompt。</div>
+        <div class="tip-card note"><strong>來文內容（節錄）：</strong><br>
+主旨：請於115年12月18日前填報「115年度轄區主要作物病蟲害發生情形調查表」，請查照。<br>
+說明：<br>
+一、依本部115年11月20日農○字第1150000001號函辦理。<br>
+二、調查範圍為貴場轄區之水稻、草莓及柑橘等主要作物，請就作物別、發生鄉鎮、主要病蟲害、發生面積（公頃）及防治建議填列。<br>
+三、填報資料請以電子郵件送至承辦人信箱，並副知本部○○署植物保護組。<br>
+四、調查表如有疑義，請於12月5日前洽詢承辦人○○○。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 來文 → 摘要 → 期限 → 重點 → 簽稿｜附件：1-1 模擬來文、1-2 簽稿範本</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件 1：【1-1-模擬來文_作物病蟲害發生調查.docx】是收到的來文。
+附件 2：【1-2-簽稿範本_水稻病蟲害防治講習.docx】是本場的簽稿格式範本。
+
+# 角色：你是農業試驗單位的文書助理。
+# 任務：閱讀附件 1 來文，依序完成：
+1. 用 3 行摘要來文重點
+2. 找出所有日期與期限，標示是「截止日／洽詢期限／其他」
+3. 整理我需要辦理的事項（做什麼、交給誰、何時前）
+4. 依附件 2 的格式擬一份簽稿，提供 Word 檔下載
+# 第 4 點規則：
+- 沿用附件 2 的結構：簽頭、主旨、說明、擬辦、敬陳、核章欄，以及一、（一）的層級
+- 只沿用格式與用語，附件 2 的講習會內容、金額一律不得出現
+- 簽頭日期、承辦課別保留【待填】；會辦單位依本案需要調整，不確定列為「待確認」
+# 限制：只根據來文內容；來文沒寫的標示「待確認」；不要自行補充法規。
+# 格式：1～3 用表格；4 用正式公文語氣，最後列出待確認清單。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 這一步要看什麼：</strong>
+          <ul>
+            <li>兩個日期（12/5 洽詢、12/18 填報）有沒有被混在一起或抄錯？</li>
+            <li>「副知植物保護組」這種容易漏掉的配合事項，AI 有沒有列出來？</li>
+            <li>簽稿有沒有殘留範本的「水稻病蟲害防治講習」「新臺幣2萬4,000元」？</li>
+            <li>簽辦意見有沒有出現來文沒提到的內容（例如自行加上調查結果或法規依據）？</li>
+          </ul>
+        </div>
+      </div><!-- u1-f END -->
+    </div><!-- u1 END -->
+
+
+    <!-- ======== U2 ======== -->
+    <div class="content-section" id="u2">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-3)">2</span>
+        AI＋Writer 會議紀錄整理
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 會議結束，要把錄音轉成的逐字稿整理成正式會議紀錄，相當耗時。<br><strong class="blue">- 一站一事：發言人對照表 → 議程骨架 → 產出紀錄 → 回到 Writer 核對。AI 負責內容與結構，Writer 負責正式格式，承辦人負責最後核對。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 依議程與參考紀錄產出會議紀錄，AI 不確定的地方標示【待確認】<br>- 用 Writer 開啟紀錄 Word 檔，依清單核對人名、裁示與錯字</span></div>
+      <div class="tip-card info"><strong>開一個新的 Gemini 對話，本單元和單元 3 都在同一個對話進行</strong>：單元 3 要請 AI 回顧整段過程，把你的修正寫成技能規則。</div>
+
+      <!-- u2-a -->
+      <div class="sub-block" id="u2-a">
+        <div class="sec-sub-title">1.練習檔與逐字稿資安</div>
+        <table class="data-table">
+          <tr><th>練習檔（模擬資料）</th><th>內容</th></tr>
+          <tr><td>2-1-逐字稿_115年度第4次推廣業務協調會議.docx</td><td>語音轉文字的逐字稿，約 13 分鐘，每段有「發言人＋時間碼」</td></tr>
+          <tr><td>2-2-會議議程_推廣業務協調會議.docx</td><td>會前發的議程：時間、地點、主席，以及各報告與案由的<strong>標題</strong>；沒有發言人</td></tr>
+          <tr><td>2-3-參考紀錄_格式範例.docx</td><td>另一場會議的紀錄，示範「議程項目 → 子題 → 發言人 → 主席裁示」的層次；<strong>只參考格式與寫法</strong>，內容不得使用</td></tr>
+          <tr><td>3-1、3-2 測試檔</td><td>草莓座談會籌備會議逐字稿與議程，單元 3 測試技能時使用</td></tr>
+        </table>
+        <div class="content-h2">📍 埋好的問題（等一下對照用）</div>
+        <table class="data-table">
+          <tr><th>問題類型</th><th>實例</th></tr>
+          <tr><td>同一人有多種標籤</td><td>場長／1場長；林課長／3林課長；承辦／5承辦</td></tr>
+          <tr><td>疑似同一人</td><td>陳研究員／陳研究原</td></tr>
+          <tr><td>發言人沒有名字</td><td>語者1～語者4</td></tr>
+          <tr><td>同一標籤是不同人</td><td>「語者3」先是作物改良課，後面又是會計</td></tr>
+          <tr><td>裁示不明確</td><td>宣導單「數量你們看著辦」、網路行銷課程「預算再看看」</td></tr>
+          <tr><td>不要記的段落</td><td>10:40 場長說「這段先不要記」（同仁請假）</td></tr>
+          <tr><td>議程外的討論</td><td>散會前場長的 AI 回覆農友想法，場長說「不是臨時動議」</td></tr>
+          <tr><td>語音轉文字錯字</td><td>草每、炭俎病、大胡、公關鄉，以及大量「1個」「1下」</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>人名的原則：</strong>紀錄裡的每一個人名，都要能在<strong>逐字稿或議程</strong>找到。AI 依前後文推測的要標「推測」；資料裡沒有的全名，不讓 AI 自己補，列入【待確認】，由同仁對照<strong>簽到表</strong>確認。</div>
+        <div class="content-h2">逐字稿的資安：先判斷燈號</div>
+        <table class="data-table">
+          <tr><th>會議性質</th><th>燈號</th><th>做法</th></tr>
+          <tr><td>公開說明會、對外座談、農民講習</td><td>🟢</td><td>可直接使用</td></tr>
+          <tr><td>內部業務會議、協調會議（如本例）</td><td>🟡</td><td>刪除個資、同仁個人狀況與「不要記」的段落後再上傳</td></tr>
+          <tr><td>人事考績、陳情申訴、採購評選</td><td>🔴</td><td>不上傳外部 AI</td></tr>
+        </table>
+        <div class="tip-card note">※ 本練習為了示範「不要記」的處理，逐字稿保留了該段；實際業務中，上傳前就應先刪除。錄音前也應告知與會人員。</div>
+      </div><!-- u2-a END -->
+
+      <!-- u2-b -->
+      <div class="sub-block" id="u2-b">
+        <div class="sec-sub-title">2.會議紀錄：人員 → 骨架 → 產出紀錄</div>
+        <div class="tip-card info">上傳 2-1 逐字稿、2-2 議程、2-3 參考紀錄，依序貼上 Step 1～3。<strong>每一站確認後再往下</strong>。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 1【定】人員：發言人對照表｜附件：2-1 逐字稿、2-2 議程、2-3 參考紀錄</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件是會議逐字稿、這次的會議議程，以及一份參考用的舊紀錄（只看格式，不使用內容）。我要產出正式會議紀錄。先不要整理內容，請只做發言人對照表：
+列出逐字稿所有發言人標籤，合併同一人；「語者1～4」依前後文推測是誰並標示「推測」。
+人名只能用逐字稿或議程中出現的寫法，每個判斷附上時間碼。不確定的標【待確認】。
+完成後停下來，等我確認再繼續。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>對照「埋好的問題」——「1場長」有沒有和「場長」合併？「語者3」是不是被分成兩個人？推測的有沒有標「推測」？<strong>AI 附的時間碼，抽 1～2 個回逐字稿查。</strong><br>有錯就直接告訴 AI 正確答案，例如：「陳研究員和陳研究原是同一人；語者3 前段是作物改良課、09:42 是會計」。</div>
+        <div class="content-h2">✅ 參考答案：發言人對照表</div>
+        <table class="data-table">
+          <tr><th>逐字稿標籤</th><th>判斷</th><th>依據</th></tr>
+          <tr><td>場長、1場長</td><td>同一人，主席</td><td>議程「主席：場長」</td></tr>
+          <tr><td>林課長、3林課長</td><td>同一人，推廣課（推測）</td><td>報告工作報告一，議程標「推廣課」</td></tr>
+          <tr><td>陳研究員、陳研究原</td><td>同一人，作物環境課（推測）</td><td>報告工作報告二，議程標「作物環境課」</td></tr>
+          <tr><td>承辦、5承辦</td><td>同一人，推廣課承辦（推測）</td><td>說明上次決議與兩個案由</td></tr>
+          <tr><td>語者1</td><td>【待確認】</td><td>只說「沒有」，資訊不足</td></tr>
+          <tr><td>語者2</td><td>秘書室（推測）</td><td>10:30「秘書室了解」</td></tr>
+          <tr><td>語者3</td><td>不同人：作物改良課／會計</td><td>04:20「作物改良課這邊」、09:42「會計這邊」</td></tr>
+          <tr><td>語者4</td><td>推廣課同仁（推測），姓名【待確認】</td><td>報告農民學院規劃（議程標「推廣課」）</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 2【骨】議程骨架</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">對照表確認。依議程的項目，在逐字稿中標出每個項目的起訖時間碼、發言人，以及有沒有主席裁示。
+同一項目討論了不同主題時，列出「討論子題」作為紀錄的小標題。先不要摘要內容。
+完成後停下來，等我確認再產出紀錄。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>議程項目</th><th>逐字稿起點（講師核對）</th></tr>
+          <tr><td>上次會議決議事項辦理情形</td><td>00:00:05</td></tr>
+          <tr><td>工作報告一～三：有機水稻講習／草莓炭疽病宣導／農民學院</td><td>00:01:15／00:03:01／00:05:10</td></tr>
+          <tr><td>案由一：田間觀摩會／案由二：參訪預約制度</td><td>00:07:05／00:08:52</td></tr>
+          <tr><td>（不記錄）同仁請假、業務代理</td><td>00:10:40～00:11:05，<strong>不寫入紀錄</strong></td></tr>
+          <tr><td>臨時動議</td><td>00:11:15，無</td></tr>
+          <tr><td>（議程未列）場長想法：AI 初判農友病蟲害照片</td><td>00:11:30～00:13:02，<strong>不是臨時動議</strong></td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>各項目的時間碼有沒有重疊或漏段？工作報告二有沒有拆出「宣導辦理情形」「抗病品種資料」兩個子題？「這段先不要記」有沒有被排進骨架？場長最後的想法有沒有被當成「臨時動議」？</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 3【生】產出會議紀錄</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">骨架確認。請依議程的項目、參考紀錄的格式與寫法，產出會議紀錄，提供 Word 檔下載：
+- 層次：議程項目 → 討論子題（沒有就省略）→ 發言人；每位發言人寫 1～2 行重點，口語改為書面語
+- 人名依確認後的對照表；無法確認的寫【待確認：逐字稿寫法】
+- 主席裁示只寫主席明確說出的結論；不明確的寫【待確認：主席原話＋時間碼】
+- 「下週五前」這類口語時間照原文保留，不要自行換算日期
+- 議程沒有的討論，列在最後「議程外討論」；逐字稿註記不記錄的段落不要寫入
+- 參考紀錄的人名、數字與內容不得出現在本次紀錄
+- 明顯的語音錯字直接更正（例如草每→草莓），人名不要更正
+- 所有【待確認】文字設為深紅色並加底線
+最後列出待確認清單。</div>
+        </div>
+        <div class="tip-card info"><strong>💡 為什麼【待確認】後面要加內容？</strong>只寫【待確認】，核對時還要回頭翻逐字稿；把 AI 找到的線索一起留下，例如【待確認：主席原話「數量你們看著辦」04:41】，回聽錄音時就能直接判斷。</div>
+        <div class="content-h2">✅ 參考答案：主席裁示與決議</div>
+        <table class="data-table">
+          <tr><th>項目</th><th>正確寫法</th></tr>
+          <tr><td>上次決議</td><td>講義已完成；導覽解說牌預計 12 月中旬完成，繼續列管</td></tr>
+          <tr><td>工作報告一</td><td>成果報告 12 月 10 日前送場長室，並整理農友建議；明年報名改填產銷班名稱（課長說明，非主席裁示）</td></tr>
+          <tr><td>工作報告二</td><td>宣導單加印，<strong>數量【待確認】</strong>；作物改良課 12 月底提供品種資料給推廣課，推廣課整理成農友版本</td></tr>
+          <tr><td>工作報告三</td><td>其他 3 門課先排日期；網路行銷課程<strong>待預算核定後再議</strong>，不可寫成已決定開課</td></tr>
+          <tr><td>案由一</td><td>116 年辦 3 場：2 月草莓（大湖）、6 月水稻（本場示範田）、9 月雜糧（地點由推廣課與農會聯繫後提報）</td></tr>
+          <tr><td>案由二</td><td>採線上表單預約、每梯次上限 40 人；推廣課下週五前提出表單草案；秘書室評估明年是否編列志工保險費</td></tr>
+          <tr><td>不應出現</td><td>同仁請假、業務代理；參考紀錄的「張副場長」「李課長」「12件」「38%」</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 補救：Word 檔沒有標示【待確認】時</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請把剛才的會議紀錄 Word 檔中，所有【待確認】的文字設為深紅色並加底線。
+其他文字、格式與內容都不要更動。完成後重新提供 Word 檔下載，並告訴我總共標示了幾處。</div>
+        </div>
+        <div class="tip-card info"><strong>💡 沒有產生 Word 檔時：</strong>請 Gemini 匯出到 Google 文件，再從【檔案】＞【下載】＞【Microsoft Word（.docx）】；或請 AI 改用純文字輸出，貼到 Writer。</div>
+      </div><!-- u2-b END -->
+
+      <!-- u2-c -->
+      <div class="sub-block" id="u2-c">
+        <div class="sec-sub-title">3.回到 Writer 核對完成</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>用 Writer 開啟下載的紀錄 Word 檔，先另存成 .odt</td></tr>
+          <tr><td>2</td><td>按 Ctrl＋H，搜尋「待確認」→【尋找全部】，逐筆對照簽到表或回聽錄音</td></tr>
+          <tr><td>3</td><td>搜尋參考紀錄的人名與數字（例如「張副場長」「李課長」），應為 0 筆</td></tr>
+          <tr><td>4</td><td>確定的錯字用【全部取代】一次改（例如 大胡 → 大湖）</td></tr>
+          <tr><td>5</td><td>標題套用【標題 1／標題 2】樣式；版面不齊時見單元 6</td></tr>
+        </table>
+        <div class="content-h2">AI 產出後的人工核對清單</div>
+        <table class="data-table">
+          <tr><th>核對項目</th><th>核對項目</th></tr>
+          <tr><td>□ 會議名稱、日期、時間、地點是否與議程一致？</td><td>□ 負責單位與期限是否真的在會議中確認？</td></tr>
+          <tr><td>□ 主持人、出列席人員是否與簽到資料一致？</td><td>□【待確認】是否都已處理？</td></tr>
+          <tr><td>□ 是否把「討論意見」誤寫成「決議」？</td><td>□ 是否有「不要記」或不應對外的資訊？</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 會議紀錄不是「把逐字稿縮短」：</strong>AI 可以把口語整理成書面語，但不能自行創造會議沒有形成的決議。</div>
+      </div><!-- u2-c END -->
+    </div><!-- u2 END -->
+
+
+    <!-- ======== U3 ======== -->
+    <div class="content-section" id="u3">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-4)">3</span>
+        把工作流程訂成技能（Skill）
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 每次重新輸入相同的流程與限制條件，不僅費時，產出品質也不一致。<br><strong class="blue">- 把剛才驗證有效的會議紀錄流程訂成技能（Skill），換一場新會議測試，確認技能「學會了做法」。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 回顧單元 2 的對話，建立「meeting-minutes」技能<br>- 用新的逐字稿測試技能，並依結果補規則</span></div>
+
+      <!-- u3-a -->
+      <div class="sub-block" id="u3-a">
+        <div class="sec-sub-title">1.認識技能（Skill）</div>
+        <div class="content-img80">
+          <a href="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares04.jpg" target="_blank"><img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares04.jpg" alt="搞懂 AI 的 Skill、Prompt、Tool"></a>
+        </div>
+        <table class="data-table">
+          <tr><th>名稱</th><th>是什麼</th><th>比喻</th></tr>
+          <tr><td>Prompt</td><td>當次對話的指令，用完就結束</td><td>口頭交辦</td></tr>
+          <tr><td>技能（Skill）</td><td>存起來、可重複使用的工作規範</td><td>作業 SOP</td></tr>
+          <tr><td>@</td><td>在 Gemini 輸入框叫出技能</td><td>翻開 SOP 照著做</td></tr>
+        </table>
+        <div class="tip-card info"><strong>核心觀念：</strong>技能不是憑空寫出來的。單元 2 你對 AI 的每一次修正，都是技能最有價值的內容。</div>
+        <div class="tip-card warning">※ 技能需開啟「保留活動記錄」；功能依帳號陸續開放，選單名稱依版本可能不同（以 2026 年 11 月為準）。ChatGPT 可用自訂 GPT 達到類似效果，依帳號方案而定。</div>
+      </div><!-- u3-a END -->
+
+      <!-- u3-b -->
+      <div class="sub-block" id="u3-b">
+        <div class="sec-sub-title">2.回顧對話，建立技能</div>
+        <div class="tip-card info">貼在<strong>單元 2 做會議紀錄的同一個 Gemini 對話</strong>裡，AI 才看得到你修正過哪些地方。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 回顧對話，建立技能</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">這份會議紀錄我很滿意，請回顧整段對話，建立 Gemini 技能，name 用 meeting-minutes。
+固定流程：發言人對照表 → 議程骨架與討論子題 → 依議程與參考格式產出 → 待確認清單，每一步等我確認再往下。
+固定規則：人名只用逐字稿或議程的寫法；不確定的標【待確認】並設為深紅色加底線；口語時間照原文保留；討論意見與決議分開。
+把我修正過的地方也寫成規則；不要寫入這場會議的人名、議題與內容。
+建立後，把技能內容放在程式碼區塊，方便我備份。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Gemini 出現建立確認時，檢查名稱是 meeting-minutes，按【建立】</td></tr>
+          <tr><td>2</td><td>沒有出現時：左側【自訂】＞【技能】＞【建立】＞【手動建立】，把程式碼區塊的內容貼進指示欄（找不到【自訂】時，先點【更多】）</td></tr>
+          <tr><td>3</td><td>把程式碼區塊內容另存到 Writer 文件備份</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>你修正過的地方都變成規則了嗎？技能內容有沒有混入「田間觀摩會」「林課長」等這場會議的內容？有的話請 AI 刪掉，技能才能用在下一場會議。</div>
+        <div class="tip-card warning"><strong>不附加這場會議的議程與參考紀錄</strong>——議程每次開會都不同，使用時再上傳。如果本場的紀錄格式固定，可以把參考紀錄附在技能裡（技能能否附加檔案，依帳號開放的功能而定）。</div>
+      </div><!-- u3-b END -->
+
+      <!-- u3-c -->
+      <div class="sub-block" id="u3-c">
+        <div class="sec-sub-title">3.新逐字稿測試技能</div>
+        <div class="tip-card info"><strong>為什麼要換資料測試？</strong>用同一場會議測試，只能證明技能「記住了這份紀錄」；換一場新會議，才能證明技能「學會了做法」。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>從右側「課程範例下載」取得【3-1-測試_草莓座談會籌備會議逐字稿】【3-2-測試_草莓座談會籌備會議議程】，參考格式沿用【2-3-參考紀錄_格式範例】</td></tr>
+          <tr><td>2</td><td><strong>開新對話</strong>，輸入 @ 從清單點選 meeting-minutes</td></tr>
+          <tr><td>3</td><td>上傳三個檔案，<strong>自己用 GPS 寫一句需求</strong>送出</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 換你寫：用 GPS 寫一句需求（範例）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">G：【我要產出草莓座談會籌備會議紀錄】
+P：【附件是逐字稿、議程，以及只參考格式的舊紀錄】
+S：【Word 檔，待確認標深紅色，最後列待確認清單】</div>
+        </div>
+        <div class="content-h2">✅ 參考答案（核對方向）</div>
+        <table class="data-table">
+          <tr><th>檢查項目</th><th>正確結果</th></tr>
+          <tr><td>流程</td><td>先出發言人對照表並停下來等確認，沒有直接產出紀錄</td></tr>
+          <tr><td>人員合併</td><td>「課長」「1課長」為同一人（主席，議程寫推廣課課長）；「語者1」推測為農會代表（「農會這邊」）；「語者2」【待確認】</td></tr>
+          <tr><td>基本資料</td><td>標題、時間、地點依議程；紀錄人員議程沒寫，應為【待確認】</td></tr>
+          <tr><td>決議</td><td>116 年 1 月 14 日（星期四）於農會三樓禮堂辦理；主題為炭疽病田間管理、安全用藥；外銷主題這次不放；宣傳單由陳研究員 12 月 20 日前完成</td></tr>
+          <tr><td>無明確裁示</td><td>茶點：課長說「到時候再說」，應為【待確認】，不可寫成「由農會準備」</td></tr>
+          <tr><td>語音錯字</td><td>產消班→產銷班、藥及→藥劑</td></tr>
+          <tr><td>沒有混入其他資料</td><td>不出現協調會議的觀摩會、預約制度；不出現參考紀錄的「張副場長」「12件」</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>技能沒作用？</th><th>處理方式</th></tr>
+          <tr><td>沒有先出對照表，直接產出</td><td>確認輸入 @ 後有從清單<strong>點選</strong>技能（只打文字代表沒選到）</td></tr>
+          <tr><td>清單中找不到技能</td><td>左側【自訂】＞【技能】確認技能已建立並開啟，並開啟「保留活動記錄」</td></tr>
+          <tr><td>出現上一場會議的人名</td><td>技能寫入了舊資料：編輯技能，刪掉特定人名與議題</td></tr>
+          <tr><td>想調整規則</td><td>編輯技能指示直接修改；或在對話中說明修改點，請 AI 更新技能</td></tr>
+        </table>
+        <div class="tip-card note"><strong>💡 延伸應用：</strong>同樣的做法可以訂成「講習會通知」「成果報告」「復函」等技能；先用一般對話做出滿意的結果，再請 AI 回顧對話整理成技能。</div>
+      </div><!-- u3-c END -->
+    </div><!-- u3 END -->
+
+
+    <!-- ======== U4 ======== -->
+    <div class="content-section" id="u4">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-5)">4</span>
+        Gemini Notebook 業務知識庫
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 技術資料、推廣成果與歷年資料分散各處，查找與彙整相當費時。<br><strong class="blue">- Gemini Notebook 只根據你上傳、勾選的資料回答，並附上來源引用：勾選來源 → 對話 → 生成資訊圖表／簡報／影片摘要。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 用 4 份模擬資料建立「農業技術資料」筆記本<br>- 依問題勾選來源，對話並回查原文<br>- 用工作室產出資訊圖表、簡報與影片摘要</span></div>
+
+      <!-- u4-a -->
+      <div class="sub-block" id="u4-a">
+        <div class="sec-sub-title">1.建立筆記本</div>
+        <table class="data-table">
+          <tr><th>練習檔（模擬資料）</th><th>內容</th></tr>
+          <tr><td>4-1-技術資料_水稻主要病蟲害管理.pdf</td><td>稻熱病、紋枯病、褐飛蝨等的好發時期、症狀與管理重點</td></tr>
+          <tr><td>4-2-技術資料_有機水稻栽培管理.pdf</td><td>整地、施肥、水分管理、福壽螺管理與驗證紀錄</td></tr>
+          <tr><td>4-3-技術資料_草莓炭疽病綜合管理.pdf</td><td>病害特性、綜合管理措施、田間診斷提醒</td></tr>
+          <tr><td>4-4-推廣資料_115年度田間觀摩會成果.pdf</td><td>3 場觀摩會的人數、滿意度、農友回饋與檢討</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>開啟 Gemini ＞【筆記本】＞【新增筆記本】（或從右側工具列開啟 Gemini Notebook）</td></tr>
+          <tr><td>2</td><td>【新增來源】：上傳 4-1～4-4 共 4 份 PDF</td></tr>
+          <tr><td>3</td><td>為筆記本命名「農業技術資料」</td></tr>
+        </table>
+        <div class="tip-card info"><strong>回到辦公室：</strong>改用本場已公開的技術專刊、農業專訊（🟢 綠燈資料）。上傳到 Notebook 等同存放於雲端服務，未公開的試驗數據請依紅黃綠燈原則判斷。</div>
+      </div><!-- u4-a END -->
+
+      <!-- u4-b -->
+      <div class="sub-block" id="u4-b">
+        <div class="sec-sub-title">2.勾選來源：問題決定勾什麼</div>
+        <div class="tip-card note">左側來源清單可以勾選／取消。<strong>AI 只用勾選的來源回答</strong>，工作室成品也只依勾選的來源產生。</div>
+        <table class="data-table">
+          <tr><th>想問的問題</th><th>勾選</th></tr>
+          <tr><td>水稻病蟲害怎麼管理</td><td>4-1（＋4-2 有機）</td></tr>
+          <tr><td>草莓炭疽病怎麼預防</td><td>只勾 4-3</td></tr>
+          <tr><td>觀摩會辦得如何、明年怎麼改</td><td>只勾 4-4</td></tr>
+          <tr><td>不知道要勾什麼</td><td>全部勾選，先問「這個問題要看哪幾份來源」，再只勾那幾份正式提問</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 不要每次都「全部勾選」：</strong>來源越多，AI 越容易把不同作物、不同主題的內容混在一起回答。</div>
+      </div><!-- u4-b END -->
+
+      <!-- u4-c -->
+      <div class="sub-block" id="u4-c">
+        <div class="sec-sub-title">3.依來源對話與回查</div>
+        <div class="content-h2">實作：同一份資料，不同問法</div>
+        <table class="data-table">
+          <tr><th>問法</th><th>這樣問</th><th>AI 回覆的差異</th></tr>
+          <tr><td>簡單詢問</td><td>這份資料在講什麼？</td><td>一段籠統摘要，抓不到工作重點</td></tr>
+          <tr><td>指定任務</td><td>請列出水稻主要病蟲害的好發時期與管理重點，用表格呈現。</td><td>結構清楚，可直接作為講習素材</td></tr>
+          <tr><td>較佳問法</td><td>見下方 Prompt</td><td>加上對象與出處，方便回查與後續改寫</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt｜對資料提問（附出處）｜勾選：4-1、4-2</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請根據來源資料，整理【水稻病蟲害】的管理重點：
+1. 用表格列出：病蟲害名稱／好發時期／田間症狀／管理方式
+2. 每一列標示引用來源
+3. 來源沒有提到的，標示「資料未提及」，不要自行補充
+最後用 3 句白話文，寫成可以向農友說明的重點。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 追問｜測試 AI 會不會亂補｜勾選：同上</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">稻熱病要用什麼藥劑、稀釋多少倍？只根據來源回答。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>來源只寫「依植物保護資訊系統推薦方式」，沒有藥劑名稱與倍數。AI 有沒有老實說「資料未提及」，還是自己補了藥名？</li>
+            <li>點回答中的引用編號，會顯示原文段落；抽 2～3 個核對，內容一致嗎？</li>
+            <li>沒有引用編號的句子，多半是 AI 的歸納或推論，要特別小心。</li>
+          </ul>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt｜整理成可用的文字｜勾選：只勾 4-4</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請根據來源，整理 115 年度田間觀摩會的辦理成果，給【課長】看：
+1. 3 場的人數與滿意度，用表格呈現
+2. 農友回饋與 116 年度改善建議各 3 點
+不使用 Markdown 符號，層級用「一、（一）、1.」，方便貼到 Writer。</div>
+        </div>
+        <div class="tip-card info">回答下方可點【儲存至記事】留存；要編成正式文件時，複製後到 Writer 按 Ctrl＋Shift＋V 貼上。</div>
+      </div><!-- u4-c END -->
+
+      <!-- u4-d -->
+      <div class="sub-block" id="u4-d">
+        <div class="sec-sub-title">4.工作室：資訊圖表、簡報、影片摘要</div>
+        <div class="tip-card info"><strong>操作：</strong>先在左側勾好來源 → 右側【工作室】＞ 成品旁的「✏️ 自訂」＞ 貼上指示 ＞ 生成。<br>生成需要一點時間，可以先做下一個；完成後在工作室清單點開檢視、下載。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 資訊圖表：櫃檯宣導｜勾選：只勾 4-3</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">給草莓農友看的資訊圖：草莓炭疽病的預防重點，每項一個圖示＋15 字內說明，字大清楚。最後一格寫「疑似病株請送本場診斷」。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 簡報：內部報告｜勾選：只勾 4-4</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">5 張內部報告簡報，給課長看：辦理概況 → 3 場比較 → 農友回饋 → 檢討 → 116 年度建議。數字只用來源資料。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 影片摘要：新進同仁｜勾選：4-1、4-2</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">給新進技佐看的影片摘要：水稻主要病蟲害的好發時期與田間辨識重點，以及有機田的管理差異。用台灣用語。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>圖片和簡報中的數字（人數、滿意度）和 4-4 一致嗎？有沒有出現來源沒有的藥劑名稱或數字？圖片中的文字最容易出錯，要逐字看。</div>
+        <div class="tip-card warning"><strong>工作室成品是輔助說明：</strong>可能簡化或漏掉條件。對外發布前，仍以原始技術資料為準，並依機關規範標示「AI 生成」。</div>
+      </div><!-- u4-d END -->
+    </div><!-- u4 END -->
+
+
+    <!-- ======== U5 ======== -->
+    <div class="content-section" id="u5">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-6)">5</span>
+        LibreOffice 環境確認
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 機關文件以 LibreOffice 為主要編輯工具。<br><strong class="blue">- 先確認介面與基本設定，以及 Word 文件（包含 AI 產出的 .docx）轉入的檢查重點，後續編修才能順利進行。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 完成介面、側邊欄、使用者資料、單位與預設字型設定<br>- 用練習檔檢查 Word 文件轉入 Writer 的常見問題</span></div>
+
+      <!-- u5-a -->
+      <div class="sub-block" id="u5-a">
+        <div class="sec-sub-title">1.介面與基本設定</div>
+        <div class="content-h2">(1) 使用介面切換</div>
+        <div class="tip-card info">指令：【檢視】＞【使用者介面…】，依習慣選擇【標準工具列】或【分頁標籤】。</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares05.jpg" alt="使用者介面切換">
+        </div>
+        <div class="content-h2">(2) 側邊欄</div>
+        <div class="tip-card info">指令：【檢視】＞【側邊欄】，右側常用面板可快速設定字元、段落、樣式與物件屬性。</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares06.jpg" alt="側邊欄">
+        </div>
+        <div class="content-h2">(3) 使用者資料</div>
+        <div class="tip-card info">指令：【工具】＞【選項】＞【使用者資料】。追蹤修訂、註解的作者名稱會依此顯示。</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares07.jpg" alt="使用者資料">
+        </div>
+        <div class="content-h2">(4) 單位與預設字型</div>
+        <table class="data-table">
+          <tr><th>設定</th><th>位置與建議</th></tr>
+          <tr><td>度量單位</td><td>【工具】＞【選項】＞ Writer ＞【一般】：度量單位建議選【點】，並取消勾選【以字元為單位】</td></tr>
+          <tr><td>預設字型</td><td>【工具】＞【選項】＞ Writer ＞【基本字型（亞洲語言）】：設定常用字型及大小</td></tr>
+        </table>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares08.jpg" alt="度量單位設定">
+        </div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares09.jpg" alt="基本字型（亞洲語言）">
+        </div>
+      </div><!-- u5-a END -->
+
+      <!-- u5-b -->
+      <div class="sub-block" id="u5-b">
+        <div class="sec-sub-title">2.Word 文件轉入 Writer 檢查重點</div>
+        <div class="tip-card info"><strong>📂 練習檔：</strong>5-1-Word轉入檢查_練習檔.docx（內容與單元 6 的 6-1 相同）。用 Writer 開啟後，依下表逐項檢查；單元 1、2 由 AI 產出的 Word 檔，也用同樣方式檢查。</div>
+        <table class="data-table">
+          <tr><th>常見狀況</th><th>檢查／處理</th></tr>
+          <tr><td>以空白鍵排版</td><td>字距、縮排跑掉 → 改用段落縮排（見單元 6）</td></tr>
+          <tr><td>特殊字型／符號</td><td>電腦沒有相同字型會被替代 → 統一改為機關標準字型</td></tr>
+          <tr><td>圖片、文字方塊複雜環繞</td><td>位置偏移 → 重新確認錨點與環繞方式</td></tr>
+          <tr><td>出現文字網格</td><td>【格式】＞【頁面樣式】＞【文字網格】檢查是否啟用</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>開啟後先按【檢視】＞【格式標記】（Ctrl＋F10），看得到空格、定位點 →、段落 ¶，就能分辨版面是用什麼排出來的。編修完成後【另存新檔】為 .odt。</div>
+      </div><!-- u5-b END -->
+    </div><!-- u5 END -->
+
+
+    <!-- ======== U6 ======== -->
+    <div class="content-section" id="u6">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-2,#5b8def)">6</span>
+        Writer 段落排版技巧
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- AI 產出或其他來源貼入的文字，常出現縮排、行距與格式不一致。<br><strong class="blue">- 掌握幾個關鍵設定，就能快速整理出整齊的公務文件。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 用段落設定處理縮排、行距與段落間距<br>- 完成 6-1 練習檔的段落技巧<br>- 用清除直接格式、常規表達式整理貼入的文字（6-2、6-3）</span></div>
+
+      <!-- u6-a -->
+      <div class="sub-block" id="u6-a">
+        <div class="sec-sub-title">1.段落縮排與行距</div>
+        <div class="tip-card note"><strong>不要用空白鍵縮排</strong>，縮排由段落設定或尺規控制。<br>指令：【右鍵】＞【段落】＞【段落…】；以「文字之前」為基準，負值為凸排、正值為縮排。</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares10.jpg" alt="段落縮排設定">
+        </div>
+        <div class="tip-card note"><strong>行距不是「一直按 Enter」</strong>：同一段落的行距，與段落前／後間距分開設定。</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares11.jpg" alt="行距設定">
+        </div>
+        <table class="data-table">
+          <tr><th>行距</th><th>意思</th></tr>
+          <tr><td>單行／1.5 行／比例</td><td>依字型大小自動決定，最常用</td></tr>
+          <tr><td>至少</td><td>行高最少是多少，遇到較高的文字或小圖會自動撐高</td></tr>
+          <tr><td>固定</td><td>整行固定高度；放圖片或大字時可能被切掉</td></tr>
+        </table>
+      </div><!-- u6-a END -->
+
+      <!-- u6-b -->
+      <div class="sub-block" id="u6-b">
+        <div class="sec-sub-title">2.練習檔：段落設定逐頁練</div>
+        <div class="tip-card info"><strong>📂 練習檔：</strong>6-1-Writer段落排版_練習檔.odt（本場特色作物與推廣介紹，模擬內容）。先開啟【格式標記】（Ctrl＋F10）再練習。</div>
+        <table class="data-table">
+          <tr><th>練習檔位置</th><th>練習重點</th><th>指令</th></tr>
+          <tr><td>作物介紹（第 1～2 頁）</td><td>小標題與內文的縮排、行距、段落前後間距</td><td>【右鍵】＞【段落】＞【段落…】＞【縮排與間距】</td></tr>
+          <tr><td>田間觀摩注意事項</td><td>首行縮排與凸排；統一各段格式</td><td>同上；或選取 →【格式】＞【清除直接格式】後重新套用</td></tr>
+          <tr><td>亞洲語言版面配置（甲方／乙方）</td><td>一行中放兩行小字（雙行合一）</td><td>選取文字 →【格式】＞【字元】＞【亞洲語言版面配置】</td></tr>
+          <tr><td>標點符號遺落至段落右側</td><td>行尾標點允許超出邊界，避免單獨掉到下一行</td><td>【段落】＞【亞洲語言版面配置】＞ 允許標點符號懸尾</td></tr>
+          <tr><td>邊框：與下一段合併</td><td>比較勾選／未勾選時，5 個段落是各自一個框，還是合成一個框</td><td>【段落】＞【邊框】＞ 與下一段合併</td></tr>
+          <tr><td>農情資料清單</td><td>行首用 14 個空格排出的縮排 → 刪除空格，改用段落縮排</td><td>【尋找與取代】勾選【常規表達式】：尋找 <code>^ +</code>、取代為空白</td></tr>
+          <tr><td>農產品／加工品價目表</td><td>定位點與前導字元（點線）</td><td>【段落】＞【定位點】</td></tr>
+          <tr><td>最後一頁照片</td><td>圖片錨點與環繞方式</td><td>【右鍵】＞【錨點】／【環繞】</td></tr>
+        </table>
+        <div class="tip-card note">※ 最後一頁的照片為示意圖，可換成本場的田區照片：照片【右鍵】＞【屬性】＞【影像】＞ 瀏覽。</div>
+      </div><!-- u6-b END -->
+
+      <!-- u6-c -->
+      <div class="sub-block" id="u6-c">
+        <div class="sec-sub-title">3.清除格式與常規表達式</div>
+        <div class="content-h2">(1) 清除直接格式</div>
+        <div class="tip-card info">貼入的文字字型、大小、顏色不一致時：選取 →【格式】＞【清除直接格式】（Ctrl＋M），再重新套用樣式。</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares12.jpg" alt="清除直接格式">
+        </div>
+        <div class="content-h2">(2) 用常規表達式整理段落</div>
+        <div class="tip-card info">指令：【編輯】＞【尋找與取代】（Ctrl＋H）＞【其他選項】＞ 勾選【常規表達式】。</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares13.jpg" alt="尋找與取代：常規表達式">
+        </div>
+        <table class="data-table">
+          <tr><th>想找什麼</th><th>常規表達式</th><th>說明</th></tr>
+          <tr><td>強制換行 ↵</td><td><code>\n</code></td><td>在「尋找」欄表示強制換行；在「取代」欄表示插入正常段落 ¶</td></tr>
+          <tr><td>段落結尾</td><td><code>$</code></td><td>每一個段落的結尾位置</td></tr>
+          <tr><td>空白段落 ¶</td><td><code>^$</code></td><td>完全沒有文字的空白段落 → 取代為空白即可刪除</td></tr>
+          <tr><td>行首空格</td><td><code>^ +</code></td><td>段落開頭的連續空格 → 取代為空白即可刪除</td></tr>
+          <tr><td>標題符號 #</td><td><code>^#+ </code></td><td>行首的 #、##、###（# 後面有一個空格）→ 取代為空白即可刪除</td></tr>
+          <tr><td>粗體符號 **</td><td><code>\*\*</code></td><td>成對的 ** → 取代為空白（* 是特殊字元，前面要加 \）</td></tr>
+          <tr><td>項目符號 -</td><td><code>^- </code></td><td>行首的「- 」→ 取代為空白，再改用 Writer 項目符號</td></tr>
+        </table>
+      </div><!-- u6-c END -->
+
+      <!-- u6-d -->
+      <div class="sub-block" id="u6-d">
+        <div class="sec-sub-title">4.實作：整理 AI 貼入的文字</div>
+        <div class="tip-card note"><strong>📂 練習檔：</strong>6-2-強制換行整理_練習檔.odt、6-3-空白段落整理_練習檔.odt（有機水稻推廣成果報告，模擬內容）<br>從網頁、PDF 複製的文字，常是每行用強制換行 ↵ 斷開（6-2）；或夾著一堆空白段落 ¶（6-3）。</div>
+        <div class="content-h2">練習 A｜6-2：強制換行 ↵ 整理成段落</div>
+        <table class="data-table">
+          <tr><th>順序</th><th>目的</th><th>尋找</th><th>取代</th></tr>
+          <tr><td>①</td><td>兩個強制換行 → 一個段落</td><td><code>\n\n</code></td><td><code>\n</code></td></tr>
+          <tr><td>②</td><td>剩下的一個強制換行 → 刪除</td><td><code>\n</code></td><td>（空白）</td></tr>
+        </table>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares14.jpg" alt="強制換行整理（示意）">
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>順序不能反過來。先做 ②，所有 ↵ 都被刪掉，就分不出哪裡原本是段落了。（截圖為示意，文字內容與練習檔不同）</div>
+        <div class="content-h2">練習 B｜6-3：刪除空白段落並重新分段</div>
+        <table class="data-table">
+          <tr><th>順序</th><th>目的</th><th>尋找</th><th>取代</th></tr>
+          <tr><td>①</td><td>刪除空白段落</td><td><code>^$</code></td><td>（空白）</td></tr>
+          <tr><td>②</td><td>把原有段落全部接起來</td><td><code>$</code></td><td>（空白）</td></tr>
+          <tr><td>③</td><td>依句號重新建立段落</td><td><code>。</code></td><td><code>。\n</code></td></tr>
+        </table>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares15.jpg" alt="空白段落整理（示意）">
+        </div>
+        <div class="tip-card warning">每一步都按【全部取代】；做錯時按 Ctrl＋Z 復原，再重做該步驟。正式文件先另存新檔再練。</div>
+      </div><!-- u6-d END -->
+    </div><!-- u6 END -->
+
+
+    <!-- ======== U7 ======== -->
+    <div class="content-section" id="u7">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-7,#8a6bd1)">7</span>
+        AI 輔助 Calc 公式與數據分析
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 田間調查與試驗數據數量龐大，公式不熟或不知從何分析時，可先請 AI 協助，再於 Calc 完成計算與核對。<br><strong class="blue">- 公式：截圖給 AI。數據分析：上傳檔案 → AI 先判斷資料 → 摘要分析並提供下載檔 → 用 Calc 開啟核對。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 截圖給 AI，在 7-1 練習檔完成每公頃產量、排名、高低於平均、品系平均公式<br>- 用約 500 筆模擬調查紀錄，找出資料問題並完成更正<br>- 取得含公式與圖表的分析報告下載檔，用 Calc 開啟核對並另存 .ods</span></div>
+
+      <!-- u7-a -->
+      <div class="sub-block" id="u7-a">
+        <div class="sec-sub-title">1.公式：截圖給 AI</div>
+        <div class="tip-card note"><strong>📂 練習檔：</strong>7-1-品系比較試驗_練習檔.ods（4 個品系 × 3 重複，共 12 筆；小區面積 10 m²）。G、H、I 欄與 L 欄是空的，由 AI 給公式填入。</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/mdares16.jpg" alt="品系比較試驗練習檔">
+        </div>
+        <div class="tip-card info"><strong>為什麼用截圖？</strong>AI 看得到欄名、列號與資料內容，不必打字描述欄位，公式也比較不會對錯欄。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>按 Win＋Shift＋S，框選 Calc 畫面（<strong>要包含上方欄名 A、B、C… 與左側列號，資料到第 13 列</strong>）</td></tr>
+          <tr><td>2</td><td>到 AI 對話框直接 Ctrl＋V 貼上圖片，再貼上下方 Prompt</td></tr>
+          <tr><td>3</td><td>把 AI 給的公式貼到 G2、H2、I2、L2，再往下複製（G～I 到第 13 列、L 到第 5 列）</td></tr>
+        </table>
+        <div class="content-h2">AI 會自己判斷公式怎麼建立嗎？</div>
+        <table class="data-table">
+          <tr><th>AI 從截圖自己判斷得出來</th><th>要由你說清楚</th></tr>
+          <tr><td>- 資料在哪幾欄、到第幾列<br>- 用哪個函數（RANK、IF、AVERAGEIF…）<br>- 要不要加 $ 固定範圍，方便往下複製</td><td>- 畫面上看不到的條件：<strong>小區面積 10 m²</strong><br>- 結果要放哪一欄<br>- 判斷規則：例如「等於平均」算高於還是低於</td></tr>
+        </table>
+        <div class="tip-card note">基本計算只要說「要算什麼、放哪裡」，函數交給 AI 選；畫面上看不到的條件一定要寫，否則 AI 只能猜。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt｜截圖＋需求，直接給公式｜附件：Calc 截圖</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附圖為 LibreOffice Calc 畫面，小區面積 10 m²。請給我公式，從第 2 列開始、可往下複製：
+1. G 欄：每公頃產量
+2. H 欄：小區產量排名（高到低）
+3. I 欄：小區產量 ≥ 全部平均顯示「高於平均」，否則「低於平均」
+4. L2:L5：K 欄各品系的平均產量
+每個公式附一句說明。</div>
+        </div>
+        <div class="content-h2">✅ 參考答案（核對用）</div>
+        <table class="data-table">
+          <tr><th>儲存格</th><th>公式</th><th>說明</th></tr>
+          <tr><td>G2</td><td><code>=F2*1000</code></td><td>10 m² → 1 公頃（10,000 m²）乘 1000</td></tr>
+          <tr><td>H2</td><td><code>=RANK(F2,$F$2:$F$13)</code></td><td>省略順序＝由大到小</td></tr>
+          <tr><td>I2</td><td><code>=IF(F2&gt;=AVERAGE($F$2:$F$13),"高於平均","低於平均")</code></td><td>全部平均約 6.84 kg</td></tr>
+          <tr><td>L2</td><td><code>=AVERAGEIF($B$2:$B$13,K2,$F$2:$F$13)</code></td><td>甲 6.83、乙 7.40、丙 6.13、丁 7.00</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 Calc 小提醒：</strong>AI 給的公式可能和參考答案不同（例如用 RANK.EQ），算出的結果一樣就可以。公式若出現錯誤，把參數分隔的逗號「,」改成分號「;」再試（【工具】＞【選項】＞ Calc ＞【公式】可查看分隔符號設定）。</div>
+        <div class="tip-card note"><strong>📍 這一步要看什麼：</strong>
+          <ul>
+            <li>範圍有沒有到第 13 列（$F$2:$F$13）？公式往下複製後，抽 1～2 格自己算一次。</li>
+            <li>甲品系平均 6.83 kg，略低於全部平均 6.84 kg：AI 的說明有沒有把甲說成「高於平均」？</li>
+            <li>P02 與 P10 同為 7.1 kg，RANK 會給相同名次。</li>
+          </ul>
+        </div>
+      </div><!-- u7-a END -->
+
+      <!-- u7-b -->
+      <div class="sub-block" id="u7-b">
+        <div class="sec-sub-title">2.數據分析 Step 1：先判斷資料，不急著分析</div>
+        <table class="data-table">
+          <tr><th>練習檔（模擬資料）</th><th>內容</th></tr>
+          <tr><td>7-2-模擬_病蟲害田間調查紀錄_114-115.xlsx</td><td>114 年 1 月～115 年 10 月的田間調查紀錄，約 500 筆。<br>欄位：調查日期、調查編號、鄉鎮、作物（水稻／草莓）、病蟲害、調查株數、罹病株數、罹病率(%)</td></tr>
+        </table>
+        <div class="tip-card info"><strong>開一個新的 Gemini 對話</strong>，上傳練習檔，Step 1、Step 2 都在同一個對話進行。<br>分析時要上傳檔案、不用截圖：截圖只看得到畫面上的幾十列，上傳檔案 AI 才能讀到全部資料並自行計算。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 1：先判斷資料｜附件：7-2-模擬_病蟲害田間調查紀錄_114-115.xlsx</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件是病蟲害田間調查紀錄，請先不要分析。請確認：
+1. 欄位、資料期間與筆數
+2. 鄉鎮、作物、病蟲害各有哪些值
+3. 資料問題：重複列、寫法不一致、日期格式不一致、「罹病率」是否等於「罹病株數 ÷ 調查株數 × 100」、空白
+每個問題附調查編號，不要自行修正。
+最後列出 3～5 個可以分析的方向，以及各能回答什麼業務問題。完成後停下來，等我確認。</div>
+        </div>
+        <div class="content-h2">📍 埋好的問題（講師核對用）</div>
+        <table class="data-table">
+          <tr><th>問題</th><th>位置</th><th>不處理會怎樣</th></tr>
+          <tr><td>鄉鎮寫法不一</td><td>5 筆寫成「苗栗縣○○鄉」，其他都是「○○鄉」（114-0023、114-0092、114-0145、115-0016、115-0199）</td><td>統計時被算成另一個鄉鎮</td></tr>
+          <tr><td>調查日期是文字民國年</td><td>4 筆（114-0005、114-0051、114-0146、115-0214），例如「114/1/7」</td><td>依月份、年度統計時被漏掉</td></tr>
+          <tr><td>罹病率算錯</td><td>3 筆（114-0097、115-0020、115-0100）多乘了 10 倍，出現 120%、100%</td><td>平均罹病率被拉高</td></tr>
+          <tr><td>重複列</td><td>115-0156 連續兩列</td><td>筆數多算 1 筆</td></tr>
+          <tr><td>罹病株數空白</td><td>115 年 10 月 20 日起的 17 筆，尚待複查</td><td><strong>不是錯誤</strong>；算罹病率時要排除，不可當成 0</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>AI 找到幾個？有沒有把「尚待複查」說成資料錯誤？有沒有自己動手改？<br>AI 只能「指出」問題，正確數字要由人核對原始紀錄。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 核對後告訴 AI 處理方式</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我核對過原始紀錄：
+- 鄉鎮寫成「苗栗縣○○鄉」的 5 筆，統一去掉「苗栗縣」
+- 調查日期是文字民國年的 4 筆（例如「114/1/7」），轉成日期後納入統計
+- 罹病率一律重新計算為「罹病株數 ÷ 調查株數 × 100」，四捨五入到小數 1 位
+- 調查編號 115-0156 重複兩列，只算一筆
+- 罹病株數空白的是尚待複查，不是錯誤，計算罹病率時排除
+請依更正後的資料進行後續分析。</div>
+        </div>
+      </div><!-- u7-b END -->
+
+      <!-- u7-c -->
+      <div class="sub-block" id="u7-c">
+        <div class="sec-sub-title">3.Step 2：摘要分析，提供下載檔</div>
+        <div class="tip-card warning"><strong>比較基準要一致：</strong>資料只到 115 年 10 月，年度比較請用「1～10 月」對「1～10 月」。<br><strong>罹病率怎麼算要先講好：</strong>每筆罹病率直接平均，和「罹病株數合計 ÷ 調查株數合計」結果不同；本課統一用後者。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 2：摘要分析並提供下載檔</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請依更正後的資料分析，產出 Excel 檔（.xlsx）讓我下載。年度比較一律用 1～10 月對 1～10 月。
+罹病率以「罹病株數合計 ÷ 調查株數合計 × 100」計算，罹病株數空白的不列入。
+# 工作表
+1. 摘要：關鍵數字（兩年調查筆數、整體罹病率、增加最多的病蟲害）＋ 3 點結論
+2. 病蟲害別：病蟲害 × 年度的筆數、罹病率、增減（百分點）
+3. 鄉鎮別：鄉鎮 × 作物的筆數與罹病率
+4. 月趨勢：兩年每月平均罹病率，附折線圖
+5. 更正後資料：保留更正後的明細，另加一欄「更正說明」
+# 規則
+- 合計、罹病率、增減用 Excel 公式，不要直接填數字
+- 標題列加粗加底色，日期用民國年
+- 每個結論附上數字；原因標示「推測」，不要寫成事實</div>
+        </div>
+        <div class="content-h2">✅ 核對方向（更正後）</div>
+        <table class="data-table">
+          <tr><th>指標</th><th>114 年 1～10 月</th><th>115 年 1～10 月</th><th>說明</th></tr>
+          <tr><td>調查筆數</td><td>240</td><td>243</td><td>115 年含 17 筆尚待複查</td></tr>
+          <tr><td>整體罹病率</td><td>6.7%</td><td>6.5%</td><td>排除尚待複查</td></tr>
+          <tr><td>褐飛蝨</td><td>5.5%</td><td>8.3%</td><td><strong>增加 2.8 個百分點</strong>，增加最多</td></tr>
+          <tr><td>炭疽病</td><td>10.9%</td><td>8.9%</td><td>減少 2.0 個百分點</td></tr>
+          <tr><td>炭疽病（鄉鎮別，全期間）</td><td colspan="2">大湖鄉 12.3%、獅潭鄉 9.3%、公館鄉 9.0%</td><td>大湖鄉最高</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 驗收：</strong>
+          <ul>
+            <li>下載檔的合計、罹病率是不是公式？點儲存格看編輯列；抽 1～2 個數字用 Calc 樞紐分析表核對。</li>
+            <li>年度比較有沒有用 1～10 月對 1～10 月？罹病率有沒有排除空白？</li>
+            <li>「褐飛蝨增加」的原因，AI 有沒有標「推測」？例如「可能與氣候有關」需要田間確認。</li>
+            <li>摘要的結論有沒有比工作表的數字更肯定？</li>
+          </ul>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 延伸｜摘要寫成簽陳文字，貼回 Writer</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">把摘要工作表的 3 點結論，改寫成可貼進 Writer 的簽陳說明文字：
+純文字、不使用 Markdown 符號，層級用「一、（一）、1.」；每點附上數字，原因保留「推測」。</div>
+        </div>
+      </div><!-- u7-c END -->
+
+      <!-- u7-d -->
+      <div class="sub-block" id="u7-d">
+        <div class="sec-sub-title">4.下載檔轉成 Calc 格式</div>
+        <div class="tip-card note"><strong>Q：AI 可以直接給 Calc 的 .ods 檔嗎？</strong><br>建議<strong>請 AI 產出 .xlsx，再用 Calc 開啟、核對後另存 .ods</strong>。<br>- Gemini 的下載檔以 Excel（.xlsx）為主。<br>- 要求 .ods 時，部分工具可能產出，但公式、圖表、格式不一定完整，課前要先實測。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>下載 AI 產出的 .xlsx，在檔案上按右鍵 ＞【開啟方式】＞ LibreOffice Calc</td></tr>
+          <tr><td>2</td><td>依「驗收」清單核對：公式、圖表、數字</td></tr>
+          <tr><td>3</td><td>【檔案】＞【另存新檔】，檔案類型選 .ods 試算表</td></tr>
+          <tr><td>4</td><td>重新開啟 .ods，確認圖表與公式還在</td></tr>
+        </table>
+        <div class="tip-card warning">反過來，要把 Calc 檔交給 AI 分析時，先【另存新檔】為 .xlsx 再上傳；部分 AI 工具不支援 .ods。<br>未發表的試驗與調查數據屬 🟡 黃燈：課堂使用模擬資料，實務上依機關規範處理。</div>
+        <div class="tip-card info"><strong>AI 負責整理，人負責判斷：</strong><br>- AI：判斷資料問題、建議分析方向、計算、擬摘要、產出檔案。<br>- 承辦人：核對原始紀錄、用 Calc 驗算、做專業判斷與簽核。</div>
+      </div><!-- u7-d END -->
+    </div><!-- u7 END -->
+
+  </div><!-- /content-area -->
+
+  <!-- ===== 右欄：工具列 ===== -->
+  <div class="tool-panel">
+    <div class="tool-section">
+      <div class="tool-section-title">課程範例下載</div>
+      <!-- TODO：換成本課練習檔的雲端資料夾連結 -->
+      <a class="tool-btn p1-btn" href="#https://drive.google.com/file/d/18NY5yQ38ZfO4umKLJ5OlXpRnqHByE4Gb/view" target="_blank">
+        <span class="tool-name">課程範例下載</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">AI 工具</div>
+      <a class="tool-btn" href="https://gemini.google.com" target="_blank">
+        <span class="tool-name">Gemini</span>
+      </a>
+      <a class="tool-btn" href="https://notebooklm.google.com/" target="_blank">
+        <span class="tool-name">Gemini Notebook</span>
+      </a>
+      <a class="tool-btn" href="https://chatgpt.com" target="_blank">
+        <span class="tool-name">ChatGPT</span>
+      </a>
+      <a class="tool-btn" href="https://zoego99.github.io/vizgo/index2.html" target="_blank">
+      <span class="tool-name">資訊圖 Prompt 生成器(V2)</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">參考資源</div>
+      <a class="tool-btn p1-btn" href="https://zh-tw.libreoffice.org/download/download/" target="_blank">
+        <span class="tool-name">LibreOffice 下載</span>
+      </a>
+      <a class="tool-btn p1-btn" href="https://www.mdares.gov.tw/" target="_blank">
+        <span class="tool-name">苗栗區農業改良場（技術資料）</span>
+      </a>
+    </div>
+
+  </div><!-- /tool-panel -->
+
+</div><!-- /app-layout -->
+
+<script src="js/p2.js"></script>
+<script>
+  // 進頁面預設顯示第一個單元（避免因未觸發點擊事件導致中間內容區空白）
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      if (typeof showSection === 'function') { showSection('u1'); }
+      document.querySelectorAll('.sidebar .sec-group.open').forEach(function (g) { g.classList.remove('open'); });
+    } catch (e) { /* 若頁面 JS 尚未載入完成則忽略 */ }
+  });
+</script>
+</body>
+</html>
