@@ -73,9 +73,19 @@
         <button class="sec-sub-btn" id="btn-u3-i" onclick="showSub('u3','u3-i')">9.S2 擬稿與工作室成品</button>
         <button class="sec-sub-btn" id="btn-u3-j" onclick="showSub('u3','u3-j')">10.同仁提問：驗證 AI 審查結論</button>
       </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u5" onclick="showSection('u5')">
+          <span class="sec-num" style="background:var(--sec-4)">4</span>
+          AI＋試算表
+        </button>
+        <button class="sec-sub-btn" id="btn-u5-a" onclick="showSub('u5','u5-a')">1.照片／紙本轉 Excel</button>
+        <button class="sec-sub-btn" id="btn-u5-b" onclick="showSub('u5','u5-b')">2.AI 輔助公式建立</button>
+      </div>
+
       <div class="sec-group">
         <button class="sec-group-btn" id="btn-u4" onclick="showSection('u4')">
-          <span class="sec-num" style="background:var(--sec-5)">4</span>
+          <span class="sec-num" style="background:var(--sec-5)">5</span>
           AI 數據分析：<br>資料 → Excel → 網頁
         </button>
         <button class="sec-sub-btn" id="btn-u4-a" onclick="showSub('u4','u4-a')">1.資料從哪來：先轉成表格</button>
@@ -83,6 +93,15 @@
         <button class="sec-sub-btn" id="btn-u4-c" onclick="showSub('u4','u4-c')">3.Step 2 Excel 報告</button>
         <button class="sec-sub-btn" id="btn-u4-d" onclick="showSub('u4','u4-d')">4.Step 3 網頁報告</button>
       </div>
+
+
+
+
+
+
+
+
+
 
     </div>
   </div><!-- /sidebar -->
@@ -1438,6 +1457,177 @@ S：【檢核清單，每項附依據頁碼或條次】</div>
         <div class="tip-card warning"><strong>⚠️ 分享前確認：</strong>Canvas 的分享連結，<strong>拿到連結的人都能看</strong>。網頁只放可公開的彙總數字；內部資料只在自己電腦開啟 .html 檔，或貼進簽陳附件，不要產生公開連結。</div>
       </div><!-- u4-d END -->
     </div><!-- u4 END -->
+
+
+
+
+    <!-- ======== U5: AI＋試算表（引用 dunlop 單元 2；公式 (2) 引用 course-zyxel-AI） ======== -->
+    <div class="content-section" id="u5">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-4)">8</span>
+        AI＋試算表
+      </div>
+      <div class="sec-desc">📌 AI 幫忙把資料「轉進來」、公式「寫出來」、結果「講清楚」，數字仍要自己在 Excel 核對。</div>
+
+      <!-- u5-a -->
+      <div class="sub-block" id="u5-a">
+        <div class="sec-sub-title">1.照片／紙本資料轉 Excel</div>
+        <div class="tip-card info">整理完成後，用【Ctrl＋C】複製 AI 回覆的表格，到 Excel 按【Ctrl＋V】貼上。</div>
+        <div class="content-img60">
+          <a href="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/excel-7.jpg" target="_blank"><img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/excel-7.jpg" alt=""></a>
+        </div>
+        <div class="tip-card note"><strong>❌ 不佳：</strong>「請把這張圖片轉成 Excel」——AI 不知道要哪些欄位、什麼格式。<br><strong>✅ 好 Prompt ＝ 角色＋任務＋輸出格式</strong></div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 照片轉 Excel（維修回報單）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">你是行政助理，請把圖片中的維修回報單整理成「可直接貼到 Excel 的表格」。
+- 欄位：日期、工地地點、設備名稱、設備編號、故障情況、損壞程度、處理方式、預估費用、負責人、處理狀態、備註
+- 預估費用只填數字，例如 6000
+- 只輸出表格，不要多餘說明；圖片沒有的資料填「無」</div>
+        </div>
+      </div><!-- u5-a END -->
+
+      <!-- u5-b -->
+      <div class="sub-block" id="u5-b">
+        <div class="sec-sub-title">2.AI 輔助公式建立</div>
+        <table class="data-table">
+          <tr><th>情境</th><th>做法</th></tr>
+          <tr><td>知道要算什麼，不知道怎麼寫</td><td>描述需求，AI 直接給公式</td></tr>
+          <tr><td>公式有錯，不知道錯在哪</td><td>把公式和錯誤訊息貼給 AI</td></tr>
+          <tr><td>跨工作表、多檔案</td><td>直接上傳 Excel，先讓 AI 確認資料關係（注意客戶與報價資料）</td></tr>
+        </table>
+        <div class="tip-card note"><strong>關鍵觀念：</strong>說清楚「哪張表是來源、哪張是目的、用哪個欄位比對、答案填在哪一欄」，AI 給的公式才準。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 開始問公式前先貼這段（避免前一題條件干擾）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">以下會詢問多個 Excel 問題，彼此可能沒有關聯。若出現【主題】，表示開始新的獨立問題，請只依該主題內容回答，不要沿用前一題的公式、欄位或條件。</div>
+        </div>
+
+        <div class="content-h2">(1) 利用截圖</div>
+        <div class="content-img60">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/excel-2.jpg" alt="">
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 判斷資料是否填寫完整</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">如附圖，A～D 欄任一格空白時，E 欄顯示【有資料未填寫】，請提供公式並簡單說明。</div>
+        </div>
+
+        <div class="content-h2">(2) 善用表格設定</div>
+        <div class="content-img70">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/ai224.jpg" alt="">
+        </div>
+
+        <div class="tip-card info">📁 練習檔案：<code>2-2_公式建立_善用表格_員工出勤表.xlsx</code><br>（「明細」工作表40筆，內建彈性上班08:00-09:00、跨日班別、不同休息分鐘數、含遲到分鐘與是否國定假日兩個待計算欄位；<br>「假日列表」工作表10筆國定假日日期，供公式比對）</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 工時公式（先分析、不要直接寫公式）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請參考附檔「員工出勤表」，協助設計H欄「工時(小時)」公式。
+請先分析各欄位用途與計算邏輯，不要直接寫公式。
+
+公司規則如下：
+1. 工時 = 下班時間 - 上班時間 - 休息時間
+2. 若下班時間小於上班時間，代表跨日（備註欄會標示「隔日下班」），
+   需自動補1天後計算
+3. 休息時間欄位為分鐘數，需換算成小時後扣除
+4. 員工可於08:00~09:00間彈性上班，但不影響工時計算基準
+5. 工時以實際上下班時間計算
+6. 工時結果保留小數點後2位
+
+請先告訴我：
+1. 你理解的計算邏輯
+2. 是否有容易漏算的情境
+3. 是否有資料異常需要防呆
+
+確認後再提供：
+- Excel Table結構化參照公式
+- 一般儲存格公式
+- 公式逐段說明</div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 延伸練習 — 遲到分鐘與國定假日判斷</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請繼續協助我完成兩個欄位：
+
+1.【遲到分鐘】：上班時間若晚於規定上班時間(09:00)，計算超過的分鐘數；
+   若準時或提早，顯示0，不要出現負數。
+
+2.【是否國定假日】：請比對「假日列表」工作表中的日期，
+   若當天日期為國定假日，顯示「是」，否則顯示「否」。
+   請說明應該用哪一種查找函數（VLOOKUP/COUNTIF/XLOOKUP）比較合適，並提供公式。</div>
+        </div>
+
+        <div class="tip-card note">📌 多數人詢問AI時，都是用「自己知道，但AI不知道」的方式描述需求，結果AI寫出來的公式看起來正確，實際上漏洞很多。</div>
+
+        <table class="data-table">
+          <tr><th>錯誤版本</th><th>使用者描述</th><th>AI 可能遇到的問題</th></tr>
+          <tr><td>1</td><td>請幫我寫Excel工時計算公式，<br>工時=下班時間-上班時間，要符合勞基法。</td><td>未說明休息時間、跨日班別、彈性工時等規則，<br>AI可能只產生最基本公式，導致計算錯誤。</td></tr>
+          <tr><td>2</td><td>請幫我設計工時計算公式，<br>公司上班時間9點，員工可以彈性上班。</td><td>未定義彈性上班範圍，AI無法判斷是5分鐘、10分鐘還是1小時。</td></tr>
+          <tr><td>3</td><td>請依勞基法設計工時計算公式。</td><td>勞基法未規定公司實際上下班制度、休息時間及加班規則，AI容易自行假設。</td></tr>
+          <tr><td>4</td><td>請看附件幫我寫公式。</td><td>僅提供截圖，未說明欄位用途，AI可能誤判欄位或計算邏輯。</td></tr>
+          <tr><td>5</td><td>請依照我公司規則寫工時計算公式：<br>8~9點彈性上班，其餘依勞基法。</td><td>「其餘依勞基法」資訊不足，AI無法完整設計公式。</td></tr>
+        </table>
+
+        <table class="data-table">
+          <tr><th>建議項目</th><th>建議內容</th></tr>
+          <tr><td>目的</td><td>請參考附檔「員工出勤表」，協助計算H欄工時。</td></tr>
+          <tr><td>工時計算</td><td>工時=下班時間-上班時間-休息時間。</td></tr>
+          <tr><td>跨日處理</td><td>若下班時間小於上班時間，代表跨日，需自動補1天後計算。</td></tr>
+          <tr><td>休息時間</td><td>休息分鐘需換算成小時後扣除。</td></tr>
+          <tr><td>彈性工時</td><td>員工可於08:00~09:00間彈性上班，但不影響工時計算。</td></tr>
+          <tr><td>顯示格式</td><td>工時保留小數點後2位。</td></tr>
+          <tr><td>AI回覆要求</td><td>先分析計算邏輯與特殊情境，再提供Excel公式。</td></tr>
+        </table>
+
+        <div class="content-h2">(3) 提供 Excel 檔案：先確認關係，再給公式</div>
+        <div class="content-img60">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/excel-1.jpg" alt="">
+        </div>
+        <div class="tip-card warning"><strong>❌ 不佳：</strong>附檔，把【基本資料】透過【客戶編號】帶到【訂單明細】，公式寫法？<br>AI 可能還沒看懂資料怎麼連，就開始回答公式。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 兩工作表帶入資料（建議問法）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附檔 Excel 有【基本資料】與【訂單明細】兩個工作表。
+需求：透過【客戶編號】，把【基本資料】的【產業別、所在地區】帶入【訂單明細】。
+請先檢查【客戶編號】是否適合當關聯欄位；沒問題就直接給公式與說明，有異常先提醒我。
+我使用的是【Excel 2019】。</div>
+        </div>
+        <div class="tip-card info">💡 最後一句很重要：Excel 2019 沒有 XLOOKUP、FILTER、UNIQUE，說清楚版本，AI 才不會給你用不了的函數。</div>
+      </div><!-- u5-b END -->
+    </div><!-- u5 END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   </div><!-- /content-area -->
 
