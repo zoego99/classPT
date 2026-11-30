@@ -75,33 +75,24 @@
       </div>
 
       <div class="sec-group">
-        <button class="sec-group-btn" id="btn-u5" onclick="showSection('u5')">
+        <button class="sec-group-btn" id="btn-u4" onclick="showSection('u4')">
           <span class="sec-num" style="background:var(--sec-4)">4</span>
           AI＋試算表
         </button>
-        <button class="sec-sub-btn" id="btn-u5-a" onclick="showSub('u5','u5-a')">1.照片／紙本轉 Excel</button>
-        <button class="sec-sub-btn" id="btn-u5-b" onclick="showSub('u5','u5-b')">2.AI 輔助公式建立</button>
+        <button class="sec-sub-btn" id="btn-u4-a" onclick="showSub('u4','u4-a')">1.照片／紙本轉 Excel</button>
+        <button class="sec-sub-btn" id="btn-u4-b" onclick="showSub('u4','u4-b')">2.AI 輔助公式建立</button>
       </div>
 
       <div class="sec-group">
-        <button class="sec-group-btn" id="btn-u4" onclick="showSection('u4')">
+        <button class="sec-group-btn" id="btn-u5" onclick="showSection('u5')">
           <span class="sec-num" style="background:var(--sec-5)">5</span>
           AI 數據分析：<br>資料 → Excel → 網頁
         </button>
-        <button class="sec-sub-btn" id="btn-u4-a" onclick="showSub('u4','u4-a')">1.資料從哪來：先轉成表格</button>
-        <button class="sec-sub-btn" id="btn-u4-b" onclick="showSub('u4','u4-b')">2.Step 1 先確認資料</button>
-        <button class="sec-sub-btn" id="btn-u4-c" onclick="showSub('u4','u4-c')">3.Step 2 Excel 報告</button>
-        <button class="sec-sub-btn" id="btn-u4-d" onclick="showSub('u4','u4-d')">4.Step 3 網頁報告</button>
+        <button class="sec-sub-btn" id="btn-u5-a" onclick="showSub('u5','u5-a')">1.資料從哪來：先轉成表格</button>
+        <button class="sec-sub-btn" id="btn-u5-b" onclick="showSub('u5','u5-b')">2.Step 1 先確認資料</button>
+        <button class="sec-sub-btn" id="btn-u5-c" onclick="showSub('u5','u5-c')">3.Step 2 Excel 報告</button>
+        <button class="sec-sub-btn" id="btn-u5-d" onclick="showSub('u5','u5-d')">4.Step 3 互動網頁報告</button>
       </div>
-
-
-
-
-
-
-
-
-
 
     </div>
   </div><!-- /sidebar -->
@@ -1278,199 +1269,16 @@ S：【檢核清單，每項附依據頁碼或條次】</div>
     </div><!-- u3 END -->
 
 
-    <!-- ======== U4 ======== -->
+    <!-- ======== U4: AI＋試算表（引用 dunlop 單元 2；公式 (2) 引用 course-zyxel-AI） ======== -->
     <div class="content-section" id="u4">
       <div class="sec-title">
-        <span class="sec-badge" style="background:var(--sec-5)">4</span>
-        AI 數據分析：資料 → Excel 報告 → 網頁
-      </div>
-      <div class="sec-desc">📌 同仁提問：<br>- 資料存放在紙本、Excel、網頁及資料庫等，如何透過 AI 工具快速生成統計報表並分析？<br>- <strong class="blue">先把資料轉成表格，再走三步：確認資料 → 分析並產出 Excel 報告 → 做成網頁報告。</strong></div>
-      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 能把紙本、網頁、系統資料轉成 Excel 表格<br>- 用模擬的登記案件明細，找出資料問題並完成更正<br>- 產出含公式與圖表的 Excel 統計報告<br>- 把分析結果做成一頁式網頁報告</span></div>
-
-      <!-- u4-a -->
-      <div class="sub-block" id="u4-a">
-        <div class="sec-sub-title">1.資料從哪來：先轉成表格</div>
-        <div class="tip-card note"><strong>關鍵：</strong>不管資料在哪裡，先轉成「一列一筆、一欄一種資料」的表格，後面的確認、分析、報告就是同一套流程。</div>
-        <table class="data-table">
-          <tr><th>資料來源</th><th>轉成表格的方法</th><th>燈號提醒</th></tr>
-          <tr><td>紙本表單、統計表</td><td>手機拍照 → 上傳 ChatGPT／Gemini 轉成 Excel</td><td>🟡 含個資先遮蔽；轉出後抽查數字</td></tr>
-          <tr><td>各承辦人的 Excel</td><td>欄位名稱先統一，再合併成一張表</td><td>先另存新檔保留原始資料</td></tr>
-          <tr><td>網頁上的統計表</td><td>Excel【資料】＞【從 Web】貼上網址匯入；或直接複製表格</td><td>🟢 公開資料</td></tr>
-          <tr><td>業務系統、資料庫</td><td>用系統「匯出 Excel／CSV」；需要查詢語法時，只描述欄位名稱</td><td>🔴 不整批上傳明細；只上傳彙總結果，或用「只給格式」</td></tr>
-        </table>
-        <div class="prompt-card">
-          <div class="prompt-card-header">
-            <span class="prompt-card-title">📌 Prompt — 紙本統計表照片轉 Excel｜附件：照片</span>
-            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
-          </div>
-          <div class="prompt-code">把照片中的表格轉成 Excel 檔，一列一筆資料。
-看不清楚的儲存格填【?】，不要猜；最後比對原表合計和你加總的結果是否一致。</div>
-        </div>
-        <div class="tip-card warning"><strong>⚠️ 實際業務資料：</strong>案件統計明細屬🟡黃燈（見 1-1）。正式資料請先刪除收件號、地號、姓名等欄位，或在自己電腦用樞紐分析表彙總後，<strong>只上傳彙總結果</strong>（見第 3 節「另一種做法」）。</div>
-      </div><!-- u4-a END -->
-
-      <!-- u4-b -->
-      <div class="sub-block" id="u4-b">
-        <div class="sec-sub-title">2.Step 1 先確認資料</div>
-        <table class="data-table">
-          <tr><th>練習檔（模擬資料）</th><th>內容</th></tr>
-          <tr><td>4-1-模擬_登記案件明細_114-115.xlsx</td><td>桃園市 8 個地政事務所 114 年 1 月～115 年 10 月的登記案件收件明細，約 3,000 筆。<br>欄位：收件日期、收件號、收件所、登記類別、申辦方式（臨櫃／網路申辦／跨所申辦）、是否補正、結案日期、處理天數、筆棟數</td></tr>
-        </table>
-        <table class="data-table">
-          <tr><th>步驟</th><th>做什麼</th><th>產出</th></tr>
-          <tr><td>Step 1</td><td>先確認資料，不急著分析</td><td>欄位、期間、資料問題、可分析方向</td></tr>
-          <tr><td>Step 2</td><td>分析並產出 Excel 檔</td><td>含公式、圖表的 Excel 報告</td></tr>
-          <tr><td>Step 3</td><td>做成網頁報告</td><td>一頁式統計網頁</td></tr>
-        </table>
-        <div class="tip-card info"><strong>開新的 Gemini 對話</strong>，上傳練習檔，Step 1～3 都在同一個對話進行。</div>
-        <div class="prompt-card">
-          <div class="prompt-card-header">
-            <span class="prompt-card-title">📌 Step 1：先確認資料｜附件：4-1-模擬_登記案件明細_114-115.xlsx</span>
-            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
-          </div>
-          <div class="prompt-code">附件是登記案件收件明細，請先不要分析。請確認：
-1. 欄位、資料期間與筆數
-2. 收件所、登記類別、申辦方式各有哪些值
-3. 資料問題：重複列、寫法不一致、日期格式不一致、「處理天數」是否等於「結案日期−收件日期」、空白
-每個問題附收件號，不要自行修正。
-最後列出 3～5 個可以分析的方向，以及各能回答什麼業務問題。完成後停下來，等我確認。</div>
-        </div>
-        <div class="content-h2">📍 埋好的問題（講師核對用）</div>
-        <table class="data-table">
-          <tr><th>問題</th><th>位置</th><th>不處理會怎樣</th></tr>
-          <tr><td>收件所寫法不一</td><td>5 筆寫成「中壢地政事務所」「桃園地政事務所」等全名，其他都是「中壢所」「桃園所」（114-00969、114-01145、115-00492、115-00569、115-00922）</td><td>統計時被算成另一個所</td></tr>
-          <tr><td>收件日期是文字民國年</td><td>4 筆（114-00302、114-00609、114-01041、115-00396），例如「114/3/4」</td><td>依月份、年度統計時被漏掉</td></tr>
-          <tr><td>處理天數算錯</td><td>3 筆（114-00288、114-00667、115-00946），比結案日期−收件日期多 30 天</td><td>平均處理天數被拉高</td></tr>
-          <tr><td>重複列</td><td>114-01501 連續兩列</td><td>案件數多算 1 件</td></tr>
-          <tr><td>結案日期空白</td><td>115 年 10 月下旬收件、尚未結案，共 30 筆</td><td><strong>不是錯誤</strong>；算處理天數時要排除，不可當成 0 天</td></tr>
-        </table>
-        <div class="tip-card note"><strong>📍 看什麼：</strong>AI 找到幾個？有沒有把「未結案」說成資料錯誤？有沒有自己動手改？<br>AI 只能「指出」問題，正確數字要由人核對原始紀錄。</div>
-        <div class="prompt-card">
-          <div class="prompt-card-header">
-            <span class="prompt-card-title">📌 核對後告訴 AI 處理方式</span>
-            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
-          </div>
-          <div class="prompt-code">我核對過原始紀錄：
-- 收件號 114-00969、114-01145、115-00492、115-00569、115-00922 的收件所寫成全名（例如「中壢地政事務所」），和「中壢所」是同一個所，統一寫成「中壢所」這種簡稱
-- 收件號 114-00302、114-00609、114-01041、115-00396 的收件日期是文字民國年（例如「114/3/4」），請轉成日期 2025/3/4 後納入統計
-- 收件號 114-00288、114-00667、115-00946 的處理天數有誤，所有案件的處理天數一律重新計算為「結案日期−收件日期」
-- 收件號 114-01501 重複兩列，只算一筆
-- 結案日期空白的案件是尚未結案，不是錯誤，算處理天數時排除
-請依更正後的資料進行後續分析。</div>
-        </div>
-      </div><!-- u4-b END -->
-
-      <!-- u4-c -->
-      <div class="sub-block" id="u4-c">
-        <div class="sec-sub-title">3.Step 2 分析並產出 Excel 報告</div>
-        <div class="tip-card warning"><strong>比較基準要一致：</strong>資料只到 115 年 10 月，和 114 年整年比會少兩個月。年度比較請用「1～10 月」對「1～10 月」。</div>
-        <div class="prompt-card">
-          <div class="prompt-card-header">
-            <span class="prompt-card-title">📌 Step 2：分析並產出 Excel 檔</span>
-            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
-          </div>
-          <div class="prompt-code">請依更正後的資料分析，產出 Excel 檔（.xlsx）讓我下載。年度比較一律用 1～10 月對 1～10 月。
-# 工作表
-1. 摘要：關鍵數字（兩年案件數與增減、網路申辦比例、平均處理天數、補正率）＋ 3 點結論
-2. 登記類別：類別 × 年度的件數、占比、增減率
-3. 申辦方式：申辦方式 × 年度的件數與占比
-4. 各所比較：收件所 × 年度件數、平均處理天數、補正率
-5. 月趨勢：兩年每月件數，附折線圖
-# 規則
-- 合計、占比、增減率用 Excel 公式，不要直接填數字
-- 標題列加粗加底色，數字加千分位，日期用民國年
-- 每個結論附上數字；原因標示「推測」，不要寫成事實
-- 未結案案件不列入處理天數</div>
-        </div>
-        <div class="tip-card info"><strong>💡 實際業務資料怎麼做？</strong>明細不上傳。在自己電腦用【插入】＞【樞紐分析表】做好統計，只把樞紐結果貼給 AI 解讀，資料量少、也比較安全。</div>
-        <div class="prompt-card">
-          <div class="prompt-card-header">
-            <span class="prompt-card-title">📌 Step 2（另一種做法）：我已做好樞紐，請 AI 解讀</span>
-            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
-          </div>
-          <div class="prompt-code">以下是我用樞紐分析表整理好的登記案件統計（114、115 年各 1～10 月）：
-登記類別｜114年｜115年
-買賣｜393｜368
-抵押權設定｜251｜231
-抵押權塗銷｜261｜204
-繼承｜222｜299
-贈與｜89｜88
-信託｜45｜47
-拍賣｜22｜20
-其他｜95｜88
-合計｜1,378｜1,345
-申辦方式占比：網路申辦 21.3%→36.4%；臨櫃 71.3%→57.2%；跨所申辦 7.4%→6.3%
-（實際使用時，換成自己的樞紐分析表）
-請協助：
-1. 找出 3 個最重要的發現，每點附上數字
-2. 指出最需要注意的 1 個登記類別或收件所，說明判斷依據
-3. 提出 2 個可行的下一步
-可能原因標示「推測」；資料不足以判斷的，直接說還需要哪些資料。</div>
-        </div>
-        <div class="content-h2">✅ 核對方向（更正後，1～10 月比較）</div>
-        <table class="data-table">
-          <tr><th>指標</th><th>114 年 1～10 月</th><th>115 年 1～10 月</th><th>說明</th></tr>
-          <tr><td>案件數</td><td>1,378</td><td>1,345</td><td>-2.4%</td></tr>
-          <tr><td>繼承登記</td><td>222</td><td>299</td><td><strong>+34.7%</strong>，增加最多</td></tr>
-          <tr><td>網路申辦比例</td><td>21.3%</td><td>36.4%</td><td>增加 15.1 個百分點</td></tr>
-          <tr><td>平均處理天數</td><td>4.7 天</td><td>4.9 天</td><td>未結案不列入</td></tr>
-          <tr><td>補正率</td><td>12.3%</td><td>13.0%</td><td>繼承 28.1%、信託 29.1% 最高（全期間）</td></tr>
-        </table>
-        <div class="tip-card note"><strong>📍 驗收：</strong>
-          <ul>
-            <li>合計、增減率是不是公式？用樞紐分析表抽查 1～2 個數字是否一致。</li>
-            <li>年度比較有沒有用 1～10 月對 1～10 月？拿 114 年整年比，結論會變成「案件大減」。</li>
-            <li>「繼承案件增加」的原因，AI 有沒有標「推測」？例如「可能和繼承宣導有關」需要業務單位確認。</li>
-          </ul>
-        </div>
-      </div><!-- u4-c END -->
-
-      <!-- u4-d -->
-      <div class="sub-block" id="u4-d">
-        <div class="sec-sub-title">4.Step 3 做成網頁報告</div>
-        <div class="tip-card note"><strong>為什麼做成網頁？</strong>Excel 適合自己核對和存檔；給主管或同事看時，一頁式網頁可以把關鍵數字、圖表和結論放在同一個畫面，電腦和手機都能看。</div>
-        <table class="data-table">
-          <tr><th>步驟</th><th>操作</th></tr>
-          <tr><td>1</td><td>在同一個 Gemini 對話，輸入框【＋】＞【Canvas】</td></tr>
-          <tr><td>2</td><td>貼上下方 Prompt，右側會出現網頁預覽</td></tr>
-          <tr><td>3</td><td>要修改時直接用對話說明，例如「圖表改成橫條圖」</td></tr>
-          <tr><td>4</td><td>完成後，右上角【分享】產生連結；或複製程式碼，存成 .html 檔用瀏覽器開啟</td></tr>
-        </table>
-        <div class="prompt-card">
-          <div class="prompt-card-header">
-            <span class="prompt-card-title">📌 Step 3：一頁式網頁報告｜Gemini Canvas</span>
-            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
-          </div>
-          <div class="prompt-code">依 Step 2 的分析結果，做一頁式網頁報告，給【局內主管】看。
-# 版面（由上到下）
-1. 標題與資料期間（註明「模擬資料」）
-2. 4 張數字卡：案件數、繼承案件增減、網路申辦比例、平均處理天數
-3. 圖表：登記類別年度比較（長條圖）、申辦方式占比、每月件數趨勢（折線圖）
-4. 3 點結論：先講結論再附數字；原因標「推測」
-5. 資料說明：資料來源、比較期間、未結案的處理方式
-# 規則
-- 數字只用 Step 2 已確認的結果，不要重新計算或新增
-- 只放彙總數字，不放收件號等明細
-- 繁體中文，字要大，電腦和手機都能看</div>
-        </div>
-        <div class="tip-card note"><strong>📍 看什麼：</strong>網頁的數字和 Excel 對得上嗎？抽查 2～3 個。結論有沒有比 Step 2 更肯定？有沒有出現收件號或明細？</div>
-        <div class="tip-card warning"><strong>⚠️ 分享前確認：</strong>Canvas 的分享連結，<strong>拿到連結的人都能看</strong>。網頁只放可公開的彙總數字；內部資料只在自己電腦開啟 .html 檔，或貼進簽陳附件，不要產生公開連結。</div>
-      </div><!-- u4-d END -->
-    </div><!-- u4 END -->
-
-
-
-
-    <!-- ======== U5: AI＋試算表（引用 dunlop 單元 2；公式 (2) 引用 course-zyxel-AI） ======== -->
-    <div class="content-section" id="u5">
-      <div class="sec-title">
-        <span class="sec-badge" style="background:var(--sec-4)">8</span>
+        <span class="sec-badge" style="background:var(--sec-4)">4</span>
         AI＋試算表
       </div>
       <div class="sec-desc">📌 AI 幫忙把資料「轉進來」、公式「寫出來」、結果「講清楚」，數字仍要自己在 Excel 核對。</div>
 
-      <!-- u5-a -->
-      <div class="sub-block" id="u5-a">
+      <!-- u4-a -->
+      <div class="sub-block" id="u4-a">
         <div class="sec-sub-title">1.照片／紙本資料轉 Excel</div>
         <div class="tip-card info">整理完成後，用【Ctrl＋C】複製 AI 回覆的表格，到 Excel 按【Ctrl＋V】貼上。</div>
         <div class="content-img60">
@@ -1487,10 +1295,10 @@ S：【檢核清單，每項附依據頁碼或條次】</div>
 - 預估費用只填數字，例如 6000
 - 只輸出表格，不要多餘說明；圖片沒有的資料填「無」</div>
         </div>
-      </div><!-- u5-a END -->
+      </div><!-- u4-a END -->
 
-      <!-- u5-b -->
-      <div class="sub-block" id="u5-b">
+      <!-- u4-b -->
+      <div class="sub-block" id="u4-b">
         <div class="sec-sub-title">2.AI 輔助公式建立</div>
         <table class="data-table">
           <tr><th>情境</th><th>做法</th></tr>
@@ -1524,7 +1332,7 @@ S：【檢核清單，每項附依據頁碼或條次】</div>
           <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/ai224.jpg" alt="">
         </div>
 
-        <div class="tip-card info">📁 練習檔案：<code>2-2_公式建立_善用表格_員工出勤表.xlsx</code><br>（「明細」工作表40筆，內建彈性上班08:00-09:00、跨日班別、不同休息分鐘數、含遲到分鐘與是否國定假日兩個待計算欄位；<br>「假日列表」工作表10筆國定假日日期，供公式比對）</div>
+        <div class="tip-card info">📁 練習檔案：<code>4-1-公式建立_善用表格_員工出勤表.xlsx</code><br>（「明細」工作表40筆，內建彈性上班08:00-09:00、跨日班別、不同休息分鐘數、含遲到分鐘與是否國定假日兩個待計算欄位；<br>「假日列表」工作表10筆國定假日日期，供公式比對）</div>
         <div class="prompt-card">
           <div class="prompt-card-header">
             <span class="prompt-card-title">📌 Prompt — 工時公式（先分析、不要直接寫公式）</span>
@@ -1606,7 +1414,257 @@ S：【檢核清單，每項附依據頁碼或條次】</div>
 我使用的是【Excel 2019】。</div>
         </div>
         <div class="tip-card info">💡 最後一句很重要：Excel 2019 沒有 XLOOKUP、FILTER、UNIQUE，說清楚版本，AI 才不會給你用不了的函數。</div>
+      </div><!-- u4-b END -->
+    </div><!-- u4 END -->
+
+
+    <!-- ======== U5：AI 數據分析（原 u4，因新增單元 4 改為單元 5） ======== -->
+    <div class="content-section" id="u5">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-5)">5</span>
+        AI 數據分析：資料 → Excel 報告 → 網頁
+      </div>
+      <div class="sec-desc">📌 同仁提問：<br>- 資料存放在紙本、Excel、網頁及資料庫等，如何透過 AI 工具快速生成統計報表並分析？<br>- <strong class="blue">先把資料轉成表格，再走三步：確認資料 → 分析並產出 Excel 報告 → 做成互動網頁報告。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 能把紙本、網頁、系統資料轉成 Excel 表格<br>- 用模擬的登記案件明細，找出資料問題並完成更正<br>- 產出含公式與圖表的 Excel 統計報告<br>- 把分析結果做成可切換分頁、篩選收件所與月份的互動網頁報告</span></div>
+
+      <!-- u5-a -->
+      <div class="sub-block" id="u5-a">
+        <div class="sec-sub-title">1.資料從哪來：先轉成表格</div>
+        <div class="tip-card note"><strong>關鍵：</strong>不管資料在哪裡，先轉成「一列一筆、一欄一種資料」的表格，後面的確認、分析、報告就是同一套流程。</div>
+        <table class="data-table">
+          <tr><th>資料來源</th><th>轉成表格的方法</th><th>燈號提醒</th></tr>
+          <tr><td>紙本表單、統計表</td><td>手機拍照 → 上傳 Gemini／ChatGPT 轉成表格（寫法見單元 4 第 1 節）</td><td>🟡 含個資先遮蔽；轉出後抽查數字</td></tr>
+          <tr><td>各承辦人的 Excel</td><td>欄位名稱先統一，再合併成一張表</td><td>先另存新檔保留原始資料</td></tr>
+          <tr><td>網頁上的統計表</td><td>Excel【資料】＞【從 Web】貼上網址匯入；或直接複製表格</td><td>🟢 公開資料</td></tr>
+          <tr><td>業務系統、資料庫</td><td>用系統「匯出 Excel／CSV」；需要查詢語法時，只描述欄位名稱</td><td>🔴 不整批上傳明細；只上傳彙總結果，或用「只給格式」</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 統計表照片多加一句核對：</strong>「看不清楚的儲存格填【?】，不要猜；最後比對原表合計和你加總的結果是否一致。」合計對得上，才代表數字沒有讀錯。</div>
+        <div class="tip-card warning"><strong>⚠️ 實際業務資料：</strong>案件統計明細屬🟡黃燈（見 1-1）。正式資料請先刪除收件號、地號、姓名等欄位，或在自己電腦用樞紐分析表彙總後，<strong>只上傳彙總結果</strong>（見第 3 節「另一種做法」）。</div>
+      </div><!-- u5-a END -->
+
+      <!-- u5-b -->
+      <div class="sub-block" id="u5-b">
+        <div class="sec-sub-title">2.Step 1 先確認資料</div>
+        <table class="data-table">
+          <tr><th>練習檔（模擬資料）</th><th>內容</th></tr>
+          <tr><td>5-1-模擬_登記案件明細_114-115.xlsx</td><td>桃園市 8 個地政事務所 114 年 1 月～115 年 10 月的登記案件收件明細，共 3,001 列（含 1 列重複）。<br>欄位：收件日期、收件號、收件所、登記類別、申辦方式（臨櫃／網路申辦／跨所申辦）、是否補正、結案日期、處理天數、筆棟數</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>做什麼</th><th>產出</th></tr>
+          <tr><td>Step 1</td><td>先確認資料，更正後核對筆數，不急著分析</td><td>欄位、期間、資料問題、更正後的案件數</td></tr>
+          <tr><td>Step 2</td><td>分析並產出 Excel 檔</td><td>含公式、圖表的 Excel 報告＋網頁用的彙總資料</td></tr>
+          <tr><td>Step 3</td><td>做成網頁報告，再加上互動</td><td>可切換分頁、篩選收件所與月份的一頁式網頁</td></tr>
+        </table>
+        <div class="tip-card info"><strong>開新的 Gemini 對話</strong>，上傳練習檔，Step 1～3 都在同一個對話進行。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 1：先確認資料｜附件：5-1-模擬_登記案件明細_114-115.xlsx</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件是登記案件收件明細，請先不要分析。請確認：
+1. 欄位、資料期間與筆數
+2. 收件所、登記類別、申辦方式各有哪些值
+3. 資料問題：重複列、寫法不一致、日期格式不一致、「處理天數」是否等於「結案日期−收件日期」、空白
+每個問題附收件號，不要自行修正。
+最後列出 3～5 個可以分析的方向，以及各能回答什麼業務問題。完成後停下來，等我確認。</div>
+        </div>
+        <div class="content-h2">📍 埋好的問題（講師核對用）</div>
+        <table class="data-table">
+          <tr><th>問題</th><th>位置</th><th>不處理會怎樣</th></tr>
+          <tr><td>收件所寫法不一</td><td>5 筆寫成全名：中壢、桃園、大溪、蘆竹、平鎮地政事務所（114-00969、114-01145、115-00492、115-00569、115-00922）</td><td>收件所變成 13 個；這 5 筆被算成另一個所</td></tr>
+          <tr><td>收件日期是文字民國年</td><td>4 筆（114-00302、114-00609、114-01041、115-00396），例如「114/3/4」</td><td>依月份、年度統計時被漏掉：1～10 月案件數變成 1,375／1,344</td></tr>
+          <tr><td>處理天數算錯</td><td>3 筆（114-00288、114-00667、115-00946），比結案日期−收件日期多 30 天</td><td>114 年平均處理天數 4.65 → 4.70 天</td></tr>
+          <tr><td>重複列</td><td>114-01501 連續兩列（114 年 12 月收件）</td><td>總筆數多 1 筆（3,001）；不影響 1～10 月比較，但影響 114 年全年數字</td></tr>
+          <tr><td>結案日期空白</td><td>115 年 10 月 15 日以後收件、尚未結案，共 30 筆；處理天數也空白（同期間也有已結案的案件）</td><td><strong>不是錯誤</strong>；當成 0 天計算，115 年平均處理天數會從 4.88 降為 4.77 天</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>AI 找到幾個？有沒有把「未結案」說成資料錯誤？有沒有自己動手改？<br>AI 只能「指出」問題，正確數字要由人核對原始紀錄。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 核對後告訴 AI 處理方式，並回報更正後的筆數</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我核對過原始紀錄：
+- 收件號 114-00969、114-01145、115-00492、115-00569、115-00922 的收件所寫成全名（例如「中壢地政事務所」），和「中壢所」是同一個所，統一寫成「中壢所」這種簡稱
+- 收件號 114-00302、114-00609、114-01041、115-00396 的收件日期是文字民國年（例如「114/3/4」），請轉成日期 2025/3/4 後納入統計
+- 收件號 114-00288、114-00667、115-00946 的處理天數有誤，所有案件的處理天數一律重新計算為「結案日期−收件日期」
+- 收件號 114-01501 重複兩列，只算一筆
+- 結案日期空白的案件是尚未結案，不是錯誤，算處理天數時排除，不可當成 0 天
+請依上述方式更正，先不要分析，只回報：更正後總筆數、收件所有幾個、114 年與 115 年各 1～10 月的案件數。完成後停下來，等我核對。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>應為 <strong>3,000 筆、8 個收件所；1～10 月 114 年 1,378 件、115 年 1,345 件</strong>。數字不同，先找原因（見下表），不要往下做。</div>
+
+        <div class="content-h2">AI 的數字和講義不同？先看是哪一步算錯</div>
+        <div class="tip-card info">每次對話、每個 AI 的計算方式都可能不同。<strong>不用比誰對，對照下表就知道是哪一步出問題</strong>，再請 AI 照正確方式重算。</div>
+        <table class="data-table">
+          <tr><th>AI 的做法</th><th>會得到的數字</th><th>正確數字</th></tr>
+          <tr><td>114 年用全年，和 115 年 1～10 月比較</td><td>1,655 → 1,345（-18.7%），誤判「案件大減」</td><td>1,378 → 1,345（-2.4%）</td></tr>
+          <tr><td>文字日期沒轉換，直接被排除</td><td>1～10 月 1,375／1,344 件</td><td>1,378／1,345 件</td></tr>
+          <tr><td>處理天數沿用原欄位，沒有重算</td><td>114 年 4.70 天、115 年 4.91 天</td><td>4.65 天、4.88 天</td></tr>
+          <tr><td>未結案的處理天數當成 0 天</td><td>115 年 4.77 天</td><td>4.88 天</td></tr>
+          <tr><td>重複列沒刪</td><td>總筆數 3,001</td><td>3,000</td></tr>
+          <tr><td>收件所全名沒合併</td><td>收件所 13 個</td><td>8 個</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 數字對不上時：請 AI 說明計算方式</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">你回報的數字和我核對的不同。請先不要重算，說明你的計算方式：
+1. 114 年、115 年的篩選條件（年份怎麼判斷、月份範圍）
+2. 排除了哪些資料，各幾筆，附收件號
+3. 平均處理天數的分子與分母各是什麼
+完成後停下來，等我確認再重算。</div>
+        </div>
       </div><!-- u5-b END -->
+
+      <!-- u5-c -->
+      <div class="sub-block" id="u5-c">
+        <div class="sec-sub-title">3.Step 2 分析並產出 Excel 報告</div>
+        <div class="tip-card warning"><strong>比較基準要一致：</strong>資料只到 115 年 10 月，和 114 年整年比會少兩個月。年度比較請用「1～10 月」對「1～10 月」。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 2：分析並產出 Excel 檔</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">筆數確認。請依更正後的資料分析，產出 Excel 檔（.xlsx）讓我下載。年度比較一律用 1～10 月對 1～10 月。
+# 工作表
+1. 摘要：關鍵數字（兩年案件數與增減、網路申辦比例、平均處理天數、補正率）＋ 3 點結論；最下方列出資料更正說明
+2. 登記類別：類別 × 年度的件數、占比、增減率
+3. 申辦方式：申辦方式 × 年度的件數與占比
+4. 各所比較：收件所 × 年度件數、平均處理天數、補正率
+5. 月趨勢：114 年 1～12 月、115 年 1～10 月的每月件數，附折線圖
+6. 彙總資料：依民國年、月、收件所、登記類別、申辦方式彙總件數、補正件數、已結案件數、處理天數合計（給網頁報告使用，不放收件號）
+# 規則
+- 合計、占比、增減率用 Excel 公式，不要直接填數字
+- 標題列加粗加底色，數字加千分位；月份用民國年，例如 114年1月
+- 平均處理天數＝處理天數合計 ÷ 已結案件數，取到小數 2 位；未結案案件不列入
+- 每個結論附上數字；原因標示「推測」，不要寫成事實
+完成後列出各工作表的內容，等我核對。</div>
+        </div>
+        <div class="tip-card info"><strong>💡 沒有產生 Excel 檔時：</strong>請 Gemini 把表格「匯出至 Google 試算表」，再從【檔案】＞【下載】＞【Microsoft Excel (.xlsx)】。產檔能力依 Gemini 版本與帳號不同，下載後檢查公式與圖表有沒有保留。<br><strong>第 6 張「彙總資料」</strong>是 Step 3 互動網頁的資料來源：只有彙總數字，沒有收件號，可以用樞紐分析表核對。</div>
+        <div class="tip-card info"><strong>💡 實際業務資料怎麼做？</strong>明細不上傳。在自己電腦用【插入】＞【樞紐分析表】做好統計，只把樞紐結果貼給 AI 解讀，資料量少、也比較安全。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 2（另一種做法）：我已做好樞紐，請 AI 解讀</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">以下是我用樞紐分析表整理好的登記案件統計（114、115 年各 1～10 月）：
+登記類別｜114年｜115年
+買賣｜393｜368
+抵押權設定｜251｜231
+抵押權塗銷｜261｜204
+繼承｜222｜299
+贈與｜89｜88
+信託｜45｜47
+拍賣｜22｜20
+其他｜95｜88
+合計｜1,378｜1,345
+申辦方式占比：網路申辦 21.3%→36.4%；臨櫃 71.3%→57.2%；跨所申辦 7.4%→6.3%
+收件所｜件數114｜件數115｜平均處理天數114｜平均處理天數115｜補正率114｜補正率115
+中壢所｜268｜247｜4.60｜5.10｜10.8%｜14.6%
+八德所｜136｜152｜4.67｜4.91｜11.0%｜11.8%
+大溪所｜93｜100｜4.06｜5.03｜7.5%｜14.0%
+平鎮所｜162｜174｜4.51｜5.32｜12.3%｜14.4%
+桃園所｜277｜266｜5.27｜4.50｜17.0%｜11.3%
+楊梅所｜130｜131｜4.13｜5.03｜8.5%｜13.7%
+蘆竹所｜125｜136｜5.14｜4.51｜16.8%｜11.0%
+龜山所｜187｜139｜4.26｜4.79｜10.2%｜13.7%
+（實際使用時，換成自己的樞紐分析表）
+請協助：
+1. 找出 3 個最重要的發現，每點附上數字
+2. 指出最需要注意的 1 個登記類別與 1 個收件所，說明判斷依據
+3. 提出 2 個可行的下一步
+可能原因標示「推測」；資料不足以判斷的，直接說還需要哪些資料。</div>
+        </div>
+        <div class="content-h2">✅ 核對方向（更正後，1～10 月比較）</div>
+        <table class="data-table">
+          <tr><th>指標</th><th>114 年 1～10 月</th><th>115 年 1～10 月</th><th>說明</th></tr>
+          <tr><td>案件數</td><td>1,378</td><td>1,345</td><td>-2.4%</td></tr>
+          <tr><td>繼承登記</td><td>222</td><td>299</td><td><strong>+34.7%</strong>，增加最多；抵押權塗銷 -21.8%，減少最多</td></tr>
+          <tr><td>網路申辦比例</td><td>21.3%</td><td>36.4%</td><td>增加 15.1 個百分點</td></tr>
+          <tr><td>平均處理天數</td><td>4.65 天</td><td>4.88 天</td><td>未結案不列入；取小數 2 位才看得出更正前後的差異</td></tr>
+          <tr><td>補正率</td><td>12.3%</td><td>13.0%</td><td>繼承 28.1%、信託 29.1% 最高（全期間）</td></tr>
+          <tr><td>各所</td><td colspan="2">115 年處理天數最長：平鎮所 5.32 天<br>115 年補正率最高：中壢所 14.6%</td><td>補正率大溪所 7.5%→14.0% 增加最多；蘆竹所、桃園所明顯下降</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 驗收：</strong>
+          <ul>
+            <li>合計、增減率是不是公式？用樞紐分析表抽查 1～2 個數字是否一致。</li>
+            <li>年度比較有沒有用 1～10 月對 1～10 月？拿 114 年整年比，結論會變成「案件大減」。</li>
+            <li>「繼承案件增加」的原因，AI 有沒有標「推測」？例如「可能和繼承宣導有關」需要業務單位確認。</li>
+            <li>「彙總資料」的件數加總，114 年 1～10 月是不是 1,378？</li>
+          </ul>
+        </div>
+      </div><!-- u5-c END -->
+
+      <!-- u5-d -->
+      <div class="sub-block" id="u5-d">
+        <div class="sec-sub-title">4.Step 3 做成互動網頁報告</div>
+        <div class="tip-card note"><strong>為什麼做成網頁？</strong>Excel 適合自己核對和存檔；給主管或同事看時，一頁式網頁可以把關鍵數字、圖表和結論放在同一個畫面，電腦和手機都能看。<br>加上互動，<strong>各所主管選自己的所、拉到想看的月份</strong>，不用再請承辦另外做一份。</div>
+        <table class="data-table">
+          <tr><th>互動元件</th><th>做什麼</th><th>適合</th></tr>
+          <tr><td>分頁籤</td><td>總覽／登記類別／申辦方式／各所比較／月趨勢分開看</td><td>內容多時，手機不用一直往下捲</td></tr>
+          <tr><td>下拉選單</td><td>選收件所，數字卡與圖表跟著變</td><td>各所主管只看自己的所</td></tr>
+          <tr><td>拉桿</td><td>選「1～N 月」，兩年比較同一段月份</td><td>年中看累計進度，比較基準也一致</td></tr>
+          <tr><td>數字卡</td><td>顯示增減箭頭；點一下跳到對應分頁</td><td>主管 10 秒看重點</td></tr>
+          <tr><td>圖表提示</td><td>滑鼠移到長條或折線上顯示數值</td><td>核對數字</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 互動的數字從哪來？</strong>網頁依 Step 2 的「彙總資料」即時加總，不是 AI 另外算的。所以篩選後的數字，一樣能回 Excel 用樞紐分析表核對。<br>先做版面、確認數字，再加互動：<strong>一站一事</strong>，出錯時才知道是哪一步。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>在同一個 Gemini 對話，輸入框的【工具】或【＋】＞【Canvas】（位置依版本不同）</td></tr>
+          <tr><td>2</td><td>貼上 Step 3-1，右側出現網頁預覽，先核對數字</td></tr>
+          <tr><td>3</td><td>數字正確後，貼上 Step 3-2 加入互動功能</td></tr>
+          <tr><td>4</td><td>要修改時直接用對話說明，例如「圖表改成橫條圖」「拉桿改成可選起訖月份」</td></tr>
+          <tr><td>5</td><td>完成後複製程式碼，存成 .html 檔用瀏覽器開啟（分享連結的注意事項見下方）</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 3-1：一頁式網頁報告｜Gemini Canvas</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依 Step 2 的分析結果，做一頁式網頁報告，給【局內主管】看。
+# 版面（由上到下）
+1. 標題與資料期間（註明「模擬資料」）
+2. 4 張數字卡：案件數、繼承案件、網路申辦比例、平均處理天數；顯示 115 年數字與 114 年同期增減
+3. 分頁籤：總覽／登記類別／申辦方式／各所比較／月趨勢；總覽放 3 點結論，其他每頁一張圖表＋2 句重點
+4. 3 點結論：先講結論再附數字；原因標「推測」
+5. 頁尾資料說明：資料來源、比較期間、資料更正、未結案的處理方式
+# 規則
+- 數字只用 Step 2 已確認的結果，不要重新計算或新增
+- 只放彙總數字，不放收件號等明細
+- 繁體中文，字要大，電腦和手機都能看
+完成後停下來，等我核對數字再加互動功能。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>網頁的數字和 Excel 對得上嗎？抽查 2～3 個。結論有沒有比 Step 2 更肯定？有沒有出現收件號或明細？</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Step 3-2：加上互動功能｜同一個 Canvas</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">數字確認。接著加上互動功能，把 Step 2「彙總資料」工作表的內容放進網頁，數字一律由彙總資料加總，不要另外產生：
+1. 上方加「收件所」下拉選單：全部＋8 個所
+2. 加一個拉桿選擇月份「1～N 月」（N 為 1～10），兩年都比較同一段月份
+3. 數字卡、圖表依選擇即時更新；點數字卡跳到對應分頁
+4. 平均處理天數＝處理天數合計 ÷ 已結案件數，不可用各所平均再平均
+5. 3 點結論維持全部收件所 1～10 月的內容，旁邊註明「結論依全部收件所 1～10 月」
+完成後列出：預設狀態（全部、1～10 月）下 4 張數字卡的數字。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>預設狀態的數字和 Step 3-1 一樣嗎？（1,345 件、繼承 299 件、36.4%、4.88 天）</li>
+            <li>選「中壢所」：115 年應為 247 件，和 Excel「各所比較」一致嗎？</li>
+            <li>拉桿拉到其他月份，114 年和 115 年是不是都跟著變？只有一年變，就是比較基準不一致。</li>
+            <li>篩選後，結論有沒有被 AI 改寫成沒有依據的新結論？</li>
+          </ul>
+        </div>
+        <div class="tip-card info"><strong>📁 講師範例：</strong>課程範例下載中的【5-2-講師範例_互動網頁報告.html】，用瀏覽器開啟即可操作，可以和自己做的網頁比較。每個人做出來的版面會不同，<strong>數字一致才是重點</strong>。</div>
+        <div class="tip-card warning"><strong>⚠️ 分享前確認：</strong>
+          <ul>
+            <li>Canvas 的分享連結，<strong>拿到連結的人都能看</strong>。內部資料只在自己電腦開啟 .html 檔，或放進簽陳附件，不要產生公開連結。</li>
+            <li>互動網頁的程式碼裡帶著「彙總資料」：雖然沒有收件號，按 F12 一樣看得到全部彙總數字，分享前以「彙總資料能不能公開」判斷。</li>
+          </ul>
+        </div>
+      </div><!-- u5-d END -->
     </div><!-- u5 END -->
 
 
