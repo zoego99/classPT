@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桃園市政府地政局｜生成式 AI 公務應用實務（第 4 階）</title>
+<link rel="icon" href="./logo2.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/p2.css">
+<style>
+  /* ===== NAV 右側：階段切換按鈕（tycg.html、tycg2.html 共用同一段） ===== */
+  nav{display:flex;align-items:center;gap:12px;}
+  .stage-nav{margin-left:auto;display:flex;gap:6px;flex-shrink:0;}
+  .stage-btn{padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;text-decoration:none;border:1px solid currentColor;color:inherit;white-space:nowrap;}
+  .stage-btn:hover{opacity:.8;}
+  .stage-btn.active{background:#C9A84C;border-color:#C9A84C;color:#fff;}
+  .stage-btn.reserve{opacity:.55;}
+  @media (max-width:900px){.stage-nav{gap:4px;}.stage-btn{padding:4px 8px;font-size:.75rem;}}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo"><img src="./logo.svg" alt="" class="logo"></div>
+    <div class="nav-text">
+      <span class="nav-title">桃園市政府地政局｜生成式 AI 公務應用實務｜第 4 階：AI 專案簡報製作與視覺美化</span>
+      <span class="nav-sub">心怡｜zoego99@gmail.com</span>
+    </div>
+  </a>
+  <!-- 階段切換 -->
+  <div class="stage-nav">
+    <a class="stage-btn" href="tycg.html">第2–3階</a>
+    <a class="stage-btn active" href="tycg2.html">第4階</a>
+    <!-- 第5階(備用)：tycg3.html 建立後再取消註解
+    <a class="stage-btn reserve" href="tycg3.html">第5階(備用)</a>
+    -->
+  </div>
+</nav>
+
+<!-- ===== 三欄版面 ===== -->
+<div class="app-layout">
+
+  <!-- ===== 左欄：導覽 ===== -->
+  <div class="sidebar">
+    <div class="sidebar-header">課程單元</div>
+    <div class="sidebar-scroll">
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u1" onclick="showSection('u1')">
+          <span class="sec-num" style="background:var(--sec-1)">1</span>
+          開始前：<br>流程、資安與練習檔
+        </button>
+        <button class="sec-sub-btn" id="btn-u1-a" onclick="showSub('u1','u1-a')">1.為什麼 AI 簡報很制式</button>
+        <button class="sec-sub-btn" id="btn-u1-b" onclick="showSub('u1','u1-b')">2.本階段五步驟</button>
+        <button class="sec-sub-btn" id="btn-u1-c" onclick="showSub('u1','u1-c')">3.練習檔與燈號</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u2" onclick="showSection('u2')">
+          <span class="sec-num" style="background:var(--sec-3)">2</span>
+          S1 提案表 → 簡報：<br>問定骨生，下載 PPT
+        </button>
+        <button class="sec-sub-btn" id="btn-u2-a" onclick="showSub('u2','u2-a')">1.問：說清楚報告情境</button>
+        <button class="sec-sub-btn" id="btn-u2-b" onclick="showSub('u2','u2-b')">2.定：簡報大綱</button>
+        <button class="sec-sub-btn" id="btn-u2-c" onclick="showSub('u2','u2-c')">3.骨：每頁指定版型</button>
+        <button class="sec-sub-btn" id="btn-u2-d" onclick="showSub('u2','u2-d')">4.準備：簡報主角組圖（選用）</button>
+        <button class="sec-sub-btn" id="btn-u2-e" onclick="showSub('u2','u2-e')">5.生：下載可編輯 PPT</button>
+        <button class="sec-sub-btn" id="btn-u2-f" onclick="showSub('u2','u2-f')">6.把簡報流程訂成技能</button>
+        <button class="sec-sub-btn" id="btn-u2-g" onclick="showSub('u2','u2-g')">7.新申請表測試技能</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u3" onclick="showSection('u3')">
+          <span class="sec-num" style="background:var(--sec-4)">3</span>
+          S2 視覺升級：<br>挑頁改成圖像頁
+        </button>
+        <button class="sec-sub-btn" id="btn-u3-a" onclick="showSub('u3','u3-a')">1.哪些頁適合圖像化</button>
+        <button class="sec-sub-btn" id="btn-u3-b" onclick="showSub('u3','u3-b')">2.截圖重新設計／自訂版面</button>
+        <button class="sec-sub-btn" id="btn-u3-c" onclick="showSub('u3','u3-c')">3.圖像頁檢查與標示</button>
+        <button class="sec-sub-btn" id="btn-u3-d" onclick="showSub('u3','u3-d')">4.既有簡報美化</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u4" onclick="showSection('u4')">
+          <span class="sec-num" style="background:var(--sec-5)">4</span>
+          S3 Gemini Notebook：<br>圖像式簡報
+        </button>
+        <button class="sec-sub-btn" id="btn-u4-a" onclick="showSub('u4','u4-a')">1.建筆記本與簡報設定</button>
+        <button class="sec-sub-btn" id="btn-u4-b" onclick="showSub('u4','u4-b')">2.超過 10 頁：分兩次做</button>
+        <button class="sec-sub-btn" id="btn-u4-c" onclick="showSub('u4','u4-c')">3.逐頁修訂與下載</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u5" onclick="showSection('u5')">
+          <span class="sec-num" style="background:var(--sec-1)">5</span>
+          S4 PowerPoint 整合交付
+        </button>
+        <button class="sec-sub-btn" id="btn-u5-a" onclick="showSub('u5','u5-a')">1.兩個版本挑頁組合</button>
+        <button class="sec-sub-btn" id="btn-u5-b" onclick="showSub('u5','u5-b')">2.交付前檢查</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u6" onclick="showSection('u6')">
+          <span class="sec-num" style="background:var(--sec-3)">6</span>
+          S5 網頁式簡報：<br>互動數據
+        </button>
+        <button class="sec-sub-btn" id="btn-u6-a" onclick="showSub('u6','u6-a')">1.什麼時候用網頁式簡報</button>
+        <button class="sec-sub-btn" id="btn-u6-b" onclick="showSub('u6','u6-b')">2.產生 HTML 簡報</button>
+        <button class="sec-sub-btn" id="btn-u6-c" onclick="showSub('u6','u6-c')">3.驗收與分享</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u7" onclick="showSection('u7')">
+          <span class="sec-num" style="background:var(--sec-4)">7</span>
+          延伸：外勤照片<br>找問題與標示圖
+        </button>
+        <button class="sec-sub-btn" id="btn-u7-a" onclick="showSub('u7','u7-a')">1.拍照請 AI 找問題</button>
+        <button class="sec-sub-btn" id="btn-u7-b" onclick="showSub('u7','u7-b')">2.追問：延伸三件公務</button>
+        <button class="sec-sub-btn" id="btn-u7-c" onclick="showSub('u7','u7-c')">3.參考解答與檢查</button>
+        <button class="sec-sub-btn" id="btn-u7-d" onclick="showSub('u7','u7-d')">4.進階：表格說明＋標示圖</button>
+      </div>
+
+    </div>
+  </div><!-- /sidebar -->
+
+  <!-- ===== 中欄：主內容 ===== -->
+  <div class="content-area" id="contentArea">
+
+    <!-- ======== U1 開始前 ======== -->
+    <div class="content-section" id="u1">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-1)">1</span>
+        開始前：流程、資安與練習檔
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 提案表寫好了，要在複審會議上簡報；或是手上已經有一份自己做的簡報，想讓它看起來更專業。<br><strong class="pp">- AI 很會把文件「縮短」成簡報，但不會主動把它「設計」成簡報。本階段把設計的決定拿回自己手上，再讓 AI 去做。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 了解 AI 簡報制式化的原因與解法<br>- 掌握本階段 S1～S5 的流程與分工<br>- 確認練習檔的燈號與使用方式</span></div>
+
+      <!-- u1-a -->
+      <div class="sub-block" id="u1-a">
+        <div class="sec-sub-title">1.為什麼 AI 做的簡報很制式</div>
+        <div class="tip-card note">直接說「把這份文件做成簡報」，AI 通常每一頁都做成<strong>「標題＋3～5 點條列」</strong>。內容沒錯，但看起來像把文件切成好幾段，評審很難記住重點。</div>
+        <table class="data-table">
+          <tr><th>制式的原因</th><th>本階段的解法</th><th>在哪一步</th></tr>
+          <tr><td>AI 自己決定版面，預設用最安全的條列</td><td>在「骨」先<strong>指定每頁的版型</strong>，連續兩頁不可相同</td><td>S1</td></tr>
+          <tr><td>文字和圖像一起產生，圖只是點綴</td><td><strong>內容和視覺分開做</strong>：先做可編輯的文字版，再由人挑頁改成圖像頁</td><td>S1 → S2</td></tr>
+          <tr><td>只有一種產出，沒有比較</td><td>另用 Gemini Notebook 做一份<strong>全圖像版</strong>，兩版挑最好的頁面組合</td><td>S3 → S4</td></tr>
+          <tr><td>數據只能看，不能操作</td><td>有數據的內容做成<strong>網頁式簡報</strong>，用拉桿、卡片互動</td><td>S5</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 本階段不使用 Canvas：</strong>Canvas 產生的簡報要在 Canvas 裡修改，彈性較小。本階段直接請 Gemini 在對話中產生<strong>可編輯的 PowerPoint 檔</strong>，下載後由同仁在 PowerPoint 自由調整。</div>
+      </div><!-- u1-a END -->
+
+      <!-- u1-b -->
+      <div class="sub-block" id="u1-b">
+        <div class="sec-sub-title">2.本階段五步驟</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>工具</th><th>做什麼</th><th>產出</th></tr>
+          <tr><td><strong>S1</strong></td><td>Gemini</td><td>依【問定骨生】把提案表轉成簡報；在「骨」指定每頁版型</td><td>可編輯的 .pptx（混合版的底稿）</td></tr>
+          <tr><td><strong>S2</strong></td><td>Gemini 生成圖片</td><td>由人挑出流程、概念、數據頁，截圖後逐頁重新設計成圖像頁</td><td>幾張 16:9 圖像頁</td></tr>
+          <tr><td><strong>S3</strong></td><td>Gemini Notebook</td><td>用 S1 的大綱（只給每頁主題，不給版型）產生全圖像簡報</td><td>全圖像版 .pptx</td></tr>
+          <tr><td><strong>S4</strong></td><td>PowerPoint</td><td>從兩個版本挑最好的頁面組合，調整簡報主角，做交付前檢查</td><td>正式簡報</td></tr>
+          <tr><td><strong>S5</strong></td><td>Gemini</td><td>有數據的內容做成可互動的網頁式簡報</td><td>.html 檔</td></tr>
+        </table>
+        <div class="content-h2">S1 對應【問定骨生】</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>做什麼</th><th>停下來檢查</th></tr>
+          <tr><td>問</td><td>用 GPS 說清楚：給誰看、要達成什麼、交出什麼</td><td>AI 抓的重點對不對</td></tr>
+          <tr><td>定</td><td>確認簡報大綱：張數、每頁標題與核心訊息</td><td>故事線順不順、數字有沒有出處</td></tr>
+          <tr><td>骨</td><td>每頁指定版型</td><td>版型有沒有變化、條列頁是否太多</td></tr>
+          <tr><td>生</td><td>產生並下載 PowerPoint 檔</td><td>數字、文字框、字級</td></tr>
+        </table>
+        <div class="tip-card note"><strong>⏸️ 一站一事：</strong>每個提示詞最後都有「完成後停下來，等我確認」。大綱錯了就在「定」修正，不要等簡報做完才整份重來。</div>
+        <div class="tip-card info"><strong>💡 貼錯內容或話題離題了？</strong>找到出錯前的最後一則 AI 回覆，點下方【⋯】＞【建立新的分支對話】，從乾淨的狀態接著做，貼錯的內容不會帶進新分支。</div>
+      </div><!-- u1-b END -->
+
+      <!-- u1-c -->
+      <div class="sub-block" id="u1-c">
+        <div class="sec-sub-title">3.練習檔與燈號</div>
+        <table class="data-table">
+          <tr><th>練習檔</th><th>內容</th><th>用在哪裡</th></tr>
+          <tr><td>2-1-創新提案表_AI輔助審查暨OCR.pdf</td><td>114 年度創新提案表（A4 共 7 頁，含附件二評審表）</td><td>S1～S5 的資料來源</td></tr>
+          <tr><td>2-2-智慧桃園經費補助申請表_智慧審查系統.docx</td><td>同主題的經費補助申請表（經費已遮蔽為 ○萬元）</td><td>2-7 測試技能</td></tr>
+          <tr><td>7-1-外勤現場照片.jpg</td><td>人行道管線施工現場照片（人物為背影）</td><td>單元 7 找問題與標示圖</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 評審表就是簡報的「目標」：</strong>提案表附件二的評審表有創新性、重要性、可行性、效益性<strong>各 25 分</strong>。把評審表一起交給 AI，它才知道每一頁要幫哪一項加分。</div>
+        <div class="tip-card warning"><strong>⚠️ 燈號：</strong>練習檔的提案人姓名、電話已遮蔽。實際使用自己的提案表時：
+          <ul>
+            <li>提案人姓名、職稱、電話、E-mail 先刪除再上傳（🟡 去識別化，見第 2–3 階 1-1）</li>
+            <li>尚未公開的預算、採購內容、系統架構細節屬🔴紅燈，不上傳，改用「只說事」（2-2 練習檔的金額已遮蔽為 ○萬元，可以直接練習）</li>
+            <li>對外使用 AI 生成的圖片，要<strong>標示「AI 生成」</strong></li>
+          </ul>
+        </div>
+      </div><!-- u1-c END -->
+    </div><!-- u1 END -->
+
+
+    <!-- ======== U2 S1 提案表 → 簡報 ======== -->
+    <div class="content-section" id="u2">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-3)">2</span>
+        S1 提案表 → 簡報：問定骨生，下載 PPT
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 「AI 輔助審查暨 OCR 技術之應用」提案通過初審，要在複審會議上簡報。<br><strong class="blue">- 四個提示詞都在同一個 Gemini 對話完成，最後下載可以直接編輯的 PowerPoint 檔。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 用 GPS 讓 AI 抓到提案重點<br>- 確認簡報大綱，並為每頁指定版型<br>- 下載文字框可編輯、版面有變化的 .pptx 簡報<br>- 把流程訂成技能，用另一份申請表測試成功</span></div>
+
+      <!-- u2-a -->
+      <div class="sub-block" id="u2-a">
+        <div class="sec-sub-title">1.問：說清楚報告情境</div>
+        <div class="tip-card info"><strong>開新的 Gemini 對話</strong>，上傳 2-1 練習檔。S1 的四個提示詞都在這個對話中進行，AI 才記得前面確認過的內容。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 問：GPS＋AI 反問｜附件：2-1-創新提案表</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件是【創新提案表】，我要做成【創新提案徵選複審】的簡報，先不要做簡報。
+G 目標：讓評審在【10】分鐘內看懂提案，並依附件二評審表（創新性、重要性、可行性、效益性）給分
+P 背景：聽眾是【評審委員，不一定熟悉地政業務】
+S 成果：16:9 簡報，最後要下載成可編輯的 PowerPoint 檔
+請你：
+1. 用 3 句話說出這份提案最想讓評審記住的重點
+2. 列出表單中所有勾選欄位的結果（■ 為已勾選、□ 為未勾選；注意已勾選的選項可能不在欄名同一行）
+3. 問我最多 5 個問題，每題附建議答案（例如：簡報張數、最有說服力的數字、要不要放作業流程照片）
+我可以逐題回答，或只回覆「照建議」。
+接下來會依序進行：大綱 → 每頁版型 → 製作 PowerPoint 檔，每一步都等我給指令。完成後停下來，等我確認。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>3 句重點有沒有抓到「人工登打負擔重 → OCR＋AI 輔助 → 收件、登簿時間縮短」這條主線？</li>
+            <li>勾選欄位清單和提案表原件一致嗎？特別是「是否首創」：提案表勾選的是「■屬全國首創」。</li>
+            <li>AI 建議放入附件截圖時，先確認截圖裡有沒有姓名、地號等個資（燈號見 1-3）。</li>
+            <li>最後有沒有停下來？還是說「確認後開始產出簡報」？</li>
+          </ul>
+        </div>
+
+<!-- ===== AI 回覆 + Memo 說明 ===== -->
+<p style="margin:16px 0 6px;font-weight:bold;font-size:17px;">💡 AI 回覆（問：勾選欄位節錄）</p>
+
+<!-- AI 回覆：固定高度＋捲軸 -->
+<pre style="max-height:260px;overflow-y:auto;background:#f6f8fa;border:1px solid #d0d7de;border-radius:8px;padding:12px 16px;margin:0;white-space:pre-wrap;font-family:Consolas,'Microsoft JhengHei',monospace;font-size:14.5px;line-height:1.7;">
+2. 表單勾選欄位結果整理
+- 提案人數：□ 個人提案　■ 團體提案（依文字內容為團體提案，表單排版未顯示方框符號）
+- 提案分類：■ 智慧政府　□ 跨域治理　□ 便民服務　□ 環境永續
+- 是否首創：□ 屬全國首創　□ 非全國首創，屬本市首創　□ 非全國、本市首創
+……
+4. 評審表配分重點：因表單第 6 頁「是否首創」尚未勾選……
+   建議答案：明確說明「本市首創或全國首創」定位（待確認）
+……
+確認後，我會先提供簡報大綱，等您指令再進行下一步。
+</pre>
+
+<!-- Memo 說明 -->
+<div style="border:1px solid #f0dc9a;border-left:4px solid #e0b13a;background:#fffdf5;border-radius:8px;padding:12px 16px;margin:10px 0 20px;font-size:14.5px;line-height:1.75;color:#3a3a3a;box-shadow:0 1px 3px rgba(0,0,0,.05);">
+  <p style="margin:0 0 6px;font-weight:bold;font-size:15.5px;color:#8a6200;">📝 Memo｜人工把關點</p>
+  <ul style="margin:0;padding-left:20px;">
+    <li style="margin-bottom:4px;"><b style="color:#1f3a5f;">做得好的地方</b>：有停下來等確認；3 句重點和數字正確；把勾選欄位列成清單，讀錯的地方一眼就看得到。</li>
+    <li style="margin-bottom:4px;"><b style="color:#b54708;">⚠️ 勾選欄位讀錯</b>：實測兩次，「是否首創」三個選項都被列成 □，實際上是「■屬全國首創」。AI 自己也說「表單排版未顯示方框符號」：<b>單獨一行開頭的 ■ 容易被漏讀</b>。<b>AI 列出來的清單，一樣要對照原件。</b></li>
+    <li style="margin-bottom:4px;"><b style="color:#1f3a5f;">個資不上簡報</b>：附件截圖有地政事務所名稱等系統畫面；清單中的性別欄位也不需要出現在簡報裡。</li>
+    <li style="margin-bottom:4px;"><b style="color:#1f3a5f;">回覆建議</b>：每個人拿到的問題和題號都不同，不用逐題回答，直接貼這段：
+      <pre style="background:#2b2b2b;color:#e8e8e8;border-radius:6px;padding:7px 12px;white-space:pre-wrap;font-family:Consolas,'Microsoft JhengHei',monospace;font-size:13.5px;line-height:1.6;margin:5px 0 2px;">提案表已勾選「屬全國首創」，請列入創新性；附件截圖不放進簡報，改用簡化流程圖。其他照建議，先不要做簡報。</pre>
+      AI 已經讀對也沒關係，重講一次不會出錯。</li>
+    <li style="margin-bottom:4px;"><b style="color:#1f3a5f;">AI 還是直接做出簡報時</b>：不用重來，直接貼 2-2 的提示詞；做好的簡報留著，2-3 拿來比較。</li>
+    <li><b style="color:#1f3a5f;">回到辦公室實務處理時</b>：用自己的提案表時，勾選欄位和數字都由承辦人對照原件確認，不能只看 AI 的清單。</li>
+  </ul>
+</div>
+<!-- ===== /AI 回覆 + Memo 說明 END ===== -->
+      </div><!-- u2-a END -->
+
+      <!-- u2-b -->
+      <div class="sub-block" id="u2-b">
+        <div class="sec-sub-title">2.定：簡報大綱</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 定：先確認大綱，不要做簡報｜⚠️ 確認後複製大綱表格存起來，S3 當來源</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請依我的回答提出簡報大綱，用表格列出，每頁一列：
+頁次｜標題（結論句）｜核心訊息（1 句）｜評審項目｜數字｜數字出處（提案表段落）
+
+範例：
+8｜收件每件縮短 5 分鐘，登簿縮短 5 分鐘｜OCR 免除人工登打，作業時間明顯下降｜效益性｜15→10 分鐘、20→15 分鐘｜預期效益－外部效益
+
+規則：
+- 張數依報告時間推估（1 分鐘約 1～1.5 張）
+- 標題要寫「結論」，讓評審只看標題就知道重點；標題不可只寫評審項目名稱或主題（例如「重要性」「效益分析」）
+- 數字只用提案表的內容；提案表沒有的標【待確認】
+先列大綱，不要製作簡報。完成後停下來，等我確認。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>四個評審項目都有對應的頁面嗎？</li>
+            <li>數字和提案表一致嗎？例如：收件每件 15 → 10 分鐘（33.33%）、登簿每件 20 → 15 分鐘（25%）、113 年登記案件約 32 萬件。</li>
+            <li>標題是結論還是主題？如果只是「重要性：○○○」「效益分析」，追問：「請把每頁標題改成結論句，只看標題就知道重點。」</li>
+          </ul>
+        </div>
+        <div class="tip-card info"><strong>💾 大綱確認後先存起來：</strong>按 AI 回覆下方的【複製】，貼到記事本或 Word 存檔，檔名例如「簡報大綱_確認版」。S3 Gemini Notebook 要用這份大綱當來源。<br>2-3 如果有刪頁、合併頁或改標題，存最後確認的版本。</div>
+        <div class="content-h2">延伸：沒有評審表時，用分析架構排大綱</div>
+        <div class="tip-card note"><strong>分析架構是什麼？</strong>本練習用「評審表四構面」決定大綱要講什麼。其他簡報沒有評審表時，可以借用常見的分析架構，讓內容有固定的思考順序，聽眾也比較容易跟上。<br><strong>分析架構決定「講什麼」（定）；版型決定「怎麼排」（骨）。</strong>兩者分開下指令，不要混在同一個提示詞。</div>
+        <table class="data-table">
+          <tr><th>架構</th><th>是什麼</th><th>適合的簡報</th><th>大綱怎麼排</th></tr>
+          <tr><td><strong>SWOT</strong><br>優劣勢分析</td><td>從內部的<strong>優勢（S）、劣勢（W）</strong>，和外部的<strong>機會（O）、威脅（T）</strong>四個面向盤點現況，再推出策略</td><td>年度業務檢討、新服務評估、單位發展方向</td><td>現況 → S／W／O／T 各一頁（或一頁四象限）→ 對策（用優勢抓機會、補強劣勢、因應威脅）</td></tr>
+          <tr><td><strong>5W2H</strong><br>計畫說明</td><td>用 7 個問題把計畫說完整：<strong>為什麼、做什麼、誰、何時、哪裡、怎麼做、多少（經費／數量）</strong></td><td>活動企劃、工作計畫、新制度宣導</td><td>目的（Why）→ 內容（What）→ 分工（Who）→ 期程（When）→ 地點（Where）→ 做法（How）→ 經費與指標（How much）</td></tr>
+          <tr><td><strong>5 Why</strong><br>根本原因分析</td><td>針對一個問題連續追問「為什麼」約 5 次，找到真正的根本原因，而不是只處理表面現象</td><td>異常事件檢討、客訴分析、流程問題改善</td><td>問題現象 → 逐層原因（Why 1～5）→ 根本原因 → 對策 → 預防再發生</td></tr>
+          <tr><td><strong>PDCA</strong><br>持續改善循環</td><td>計畫（Plan）→ 執行（Do）→ 檢核（Check）→ 改善（Act），做完一輪再進下一輪</td><td>改善方案、試辦計畫成果、品質管理報告</td><td>P 目標與做法 → D 執行情形 → C 成效與落差 → A 修正與下一步</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>工作情境</th><th>建議架構</th></tr>
+          <tr><td>要向長官說明「今年做得如何、明年往哪走」</td><td>SWOT</td></tr>
+          <tr><td>要提出一個新活動或新計畫，讓人一次看懂</td><td>5W2H</td></tr>
+          <tr><td>發生錯誤或民眾抱怨，要說明原因與改善</td><td>5 Why ＋ PDCA（先找原因，再提改善循環）</td></tr>
+          <tr><td>試辦一段時間，要報告成效並決定是否擴大</td><td>PDCA</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 定：用分析架構排大綱（取代本練習的評審表）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請依附件內容，用【SWOT】架構提出簡報大綱，先不要做簡報。
+- 用表格列出，每頁一列：頁次｜標題（結論句）｜核心訊息（1 句）｜對應架構項目｜數字與出處
+- 每個架構項目至少一頁；附件沒有資料的項目標【待確認】，不要自行補充
+- 最後一頁寫「結論與下一步」
+- 張數依報告時間【10】分鐘推估（1 分鐘約 1～1.5 張）
+完成後停下來，等我確認。</div>
+        </div>
+        <div class="tip-card warning">⚠️ 架構只是思考框架，不是每份簡報都要套。內容本身已經有清楚的順序（例如本練習的評審表、法規條文順序）時，照原本的順序就好；硬套架構反而會讓大綱和評分標準對不上。</div>
+      </div><!-- u2-b END -->
+
+      <!-- u2-c -->
+      <div class="sub-block" id="u2-c">
+        <div class="sec-sub-title">3.骨：每頁指定版型（最關鍵）</div>
+        <div class="tip-card note"><strong>為什麼要指定版型？</strong>不指定，AI 每頁都用「標題＋條列」。先給一份<strong>版型菜單</strong>，要求每頁從中挑一種，簡報就會有節奏。這一步也讓同仁練習：<strong>簡報是視覺溝通，不是把文件縮短。</strong></div>
+        <table class="data-table">
+          <tr><th>版型</th><th>適合的內容</th><th>本提案的例子</th></tr>
+          <tr><td>① 大數字頁</td><td>一個最有說服力的數字</td><td>113 年登記案件約 32 萬件</td></tr>
+          <tr><td>② 問題→解法對比頁</td><td>痛點與對策</td><td>登打負擔重、法規龐雜、經驗傳承不易 → OCR＋AI 輔助</td></tr>
+          <tr><td>③ 流程頁</td><td>3～5 個步驟</td><td>收件 → 審查 → 登簿 → 校對</td></tr>
+          <tr><td>④ 時間軸頁</td><td>期程、里程碑</td><td>導入期程（提案表沒有寫，AI 應標【待確認】）</td></tr>
+          <tr><td>⑤ 情境頁</td><td>一張大圖＋一句話</td><td>收件人員每件登錄 15 項資料</td></tr>
+          <tr><td>⑥ 圖解頁</td><td>概念、關係</td><td>外部效益與內部效益</td></tr>
+          <tr><td>⑦ 前後對照頁</td><td>現況 vs 導入後</td><td>實施前人工登打 vs 實施後自動匯入</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 骨：每頁指定版型</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">大綱確認。請為每頁指定版型，從以下選一種：
+① 大數字頁（一個關鍵數字＋一句話）
+② 問題→解法對比頁（左右對照）
+③ 流程頁（3～5 步驟箭頭）
+④ 時間軸頁（期程／里程碑）
+⑤ 情境頁（一張大圖＋一句話）
+⑥ 圖解頁（概念關係圖）
+⑦ 前後對照頁（現況 vs 導入後）
+⑧ 條列頁
+用表格列出：頁次／標題／版型／這頁放什麼（文字不超過 40 字）／為什麼用這個版型
+規則：
+- 連續兩頁不可用同一種版型；條列頁全份最多 2 頁
+- 封面、結尾頁不受限制
+- 如果某頁內容不適合以上任何版型，可以提出其他版型，並說明理由
+完成後停下來，等我確認。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>連續兩頁有沒有用同一種版型？條列頁是不是超過 2 頁？</li>
+            <li>要刪頁或合併頁時，請 AI「刪頁後重新檢查版型規則」：刪掉一頁，原本不相鄰的兩頁可能變成同一種版型。</li>
+          </ul>
+        </div>
+        <div class="tip-card info"><strong>💡 課堂比較：</strong>用同一份提案表，另開一個對話直接說「做成簡報並下載 PowerPoint 檔」，和加了版型菜單的結果並排比較，差異一看就懂。</div>
+        <div class="tip-card info"><strong>💡 版型菜單會不會讓 AI 沒彈性？</strong>菜單只決定「這頁要表達什麼邏輯」，配色、圖示、排法仍由 AI 設計；不給菜單，AI 幾乎都回到「標題＋條列」。真正會綁住 AI 的是指定視覺細節（例如左邊放 3 張卡片、圖示放右上角），這類要求不要放進「骨」。</div>
+        <div class="tip-card note"><strong>參考圖片會強烈主導 AI 的設計：</strong>如果另外上傳一張「喜歡的簡報版面」截圖，AI 會照它的配色和排法做，原本的版型規劃反而被蓋過。已經有明確的風格目標（例如機關簡報範本）時再用。</div>
+      </div><!-- u2-c END -->
+
+      <!-- u2-d -->
+      <div class="sub-block" id="u2-d">
+        <div class="sec-sub-title">4.準備：簡報主角組圖（選用）</div>
+        <div class="tip-card note"><strong>為什麼要主角？</strong>整份簡報用同一個角色串場，插圖風格就會一致。簡報只需要開場、說明、提問、總結幾種表情，一次生成一張 <strong>2×2 組圖</strong>，比較省生圖額度，再切成 4 張使用。<br><strong>為什麼是 2×2 直式？</strong>Q 版全身角色比較高、比較窄，直式 2:3 切成 2×2，每格約 512×768，角色最大、放進簡報最清楚；1×4 每格太窄，4×4、3×3 每格太小。<br><strong>建議用 ChatGPT 生圖：</strong>可以輸出透明背景的 PNG，放進簡報不用再去背。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 簡報主角 2×2 組圖（ChatGPT 生圖，透明背景）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成「一張」圖片：簡報用的主角角色組圖，輸出透明背景的 PNG 檔。
+
+# 角色設定
+- 【親切的地政事務所承辦人】，【短髮、戴細框眼鏡、穿白襯衫與深藍色背心、掛識別證】
+- 畫風：【扁平插畫、Q 版可愛】，頭身比約 1:2，線條乾淨、色彩明亮
+- 4 格是「同一個角色」：髮型、五官、服裝、配色完全一致
+
+# 版面
+- 直式 2:3（1024×1536），2 列 × 2 欄，每格大小相同（順序：左上、右上、左下、右下）
+- 每格只有一個全身角色，置中，四周保留空白方便裁切，角色不可跨格或互相重疊
+- 背景完全透明：不要白底、格線、邊框、地面陰影或任何背景物件
+- 角色外圍加一圈細白邊，放在深色投影片上也看得清楚
+
+# 4 個表情與動作（依序：左上、右上、左下、右下）
+1. 開場：燦爛微笑，一手揮手打招呼
+2. 說明：自信微笑，一手指向右側（像在介紹投影片內容）
+3. 提問：歪頭思考，一手托著下巴，頭上有一個問號
+4. 總結：開心眨眼，比讚
+
+# 限制
+- 圖片中不要出現任何文字、對話框、機關標誌
+- 不要模仿任何現有的卡通或動漫角色</div>
+        </div>
+        <table class="data-table">
+          <tr><th>拿到圖片後</th><th>操作</th></tr>
+          <tr><td>下載</td><td>點圖片右上角【下載】，存成 PNG；不要用截圖，截圖會失去透明背景</td></tr>
+          <tr><td>切成 4 張</td><td>開啟右欄【簡報主角組圖工具】，上傳組圖切成 4 張，保留原始解析度與透明背景，下載 zip。<strong>在瀏覽器處理，不用任何 AI 額度</strong></td></tr>
+          <tr><td>放進簡報</td><td>zip 先解壓縮，2-5 製作簡報時<strong>上傳 4 張 PNG</strong>（不要上傳 zip），由 Gemini 挑頁放置</td></tr>
+        </table>
+        <div class="tip-card note"><strong>備案：工具無法使用時</strong>，在生成組圖的同一個 ChatGPT 對話貼上下方提示詞，用 Python 切圖。不佔生圖額度，但會用到「資料分析」額度（免費版有上限）。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 備案：用 ChatGPT 切成 4 張透明 PNG（用資料分析額度）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請用 Python 把剛才的 2×2 組圖平均切成 4 張 PNG（順序：左上、右上、左下、右下）：
+- 保留透明背景，裁掉每張四周多餘的透明空白
+- 依序命名：1-開場.png、2-說明.png、3-提問.png、4-總結.png
+- 打包成一個 zip 檔讓我下載</div>
+        </div>
+        <div class="tip-card info"><strong>💡 角色放進簡報後還能改：</strong>Gemini 放的角色是獨立的圖片物件，位置不滿意時，在 PowerPoint 直接移動、縮放或刪除；想換動作，刪除後用【插入】＞【圖片】放入其他張。<br>工具和 ChatGPT 都不能切圖時，改用 PowerPoint：插入圖片後複製成 4 份，每份用【圖片格式】＞【裁剪】只留一格，透明背景一樣保留。</div>
+        <div class="tip-card warning">⚠️ 插入簡報後，角色後面出現灰白棋盤格，代表棋盤格被畫進圖片裡，不是真的透明。請追問：「請重新輸出真正透明背景的 PNG，不要畫出棋盤格」。<br>4 格長得不一樣時，追問：「第 3 格的髮型和服裝要和第 1 格完全相同，請重新生成」。<br>ChatGPT 免費版每天能生成的圖片數量有限，先確認角色設定再送出。</div>
+      </div><!-- u2-d END -->
+
+      <!-- u2-e -->
+      <div class="sub-block" id="u2-e">
+        <div class="sec-sub-title">5.生：下載可編輯 PPT</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 生：依版型表製作簡報，提供 PowerPoint 檔下載</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">版型確認。請依上方版型表製作簡報，提供可編輯的 PowerPoint 檔（.pptx）下載。
+# 風格
+- 公務專業但活潑：主色【深藍】、輔色【橘】，大量留白
+- 嚴格依版型表排版，不要每頁都做成標題＋條列
+# 圖示（不用 emoji）
+- 重點、卡片、流程步驟搭配 icon，不使用 emoji
+- 全份統一一種 icon 風格：【線條圖示】，顏色用主色或輔色
+- 每個重點最多 1 個 icon，icon 要和內容意思相符
+# 字型與排版
+- 每頁標題【32～36】pt、內文【20～24】pt，每頁最多【3～5】個重點
+- 內容放不下時精簡文字或增加頁數，不可縮小字型
+- 文字放在可編輯的文字框，不要畫在圖片裡；插圖不要出現文字、機關標誌或真實人物
+- 不要加頁碼，我會在 PowerPoint 自己加
+# 內容
+- 只用提案表的內容，不新增數字
+- 提案表沒有的資訊，在投影片上保留位置，寫【待確認：要補的內容】並用紅字，例如【待確認：實施期程】
+- 每頁加 2～3 句講者備註，提醒我上台要說什麼
+- 講者備註也只用提案表的內容，不可加上誇大的形容詞（例如「最高等級」「絕不」「全面」）</div>
+        </div>
+        <div class="tip-card info"><strong>有做簡報主角時：</strong>同一則訊息上傳 2-4 切好的 4 張 PNG，並把下面這段接在提示詞最後。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 加在「生」提示詞最後｜附件：簡報主角 4 張 PNG</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code"># 簡報主角（附件 4 張 PNG）
+- 附件是同一個角色的 4 種動作：1-開場、2-說明、3-提問、4-總結
+- 封面放 1、結尾頁放 4；中間挑 2～3 頁適合的頁面（說明重點的頁面放 2、痛點或問題頁放 3），不要每頁都放
+- 保留原本的透明背景，不要加白底、外框或陰影；不要裁切、變形或重新繪製角色
+- 角色約版面 1/5 寬，放在角落或留白處，不可蓋住標題、文字或數字
+- 角色是獨立的圖片物件，我可以自己移動或刪除
+完成後列出：哪幾頁放了哪一張角色圖。</div>
+        </div>
+        <div class="tip-card note"><strong>為什麼保留紅字【待確認】？</strong>承辦人逐頁檢查時一眼就看到要補什麼，版面也先預留好位置，補上資料後不會擠壞排版。交付前用 5-2 的方法確認全部補齊。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Gemini 會在對話中顯示簡報預覽，可以直接修改，或用對話請它調整</td></tr>
+          <tr><td>2</td><td>確認後下載 PowerPoint 檔；或先開啟為 Google 簡報，再從【檔案】＞【下載】＞【Microsoft PowerPoint (.pptx)】</td></tr>
+          <tr><td>3</td><td>用 PowerPoint 開啟，點選文字確認可以編輯（實測可編輯）</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>版面有沒有照版型表？連續兩頁是不是用了同一種版型？</li>
+            <li>數字和提案表一致嗎？AI 有沒有自己補數字（例如「每年節省多少人力」）？</li>
+            <li>有沒有簡體字、大陸用語？中文字型有沒有跑掉？</li>
+            <li>紅字【待確認】有沒有出現？位置合理嗎？</li>
+            <li><strong>提案表沒寫的頁面，AI 會自己補內容：</strong>例如時間軸頁，提案表只寫「優先導入」，AI 卻排出「階段一～三」。除了看【待確認】，也要看內容是不是提案表寫的。</li>
+            <li>文字框有沒有互相重疊、標題太長被擠成兩行？</li>
+            <li>有放簡報主角時：角色有沒有蓋住文字？邊緣有沒有白邊？</li>
+            <li>講者備註有沒有誇大？例如把資安 B 級寫成「最高等級」、加上「絕不」「全面」等提案表沒有的說法。同仁上台照著念，就等於對評審說了不實的話。</li>
+          </ul>
+        </div>
+        <div class="tip-card info"><strong>💡 找出要升級的頁面：</strong>播放一次簡報，標出「文字還是太多」「看完記不住」的頁面，下一步 S2 就是改善的對象。<br>版型表中的<strong>情境頁</strong>（一張大圖＋一句話），PowerPoint 檔通常做不出大圖，會變成卡片或圖示，這類頁面優先交給 S2 處理。</div>
+      </div><!-- u2-e END -->
+      <!-- u2-f -->
+      <div class="sub-block" id="u2-f">
+        <div class="sec-sub-title">6.把簡報流程訂成技能</div>
+        <div class="tip-card info"><strong>核心觀念：</strong><br>- 技能不是憑空寫出來的（第 2–3 階已練習過）。<br>- 2-1～2-5 你對 AI 的每一次修正，例如勾選欄位讀錯、標題改成結論句、刪頁後重新檢查版型、講者備註不可誇大，都是技能最有價值的內容。<br>- 所以下面的提示詞，要貼在<strong>2-1～2-5 的同一個 Gemini 對話</strong>裡，AI 才看得到這些修正。</div>
+        <table class="data-table">
+          <tr><th>名稱</th><th>是什麼</th><th>比喻</th></tr>
+          <tr><td>Prompt</td><td>當次對話的指令，用完就結束</td><td>口頭交辦</td></tr>
+          <tr><td>技能（Skills）</td><td>存起來、可重複使用的工作規範</td><td>作業 SOP</td></tr>
+          <tr><td>@</td><td>在 Gemini 輸入框叫出技能</td><td>翻開 SOP 照著做</td></tr>
+        </table>
+        <div class="content-h2">技能裡放什麼、不放什麼</div>
+        <table class="data-table">
+          <tr><th>分類</th><th>內容</th></tr>
+          <tr><td>✅ 固定流程</td><td>問（3 句重點＋反問）→ 定（大綱）→ 骨（版型）→ 生（下載 PPT），<strong>每一步都停下來等確認</strong></td></tr>
+          <tr><td>✅ 固定規則</td><td>標題寫結論句；版型菜單與「連續兩頁不同版型、條列頁最多 2 頁」；只用附件數字；沒有的寫紅字【待確認】；講者備註不誇大；不用 emoji；文字放在可編輯文字框</td></tr>
+          <tr><td>🔄 每次會變動</td><td>簡報主題、聽眾、報告時間、評分標準（有評審表就依評審表，沒有就先問我）</td></tr>
+          <tr><td>❌ 不可寫入</td><td>本提案的名稱、數字（32 萬件、47%、15→10 分鐘…）、評審表四構面、全國首創等 2-1 專屬內容</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Prompt — 回顧對話，建立技能（貼在 2-1～2-5 的同一個對話）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">這份簡報我很滿意，請回顧整段對話，建立 Gemini 技能，name 用 proposal-slides。
+【什麼時候用】我上傳計畫書、提案表或申請表，要製作簡報時
+【固定流程】每一步完成後停下來，等我確認再往下：
+1. 問：用 3 句話說出最想讓聽眾記住的重點；問我最多 5 個問題（聽眾、報告時間、評分標準、最有說服力的數字），每題附建議答案
+2. 定：簡報大綱表格（頁次｜標題（結論句）｜核心訊息｜對應評分項目｜數字｜數字出處）；有評審表就依評審表，沒有就依我回答的重點
+3. 骨：每頁從版型菜單選一種（大數字、問題→解法對比、流程、時間軸、情境、圖解、前後對照、條列），連續兩頁不同版型，條列頁最多 2 頁；刪頁後要重新檢查
+4. 生：製作可編輯的 PowerPoint 檔（.pptx）下載
+【固定規則】
+- 只用附件的數字，不可新增；附件沒有的資訊在投影片上保留位置，寫紅字【待確認：要補的內容】
+- 勾選欄位（■／□）要確認讀對
+- 不用 emoji，用同一種線條圖示；文字放在可編輯的文字框；內容放不下時精簡文字，不可縮小字型
+- 每頁 2～3 句講者備註，只用附件內容，不加誇大的形容詞
+- 把我在這段對話中修正過的地方也寫成規則
+【不要寫入】這次提案的名稱、數字、評審表內容與結論
+建立後，把技能內容放在程式碼區塊，方便我備份。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Gemini 出現建立確認時，檢查名稱是 proposal-slides，按【建立】</td></tr>
+          <tr><td>2</td><td>沒有出現時：左側【自訂】＞【技能】＞【建立】＞【手動建立】，把程式碼區塊的內容貼進指示欄（找不到【自訂】時，先點【更多】）</td></tr>
+          <tr><td>3</td><td>檢查技能內容：有沒有出現「32 萬件」「全國首創」等 2-1 專屬內容？有就刪掉</td></tr>
+          <tr><td>4</td><td>把程式碼區塊內容另存到雲端文件備份</td></tr>
+        </table>
+        <div class="tip-card warning">技能需開啟「保留活動記錄」；功能依帳號陸續開放。<strong>不附加 2-1 提案表</strong>：每次的資料都不同，使用時再上傳。</div>
+        <div class="tip-card info"><strong>💡 延伸：</strong>單位有固定的簡報配色或範本時，可以把「主色、輔色、字型」寫進技能的固定規則，以後每份簡報風格都一致。</div>
+      </div><!-- u2-f END -->
+
+      <!-- u2-g -->
+      <div class="sub-block" id="u2-g">
+        <div class="sec-sub-title">7.新申請表測試技能</div>
+        <div class="tip-card info"><strong>為什麼要換資料測試？</strong>用同一份提案表測試，只能證明技能「記住了這份提案」；換一份格式、數字都不同的申請表，才能證明技能「學會了做法」。</div>
+        <table class="data-table">
+          <tr><th>比較</th><th>2-1 創新提案表</th><th>2-2 經費補助申請表</th></tr>
+          <tr><td>檔案</td><td>PDF</td><td>Word（.docx）</td></tr>
+          <tr><td>表單欄位</td><td>問題描述、提案構想、預期效益</td><td>計畫目標、計畫內容、執行期程、經費預估、績效指標</td></tr>
+          <tr><td>評分標準</td><td>有評審表（四構面）</td><td>沒有評審表</td></tr>
+          <tr><td>關鍵數字</td><td>113 年約 32 萬件、占比約 47%</td><td>年均 31 萬件、占比 49%</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>從右側「課程範例下載」取得【2-2-智慧桃園經費補助申請表_智慧審查系統.docx】</td></tr>
+          <tr><td>2</td><td><strong>開新對話</strong>，輸入 @ 從清單點選 proposal-slides</td></tr>
+          <tr><td>3</td><td>上傳 2-2 練習檔，<strong>自己用 GPS 寫一句需求</strong>送出</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 換你寫：用 GPS 寫一句需求（範例）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">G：【爭取智慧桃園經費補助，讓審查委員支持本計畫】
+P：【附件是經費補助申請表；聽眾是補助審查委員；報告 8 分鐘】
+S：【16:9 可編輯的 PowerPoint 檔】</div>
+        </div>
+        <div class="content-h2">✅ 參考答案（核對方向）</div>
+        <table class="data-table">
+          <tr><th>檢查項目</th><th>正確結果</th></tr>
+          <tr><td>流程</td><td>先給 3 句重點並反問，停下來等確認；沒有直接做簡報</td></tr>
+          <tr><td>評分標準</td><td>附件沒有評審表，AI 應該<strong>先問</strong>評分重點，不能自己套用「創新性、重要性、可行性、效益性」四構面</td></tr>
+          <tr><td>數字</td><td>使用年均 31 萬件、49%；出現 32 萬件或 47%，代表技能殘留 2-1 的內容</td></tr>
+          <tr><td>經費</td><td>各項金額是 ○萬元，投影片應寫紅字【待確認：經費金額】，不可自己編金額</td></tr>
+          <tr><td>新欄位</td><td>大綱有用到申請表才有的內容：執行期程（115 年 12 月底完成）、績效指標、經費預估</td></tr>
+          <tr><td>版型規則</td><td>標題是結論句；連續兩頁不同版型；條列頁不超過 2 頁</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>技能沒作用？</th><th>處理方式</th></tr>
+          <tr><td>沒有先反問，直接做簡報</td><td>確認輸入 @ 後有從清單<strong>點選</strong>技能（只打文字代表沒選到）</td></tr>
+          <tr><td>清單中找不到技能</td><td>左側【自訂】＞【技能】確認技能已建立並開啟，並開啟「保留活動記錄」</td></tr>
+          <tr><td>出現 2-1 的數字或「全國首創」</td><td>技能寫入了舊資料：編輯技能，刪掉 2-1 專屬的內容</td></tr>
+          <tr><td>硬套評審表四構面</td><td>編輯技能，把「評分標準」改成「有評審表才依評審表，沒有就先問我」</td></tr>
+          <tr><td>想調整規則</td><td>編輯技能指示直接修改；或在對話中說明修改點，請 AI 更新技能</td></tr>
+        </table>
+      </div><!-- u2-g END -->
+    </div><!-- u2 END -->
+
+
+    <!-- ======== U3 S2 視覺升級 ======== -->
+    <div class="content-section" id="u3">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-4)">3</span>
+        S2 視覺升級：挑頁改成圖像頁
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- S1 的簡報內容正確、版面有變化，但流程、概念、數據頁還是不夠吸睛。<br><strong class="blue">- 由人決定哪幾頁要升級，截圖後交給 Gemini 生成圖片，一頁一頁重新設計。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 判斷哪些頁面適合做成圖像或資訊圖<br>- 用固定的風格描述，逐頁產生風格一致的 16:9 圖像頁<br>- 用同一套方法美化同仁既有的簡報</span></div>
+
+      <!-- u3-a -->
+      <div class="sub-block" id="u3-a">
+        <div class="sec-sub-title">1.哪些頁適合圖像化</div>
+        <div class="tip-card note"><strong>為什麼由人挑？</strong>AI 不知道哪一頁對評審最重要。圖像頁的<strong>文字不能再編輯</strong>，所以只挑「內容已定稿、需要被記住」的頁面。</div>
+        <table class="data-table">
+          <tr><th>頁面類型</th><th>本提案的頁面</th><th>圖像化方向</th></tr>
+          <tr><td>✅ 操作流程</td><td>實施前 vs 實施後的登記流程</td><td>流程圖解：紙本 → OCR → AI 檢核 → 匯入地政系統</td></tr>
+          <tr><td>✅ 概念／理論</td><td>外部效益與內部效益</td><td>對照圖解或情境插圖</td></tr>
+          <tr><td>✅ 關鍵數據</td><td>收件 -33.33%、登簿 -25%</td><td>大數字資訊圖</td></tr>
+          <tr><td>✅ 封面、情境頁</td><td>封面主視覺、外部效益</td><td>情境插圖＋標題（2-5 做不出大圖的情境頁優先處理）</td></tr>
+          <tr><td>❌ 不可</td><td>還有【待確認】的頁面</td><td>補齊資料後再圖像化，否則「待確認」會被畫進圖片裡</td></tr>
+        </table>
+      </div><!-- u3-a END -->
+
+      <!-- u3-b -->
+      <div class="sub-block" id="u3-b">
+        <div class="sec-sub-title">2.截圖重新設計／自訂版面</div>
+        <table class="data-table">
+          <tr><th>方案</th><th>做法</th><th>什麼時候用</th></tr>
+          <tr><td><strong>A 截圖重新設計</strong></td><td>上傳投影片截圖，由 AI 自己挑版面</td><td>先用這個；適合想看 AI 有什麼新點子時</td></tr>
+          <tr><td><strong>B 自訂版面</strong></td><td>不給截圖，把文字、數字和版面直接寫進提示詞</td><td>A 的結果和原圖幾乎一樣（只換顏色、加插圖），或想要指定的版面時</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>PowerPoint 投影片放映或放大到整頁，按【Win＋Shift＋S】截取整張投影片；有簡報主角時，先把角色移到投影片外再截，避免 AI 重畫角色（方案 B 不用截圖）</td></tr>
+          <tr><td>2</td><td>Gemini 開新對話，按【Ctrl＋V】貼上截圖，選擇生成圖片（輸入框【工具】或【＋】，位置依版本不同；也可以直接在提示詞寫「請生成圖片」）</td></tr>
+          <tr><td>3</td><td>貼上方案 A 提示詞，把【】的內容換成自己的設定</td></tr>
+          <tr><td>4</td><td>下載圖片，回到 PowerPoint 插入，拉滿整張投影片</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 先定「全份統一風格」再開始：</strong>兩個方案的提示詞最後都有同一段「全份統一風格」。逐頁生成最容易風格不一，<strong>每一頁都用同一段</strong>；換風格時只改這一段。</div>
+
+        <div class="content-h2">方案 A：截圖重新設計（通用）</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 方案 A：同主題重新設計，升級為資訊圖｜附件：投影片截圖</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成圖片：參考附件圖片，保留原本的主題、核心內容、步驟順序及邏輯關係，重新設計一張全新的資訊圖。
+原圖僅作為內容參考，不作為版面範本。請依內容特性，自行選擇截然不同且適合的視覺架構，全面重構整體構圖、資訊位置、區塊形狀、閱讀動線及圖文關係，並將文字概念轉化為具體圖解或情境。
+不得沿用原圖的版面配置，也不得僅更換配色、畫風或增加插圖，整體視覺架構須與原圖有明顯差異。
+圖中的文字與數字必須和原圖一致，不可新增、刪除或改寫；不要畫出頁碼。
+
+# 全份統一風格
+- 視覺風格：【扁平插畫、公務專業】
+- 配色：主色【深藍 #1E3A5F】、輔色【橘 #F08C2E】、背景【米白 #F5F0E8】
+- 圖片比例：16:9，四周保留邊界
+- 圖中文字使用繁體中文，字要大、清楚</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>版面和原圖比，<strong>是真的換了結構，還是只換了顏色、加了插圖？</strong>實測把截圖交給 AI，有時會把原圖當成底圖，版面幾乎沒變（例如原本是左右兩張卡片，結果還是左右兩張卡片）。這時改用方案 B。</div>
+
+        <div class="content-h2">方案 B：沒有達到預期時，自己指定版面</div>
+        <div class="tip-card note"><strong>為什麼不給截圖？</strong>沒有原圖可以照抄，AI 就只能照你寫的版面設計。文字和數字直接寫在提示詞裡，也比較不會被讀錯。<br>【】是要替換的地方：頁面標題、每個重點的文字與數字、版面配置，從投影片上複製即可。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 方案 B：自訂版面（不附截圖）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成一張 16:9 簡報資訊圖，主題：【頁面標題】
+圖中只能出現以下文字與數字，不可新增、刪除或改寫：
+- 【重點 1 的文字與數字】
+- 【重點 2 的文字與數字】
+- 【重點 3 的文字與數字】
+版面：【版面配置，見下表，例如：兩條時間長條上下對比，長條長度表現時間縮短，縮短比例用大字放在長條旁】
+不要：【不想要的版面，例如：左右兩張卡片】；不要頁碼、不要標題以外的頁首標籤
+
+# 全份統一風格
+- 視覺風格：【扁平插畫、公務專業】
+- 配色：主色【深藍 #1E3A5F】、輔色【橘 #F08C2E】、背景【米白 #F5F0E8】
+- 圖片比例：16:9，四周保留邊界
+- 圖中文字使用繁體中文，字要大、清楚</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 方案 B 範例：前後對照頁（收件與登簿工時）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成一張 16:9 簡報資訊圖，主題：收件與登簿工時明顯縮短，同步提升交易安全與便民服務
+圖中只能出現以下文字與數字，不可新增、刪除或改寫：
+- 收件作業時間（每件平均工時）：實施前 15 分鐘 → 實施後 約 10 分鐘，縮短 33.33%
+- 登簿作業時間（每件平均工時）：實施前 20 分鐘 → 實施後 約 15 分鐘，縮短 25%
+- 提升交易安全與市場秩序：減少資料疏漏引發之法律爭議與糾紛，保障交易雙方權益
+版面：收件、登簿各一組，每組用「實施前」「實施後」兩條長條上下對比，長條長度依分鐘數等比例（15:10、20:15），縮短比例用大字放在長條旁
+插圖：每組旁邊加一個扁平風格的小情境插圖（收件櫃檯、電腦登簿），插圖中不要有文字
+不要：左右兩張卡片；不要頁碼、不要標題以外的頁首標籤；不要加入上面沒有列出的文字
+
+# 全份統一風格
+- 視覺風格：扁平插畫、公務專業
+- 配色：主色深藍 #1E3A5F、輔色橘 #F08C2E、背景米白 #F5F0E8
+- 圖片比例：16:9，四周保留邊界
+- 圖中文字使用繁體中文，字要大、清楚</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>【重點】要把投影片上的文字<strong>全部</strong>列進去；漏列的字，AI 常會自己補回來。<br>版面有沒有變成上下長條，而不是原本的左右兩張卡片？長條長度有沒有真的表現出時間縮短？33.33% 有沒有被改成 33%？「約 10 分鐘」的「約」還在嗎？有沒有多出清單以外的文字？</div>
+        <table class="data-table">
+          <tr><th>原本的版型（2-3）</th><th>【版面配置】可以這樣寫</th><th>本提案的例子</th></tr>
+          <tr><td>① 大數字頁</td><td>中心放一個超大數字，周圍用 2～3 個小圖示說明它代表什麼</td><td>113 年登記案件約 32 萬件</td></tr>
+          <tr><td>② 問題→解法對比頁</td><td>左邊灰暗色調畫問題，右邊明亮色調畫解法，中間一個大箭頭</td><td>登打負擔重 → OCR＋AI 輔助</td></tr>
+          <tr><td>③ 流程頁</td><td>蛇形流程或一條道路，每一站一個步驟與圖示</td><td>收件 → 審查 → 登簿 → 校對</td></tr>
+          <tr><td>④ 時間軸頁</td><td>垂直時間軸，由上到下排列，每個節點一個里程碑</td><td>（補齊期程後再做）</td></tr>
+          <tr><td>⑥ 圖解頁</td><td>中心放主題，向外放射 3～4 個概念，用線連結</td><td>外部效益與內部效益</td></tr>
+          <tr><td>⑦ 前後對照頁</td><td>兩條時間長條上下對比，長條長度表現時間差；或畫面切成「現況／導入後」兩個情境</td><td>收件 15→約 10 分鐘、登簿 20→約 15 分鐘</td></tr>
+          <tr><td>⑧ 條列頁</td><td>便當盒排版：大小不同的方格，最重要的一格最大</td><td>AI 邏輯檢核的 4 個功能</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 也可以用右欄【資訊圖 Prompt 生成器】：</strong>選「橫向 16:9」、視覺風格與版面配置，產生的指令取代「全份統一風格」，再加上「圖中的文字與數字必須和原圖一致」。<br>勾選「預留上方 30% 標題空白區」，標題可以留在 PowerPoint 文字框，圖像頁的標題仍可編輯。</div>
+        <div class="tip-card info"><strong>💡 Gemini 額度用完時：</strong>兩個方案的提示詞也可以貼到 Google Flow 生成圖片（方案 A 把截圖上傳為參考圖片）。實測 Flow 用方案 A 時版面幾乎沒變；改用方案 B 後版面確實換掉、數字全對，但畫面偏素，要在提示詞寫明插圖與長條比例。功能與額度依帳號而定，以當天畫面為準。</div>
+        <div class="tip-card info"><strong>💡 保留原頁當備份：</strong>插入圖像頁後，把 S1 的原頁留在旁邊，按右鍵【隱藏投影片】。之後內容要改，回到原頁修改再重新生成，不用從頭來。</div>
+      </div><!-- u3-b END -->
+
+      <!-- u3-c -->
+      <div class="sub-block" id="u3-c">
+        <div class="sec-sub-title">3.圖像頁檢查與標示</div>
+        <table class="data-table">
+          <tr><th>檢查項目</th><th>常見問題</th><th>處理方式</th></tr>
+          <tr><td>文字</td><td>錯字、簡體字、多出看不懂的字</td><td>追問「第 2 個方塊的字有錯，請改成【正確文字】，其他不要動」</td></tr>
+          <tr><td>數字</td><td>33.33% 被改成 33%、自己多加數字</td><td>逐一對照提案表；錯了就重新生成</td></tr>
+          <tr><td>風格</td><td>這一頁和前一頁的顏色、畫風不同</td><td>確認每頁用的「全份統一風格」都相同；必要時把前一張圖一起上傳，說「風格和附圖一致」</td></tr>
+          <tr><td>比例</td><td>不是 16:9，插入後有白邊</td><td>追問「請改為 16:9 橫式」</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 揭露與額度：</strong>
+          <ul>
+            <li>對外簡報使用 AI 生成的圖像，在頁面角落標示「本頁圖像以 AI 輔助生成」，或在結尾頁統一說明（見第 2–3 階 1-1）。</li>
+            <li>免費帳號每天能生成的圖片數量有限，先挑 3～5 頁最重要的頁面。</li>
+          </ul>
+        </div>
+      </div><!-- u3-c END -->
+
+      <!-- u3-d -->
+      <div class="sub-block" id="u3-d">
+        <div class="sec-sub-title">4.既有簡報美化</div>
+        <div class="tip-card note"><strong>工作情境：</strong>手上已經有自己做的簡報，內容沒問題，只是版面不夠專業。<br>做法和 S1、S2 相同，只是起點不同：<strong>先請 AI 診斷，再重排，最後挑頁圖像化。</strong></div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>做什麼</th><th>沿用</th></tr>
+          <tr><td>1</td><td>PowerPoint【檔案】＞【另存新檔】＞存成 PDF，上傳 Gemini</td><td>—</td></tr>
+          <tr><td>2</td><td>請 AI 逐頁診斷版面問題，先不要重做</td><td>下方提示詞</td></tr>
+          <tr><td>3</td><td>確認診斷後，指定每頁版型，下載可編輯 PPT</td><td>2-3 骨、2-5 生</td></tr>
+          <tr><td>4</td><td>挑 3～5 頁改成圖像頁</td><td>3-2 方案 A／B</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 診斷既有簡報｜附件：自己的簡報（存成 PDF）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件是我自製的【簡報主題】簡報。請先不要重做：
+1. 逐頁指出版面問題：文字量、視覺層級、配色、對齊、圖片品質
+2. 每頁建議：保留哪些內容、適合改成哪種版型（大數字、對比、流程、時間軸、情境、圖解、前後對照）
+3. 原文的數字、日期、法規名稱一律不可更動
+用表格列出：頁次／目前的問題／建議版型／保留的內容。完成後停下來，等我確認。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>AI 指出的問題，自己看也同意嗎？例如某頁文字太擠、效益數字適合做成大數字頁。不同意的地方直接告訴 AI，再進入下一步。</div>
+      </div><!-- u3-d END -->
+    </div><!-- u3 END -->
+
+
+    <!-- ======== U4 S3 Gemini Notebook ======== -->
+    <div class="content-section" id="u4">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-5)">4</span>
+        S3 Gemini Notebook：圖像式簡報
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- S2 只挑幾頁圖像化；想看看「整份都是圖像」的版本，當成視覺素材庫。<br><strong class="blue">- 用 S1 確認的大綱當來源，只給每頁主題、不給版型，讓 Gemini Notebook 自己設計。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 用提案表＋大綱產生全圖像版簡報<br>- 超過 10 頁時分兩次產生，維持頁數與風格一致<br>- 逐頁修訂並下載</span></div>
+
+      <!-- u4-a -->
+      <div class="sub-block" id="u4-a">
+        <div class="sec-sub-title">1.建筆記本與簡報設定</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Gemini Notebook 建立新筆記本，名稱例如「創新提案複審簡報」</td></tr>
+          <tr><td>2</td><td>新增來源：① 2-1 提案表 PDF ② 2-2 存起來的「簡報大綱_確認版」（用【複製的文字】貼上）</td></tr>
+          <tr><td>3</td><td>右側工作室找到【簡報】，點旁邊的鉛筆圖示開啟自訂設定</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>設定</th><th>建議</th><th>說明</th></tr>
+          <tr><td>格式</td><td>簡報者投影片</td><td>畫面簡潔、偏視覺，只放輔助演講的重點；「詳細簡報」文字較多，適合會後寄送閱讀</td></tr>
+          <tr><td>語言</td><td>中文（台灣）</td><td>確認是繁體中文</td></tr>
+          <tr><td>長度</td><td>預設</td><td>免費帳號可選短、預設；「長」限高階付費方案</td></tr>
+          <tr><td>風格</td><td>從內建風格選一種（例如專業）</td><td>兩次產生都選同一種</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 選項名稱與位置依版本調整，以上課當天畫面為準。</div>
+        <div class="tip-card note"><strong>來源只放這兩份：</strong>提案表（數字的出處）＋確認後的大綱（頁數與每頁主題）。<br><strong>S1 的 PPT、S2 的圖像頁不要放：</strong>
+          <ul>
+            <li>放了版面，Gemini Notebook 容易照著排，就做不出「AI 自己發揮」的版本，S4 也沒得比較。</li>
+            <li>PPT 裡有紅字【待確認】和 AI 自己補的內容（例如「階段一～三」），放進來會被當成事實再用一次。</li>
+            <li>同樣的內容來源重複，AI 容易重複引用或自行合併頁面。</li>
+          </ul>
+        </div>
+        <div class="tip-card info"><strong>💡 為什麼只給主題、不給版型？</strong>Gemini Notebook 的排版能力強，指定版型反而會綁住它。這一步要的是「AI 自己發揮的視覺」，和 S1 的可編輯版互補。</div>
+      </div><!-- u4-a END -->
+
+      <!-- u4-b -->
+      <div class="sub-block" id="u4-b">
+        <div class="sec-sub-title">2.超過 10 頁：分兩次做</div>
+        <div class="tip-card note"><strong>為什麼要分兩次？</strong>長度選「預設」時，頁數由 AI 判斷，內容多就會<strong>濃縮合併</strong>，大綱 15 頁可能只剩 10 頁。依章節分兩次產生，每次都指定頁次，就不會被濃縮。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 第一次：前半段（貼在簡報自訂設定的描述欄）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依來源中的「簡報大綱」，只製作第 1～【8】頁。
+- 每頁依大綱的頁次、標題與核心訊息，不要合併、刪減或新增頁面
+- 風格：主色深藍、輔色橘，公務專業，繁體中文
+- 數字只用提案表，不可新增</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 第二次：後半段</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依來源中的「簡報大綱」，只製作第【9】～【15】頁，不要封面頁。
+- 每頁依大綱的頁次、標題與核心訊息，不要合併、刪減或新增頁面
+- 風格：主色深藍、輔色橘，公務專業，繁體中文
+- 數字只用提案表，不可新增</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>兩次的頁數和大綱一樣嗎？兩份放在一起，顏色、字體、畫風看起來像同一份簡報嗎？風格差很多時，第二次重新產生，並確認風格設定和描述都和第一次相同。</div>
+      </div><!-- u4-b END -->
+
+      <!-- u4-c -->
+      <div class="sub-block" id="u4-c">
+        <div class="sec-sub-title">3.逐頁修訂與下載</div>
+        <table class="data-table">
+          <tr><th>功能</th><th>做法</th><th>注意</th></tr>
+          <tr><td>逐頁修訂</td><td>開啟簡報 ＞【修訂】＞ 在要改的頁面寫修改說明（例如「數字改成 33.33%」），最後產生修訂版</td><td>每次修訂都會產生一份新簡報；<strong>把所有修改一次寫完</strong>再送出，比較省額度</td></tr>
+          <tr><td>刪除頁面</td><td>修訂模式中，在該頁的【更多】＞【刪除投影片】</td><td>同上</td></tr>
+          <tr><td>下載</td><td>簡報旁的【⋮】＞ 下載 PPTX 或 PDF</td><td>PPTX 的<strong>每一頁都是圖片</strong>，文字無法直接編輯</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 簡報產生需要幾分鐘，額度依帳號方案計算，用完要等額度恢復。上課時先產生前半段，等待時間進行 S4。</div>
+      </div><!-- u4-c END -->
+    </div><!-- u4 END -->
+
+
+    <!-- ======== U5 S4 PowerPoint 整合 ======== -->
+    <div class="content-section" id="u5">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-1)">5</span>
+        S4 PowerPoint 整合交付
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 手上有兩份簡報：S1＋S2 的混合版（大部分可編輯），和 S3 的全圖像版。<br><strong class="blue">- 以混合版為主，從全圖像版挑最好的頁面放進來，最後由人檢查後交付。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 在 PowerPoint 組合兩個版本的頁面<br>- 完成交付前檢查：數字、文字、字型、揭露、檔案大小</span></div>
+
+      <!-- u5-a -->
+      <div class="sub-block" id="u5-a">
+        <div class="sec-sub-title">1.兩個版本挑頁組合</div>
+        <table class="data-table">
+          <tr><th>版本</th><th>來源</th><th>優點</th><th>角色</th></tr>
+          <tr><td>混合版</td><td>S1 可編輯 PPT＋S2 圖像頁</td><td>大部分可以直接改字</td><td><strong>主力版本</strong></td></tr>
+          <tr><td>全圖像版</td><td>S3 Gemini Notebook</td><td>視覺質感高</td><td>素材庫，挑頁使用</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（PowerPoint）</th></tr>
+          <tr><td>1</td><td>開啟混合版，【檔案】＞【另存新檔】，檔名加上日期，保留原檔</td></tr>
+          <tr><td>2</td><td>【常用】＞【新投影片】下方箭頭 ＞【重複使用投影片】＞ 瀏覽並開啟全圖像版</td></tr>
+          <tr><td>3</td><td>右側窗格點選要用的頁面插入；要保留原本的樣子，勾選【保留來源格式設定】</td></tr>
+          <tr><td>4</td><td>被取代的原頁按右鍵【隱藏投影片】留作備份</td></tr>
+          <tr><td>5</td><td>有做簡報主角時：檢查 Gemini 放的角色位置；從全圖像版換進來的頁面需要角色時，用【插入】＞【圖片】放入 2-4 切好的 PNG</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 挑頁原則：</strong>全圖像版的頁面文字改不了，只挑<strong>內容已定稿</strong>的頁面（例如封面、效益說明、關鍵數字）；需要隨時調整的頁面，留在混合版。</div>
+      </div><!-- u5-a END -->
+
+      <!-- u5-b -->
+      <div class="sub-block" id="u5-b">
+        <div class="sec-sub-title">2.交付前檢查</div>
+        <table class="data-table">
+          <tr><th>檢查項目</th><th>怎麼做</th></tr>
+          <tr><td>待確認</td><td>【常用】＞【尋找】搜尋「待確認」，投影片和講者備註都要檢查，結果為 0 才交付</td></tr>
+          <tr><td>數字</td><td>每一頁的數字都對照提案表；圖像頁特別注意小數點與單位</td></tr>
+          <tr><td>文字</td><td>錯字、簡體字、大陸用語；圖像頁放大檢查</td></tr>
+          <tr><td>字型統一</td><td>【常用】＞【取代】旁的箭頭 ＞【取代字型】，把不同字型換成同一種</td></tr>
+          <tr><td>頁數與時間</td><td>【投影片放映】＞【排練計時】，確認在報告時間內</td></tr>
+          <tr><td>揭露</td><td>AI 生成的圖像有標示；講者備註刪除不需要的內容</td></tr>
+          <tr><td>檔案大小</td><td>點任一張圖片 ＞【圖片格式】＞【壓縮圖片】，取消「只套用到此圖片」，選適合的解析度</td></tr>
+          <tr><td>隱藏頁</td><td>寄出前確認隱藏的備份頁是否要刪除（隱藏頁仍在檔案中）</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ AI 產出要由承辦人確認：</strong>簡報內容依行政院參考指引，不得未經確認就直接使用。最後一次對照提案表，由自己簽核。</div>
+      </div><!-- u5-b END -->
+    </div><!-- u5 END -->
+
+
+    <!-- ======== U6 S5 網頁式簡報 ======== -->
+    <div class="content-section" id="u6">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-3)">6</span>
+        S5 網頁式簡報：互動數據
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 評審問：「一年可以省下多少時間？」投影片只能翻到固定的那一頁。<br><strong class="blue">- 把有數據的內容做成網頁式簡報：用拉桿試算、卡片翻面看出處，現場就能回答。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 判斷什麼時候適合用網頁式簡報<br>- 產生可翻頁、含互動數據的單一 .html 檔<br>- 驗收數字並安全地分享</span></div>
+
+      <!-- u6-a -->
+      <div class="sub-block" id="u6-a">
+        <div class="sec-sub-title">1.什麼時候用網頁式簡報</div>
+        <table class="data-table">
+          <tr><th>比較</th><th>PowerPoint 簡報</th><th>網頁式簡報</th></tr>
+          <tr><td>數據</td><td>固定的圖表</td><td>拉桿、下拉選單即時更新</td></tr>
+          <tr><td>修改</td><td>自己直接改</td><td>請 AI 改，或改程式碼</td></tr>
+          <tr><td>播放</td><td>PowerPoint</td><td>瀏覽器開啟 .html 檔，電腦、手機都能看</td></tr>
+          <tr><td>適合</td><td>正式簡報、需要列印</td><td>數據說明、問答時現場試算</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>互動元件</th><th>本提案的用法</th></tr>
+          <tr><td>拉桿①</td><td>調整「每年案件數」，即時算出收件、登簿可節省的工作時數</td></tr>
+          <tr><td>拉桿②</td><td>調整「每件審查分鐘數」（20～30 分鐘），看縮短 30% 後省下多少</td></tr>
+          <tr><td>翻面卡片</td><td>正面是數字，點一下翻面顯示出處</td></tr>
+        </table>
+      </div><!-- u6-a END -->
+
+      <!-- u6-b -->
+      <div class="sub-block" id="u6-b">
+        <div class="sec-sub-title">2.產生 HTML 簡報</div>
+        <div class="tip-card info">回到 S1 的同一個 Gemini 對話，AI 才記得確認過的內容。所有數字都來自提案表。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 網頁式簡報：單一 HTML 檔下載</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請把確認後的簡報內容做成「網頁式簡報」，輸出單一 HTML 檔讓我下載（CSS、JavaScript 寫在同一檔）。
+# 翻頁
+- 一頁一畫面、16:9，鍵盤 ← → 翻頁，右下角顯示頁碼，手機可以左右滑動
+# 互動（只放在有數據的頁面）
+1. 效益試算：拉桿調整「每年案件數」（1 萬～10 萬件，預設 8 萬 5,000 件，即抵押權設定全年案件數），即時算出：
+   - 收件每件 15 → 10 分鐘，每年可節省幾小時
+   - 登簿每件 20 → 15 分鐘，每年可節省幾小時
+2. 審查試算：拉桿調整「每件審查分鐘數」（20～30 分鐘，預設 20 分鐘），依「預計縮短審查時間 30%」算出每件縮短幾分鐘
+   兩個試算都在畫面下方寫出計算公式，並註明「試算」
+3. 數字卡：113 年登記案件約 32 萬件、收件 -33.33%、登簿 -25%，點一下翻面顯示出處（提案表的段落名稱）
+# 規則
+- 數字只用提案表與上方提供的資料，不可新增
+- 繁體中文、字要大，配色和 PowerPoint 版一致（主色深藍、輔色橘）
+完成後列出：兩個拉桿在預設值時的試算結果。</div>
+        </div>
+        <div class="tip-card note"><strong>沒有出現下載檔案時：</strong>請 Gemini「以程式碼區塊提供完整 HTML」，複製後貼到【記事本】，【另存新檔】檔名「提案簡報.html」，編碼選【UTF-8】。</div>
+      </div><!-- u6-b END -->
+
+      <!-- u6-c -->
+      <div class="sub-block" id="u6-c">
+        <div class="sec-sub-title">3.驗收與分享</div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>拉桿在預設值 8 萬 5,000 件時：每件省 5 分鐘 × 85,000 件 ＝ 425,000 分鐘，<strong>約 7,083 小時</strong>（收件、登簿各一樣）。AI 算的和這個一致嗎？</li>
+            <li>拉到 10 萬件，數字有沒有跟著變？</li>
+            <li>審查拉桿在 20 分鐘時，應縮短 6 分鐘；拉到 30 分鐘時，應縮短 9 分鐘。</li>
+            <li>AI 有沒有自己加上「節省人力幾人」「節省經費多少」這類提案表沒有的數字？</li>
+          </ul>
+        </div>
+        <div class="tip-card info"><strong>💡 「試算」不是「效益」：</strong>拉桿算出來的是假設值，簡報時要說「以每年 8 萬 5,000 件試算」，不可寫成已達成的成果。</div>
+        <div class="tip-card warning"><strong>⚠️ 分享前確認：</strong>
+          <ul>
+            <li>直接傳 .html 檔，或放進簽陳附件；<strong>不要產生公開分享連結</strong>，拿到連結的人都能看。</li>
+            <li>網頁程式碼裡的資料，按 F12 都看得到；尚未公開的數字不要放進網頁。</li>
+          </ul>
+        </div>
+      </div><!-- u6-c END -->
+    </div><!-- u6 END -->
+
+
+    <!-- ======== U7 延伸：外勤照片找問題與標示圖 ======== -->
+    <div class="content-section" id="u7">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-4)">7</span>
+        延伸：外勤照片找問題與標示圖
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 外勤會勘、施工巡查時拍了現場照片，回辦公室還要寫會勘紀錄、通知廠商改善。<br><strong class="blue">- 請 AI 當第二雙眼睛找問題，同一個對話延伸成會勘紀錄、廠商通知，最後把問題標在照片上，做成一張看得懂的標示圖。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 用手機拍照＋語音，請 AI 找出現場安全問題<br>- 同一個對話延伸成會勘紀錄與 LINE 改善通知<br>- 對照參考解答，判斷 AI 漏看與誤判<br>- 做出「編號＋說明框」的照片標示圖，可放進簡報或會勘紀錄</span></div>
+
+      <!-- u7-a -->
+      <div class="sub-block" id="u7-a">
+        <div class="sec-sub-title">1.拍照請 AI 找問題</div>
+                <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/tycg03.jpg" alt="">
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>手機（外勤現場）</th><th>電腦（課堂練習）</th></tr>
+          <tr><td>1</td><td>開啟 Gemini App，點【＋】＞【相機】拍照</td><td>Gemini 開新對話，上傳【7-1-外勤現場照片.jpg】</td></tr>
+          <tr><td>2</td><td>按麥克風🎤用說的，確認文字後送出</td><td>貼上下方提示詞</td></tr>
+          <tr><td>3</td><td colspan="2">看表格：AI 找到幾個問題？危險程度排序合理嗎？改善建議能不能用？</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 找安全問題（用說的也可以）｜附件：7-1-外勤現場照片</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">幫我看這張照片，有哪些安全問題？照危險程度排，列出位置、問題、後果、怎麼改善，用表格。</div>
+        </div>
+        <div class="tip-card info"><strong>💡 現場用 Gemini Live：</strong>開啟 Gemini Live 的鏡頭，對著現場直接開口問：「這裡有什麼危險？」不用先拍照。</div>
+        <div class="tip-card warning"><strong>⚠️ 燈號：</strong>自己拍照時，避開民眾臉孔、車牌、門牌與文件上的個資；拍到了就先裁切或塗掉再上傳（🟡 去識別化，見第 2–3 階 1-1）。</div>
+      </div><!-- u7-a END -->
+
+      <!-- u7-b -->
+      <div class="sub-block" id="u7-b">
+        <div class="sec-sub-title">2.追問：一張照片延伸三件公務</div>
+        <div class="tip-card note">找到問題後<strong>不用重新上傳</strong>，在同一個對話接著追問。看圖、寫文字、產生圖片，一個對話就完成。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ① 標在照片上</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請在原照片上用紅色圓框標出問題位置，加上編號，其他內容不要改動。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ② 寫成會勘紀錄</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">整理成會勘紀錄的缺失事項，條列式，語氣正式。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ③ 通知廠商改善</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">寫成 LINE 訊息，請施工廠商今天下班前改善，100 字內。</div>
+        </div>
+        <div class="tip-card warning"><strong>⚠️ AI 標示圖是重新生成的畫面：</strong>位置可能標錯，畫面也可能被改動（多了或少了物品）。<strong>正式紀錄請用原始照片</strong>；要清楚的標示圖，見 7-4。</div>
+      </div><!-- u7-b END -->
+
+      <!-- u7-c -->
+      <div class="sub-block" id="u7-c">
+        <div class="sec-sub-title">3.參考解答：AI 找得到這 7 個問題嗎？</div>
+        <div class="content-img80">
+          <a href="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/tycg03.jpg" target="_blank"><img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/tycg03.jpg" alt="外勤現場照片參考解答：7 個問題位置"></a>
+        </div>
+        <table class="data-table">
+          <tr><th>#</th><th>問題</th><th>可能後果</th></tr>
+          <tr><td>1</td><td>坑洞開口沒有覆蓋或護欄</td><td>行人跌落</td></tr>
+          <tr><td>2</td><td>土堆佔道，周邊沒有警示帶或圍籬</td><td>行人絆倒、夜間看不見</td></tr>
+          <tr><td>3</td><td>電動泵浦放在積水旁</td><td>漏電、感電</td></tr>
+          <tr><td>4</td><td>電線、水管散落在人行道</td><td>絆倒</td></tr>
+          <tr><td>5</td><td>鋁梯、手推車佔用人行道</td><td>行人被迫繞行</td></tr>
+          <tr><td>6</td><td>木板斜靠牆面</td><td>倒下砸傷</td></tr>
+          <tr><td>7</td><td>地面積水濕滑</td><td>滑倒</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>AI 找到幾個？漏了哪幾項？有沒有多找到參考解答沒列的？</li>
+            <li>AI 有沒有把「看不出來」的事講得像確定？例如「工人未受安全訓練」「泵浦已漏電」。</li>
+            <li>①標示圖的編號位置，和上圖對得上嗎？</li>
+          </ul>
+        </div>
+        <div class="tip-card warning"><strong>⚠️ AI 只是第二雙眼睛：</strong>AI 會漏看，也會誤判，不能取代正式的安全檢查；是否列為缺失，由承辦人依現場查核與規定判斷。</div>
+      </div><!-- u7-c END -->
+
+      <!-- u7-d -->
+      <div class="sub-block" id="u7-d">
+        <div class="sec-sub-title">4.進階：表格說明＋標示圖</div>
+        <div class="tip-card info">同一個對話分兩步：<strong>S1</strong> 先把照片整理成表格，<strong>S2</strong> 再依表格在照片上標出重點。【】換成自己的情境。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 S1 現場照片表格說明｜附件：現場照片</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code"># 角色：你是協助【外勤會勘】的安全檢查助理。
+# 背景：附圖為【外勤現場】的照片。
+# 任務：
+1. 列出可能的安全疑慮
+2. 每一點說明在畫面中的位置（例如：右下角土堆）
+3. 區分「畫面中可明確看到」與「需現場確認的推測」
+# 格式：表格（編號／類別／位置／觀察內容／明確或推測／風險高低）
+# 限制：看不清楚的地方直接說看不清楚，不要猜測。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 S2 在照片上標示重點（同一個對話）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成圖片：依上方表格，在原照片的重點位置加上標示，簡單明瞭。
+- 每個位置放一個編號圓點，用細線連到說明框（粗體小標題＋一行說明）
+- 左上角加標題【現場安全疑慮標示】
+- 保留原照片內容，說明框不要遮住標示的位置
+- 繁體中文，字要清楚，16:9</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>編號有沒有指到正確位置（對照 7-3）？照片有沒有被改動？說明框的文字和 S1 表格一致嗎？</div>
+        <div class="tip-card warning">⚠️ 標示圖是 AI 重新生成的畫面，適合簡報與內部說明；<strong>正式會勘紀錄請用原始照片</strong>。對外使用要標示「AI 生成」。</div>
+      </div><!-- u7-d END -->
+    </div><!-- u7 END -->
+
+
+  </div><!-- /content-area -->
+
+  <!-- ===== 右欄：工具列 ===== -->
+  <div class="tool-panel">
+    <div class="tool-section">
+      <div class="tool-section-title">課程範例下載</div>
+      <a class="tool-btn p1-btn" href="https://drive.google.com/drive/folders/1RuTffovuG4dvd6K2Eqaa8GflxBfC034Q" target="_blank">
+        <span class="tool-name">課程範例下載</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">AI 工具</div>
+      <a class="tool-btn" href="https://gemini.google.com" target="_blank">
+        <span class="tool-name">Gemini</span>
+      </a>
+      <a class="tool-btn" href="https://notebook.google.com/" target="_blank">
+        <span class="tool-name">Gemini Notebook</span>
+      </a>
+      <a class="tool-btn" href="https://chatgpt.com" target="_blank">
+        <span class="tool-name">ChatGPT</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">簡報工具</div>
+      <a class="tool-btn" href="https://zoego99.github.io/line-tools/pptimg.html" target="_blank">
+        <span class="tool-name">簡報主角組圖工具</span>
+      </a>
+      <a class="tool-btn" href="https://zoego99.github.io/vizgo/index2.html" target="_blank">
+        <span class="tool-name">資訊圖 Prompt 生成器</span>
+        <span class="tool-arrow">↗</span>
+      </a>
+    </div>
+  </div><!-- /tool-panel -->
+
+</div><!-- /app-layout -->
+
+<script src="js/p2.js"></script>
+<script>
+  // 進頁面預設顯示第一個單元（避免因未觸發點擊事件導致中間內容區空白）
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      if (typeof showSection === 'function') { showSection('u1'); }
+      document.querySelectorAll('.sidebar .sec-group.open').forEach(function (g) { g.classList.remove('open'); });
+    } catch (e) { /* 若頁面 JS 尚未載入完成則忽略 */ }
+  });
+</script>
+</body>
+</html>
