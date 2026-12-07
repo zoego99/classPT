@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桃園市政府地政局｜生成式 AI 公務應用實務（第 5 階）</title>
+<link rel="icon" href="./logo2.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/p2.css">
+<style>
+  /* ===== NAV 右側：階段切換按鈕（tycg.html、tycg2.html、tycg3.html 共用同一段） ===== */
+  nav{display:flex;align-items:center;gap:12px;}
+  .stage-nav{margin-left:auto;display:flex;gap:6px;flex-shrink:0;}
+  .stage-btn{padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;text-decoration:none;border:1px solid currentColor;color:inherit;white-space:nowrap;}
+  .stage-btn:hover{opacity:.8;}
+  .stage-btn.active{background:#C9A84C;border-color:#C9A84C;color:#fff;}
+  @media (max-width:900px){.stage-nav{gap:4px;}.stage-btn{padding:4px 8px;font-size:.75rem;}}
+  /* ===== 本頁：流程圖卡片 ===== */
+  .flow-steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+  .flow-step{flex:1 1 150px;border:1px solid #d0d7de;border-radius:8px;padding:10px 12px;background:#fafbfc;font-size:14.5px;line-height:1.6;}
+  .flow-step b{display:block;color:#1f3a5f;font-size:15.5px;margin-bottom:2px;}
+  .flow-step span{color:#8a6200;font-weight:700;}
+  .flow-step.ext{background:#fffdf5;border-style:dashed;}
+  .nowrap{white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo"><img src="./logo.svg" alt="" class="logo"></div>
+    <div class="nav-text">
+      <span class="nav-title">桃園市政府地政局｜生成式 AI 公務應用實務｜第 5 階：AI 宣導影音與數字人製作</span>
+      <span class="nav-sub">心怡｜zoego99@gmail.com</span>
+    </div>
+  </a>
+  <!-- 階段切換 -->
+  <div class="stage-nav">
+    <a class="stage-btn" href="tycg.html">第2–3階</a>
+    <a class="stage-btn" href="tycg2.html">第4階</a>
+    <a class="stage-btn active" href="tycg3.html">第5階</a>
+  </div>
+</nav>
+
+<!-- ===== 三欄版面 ===== -->
+<div class="app-layout">
+
+  <!-- ===== 左欄：導覽 ===== -->
+  <div class="sidebar">
+    <div class="sidebar-header">課程單元</div>
+    <div class="sidebar-scroll">
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u1" onclick="showSection('u1')">
+          <span class="sec-num" style="background:var(--sec-1)">1</span>
+          開始前：<br>流程、聲音與點數
+        </button>
+        <button class="sec-sub-btn" id="btn-u1-a" onclick="showSub('u1','u1-a')">1.宣導影片製作流程</button>
+        <button class="sec-sub-btn" id="btn-u1-b" onclick="showSub('u1','u1-b')">2.口白、旁白與對嘴</button>
+        <button class="sec-sub-btn" id="btn-u1-c" onclick="showSub('u1','u1-c')">3.工具與帳號準備</button>
+        <button class="sec-sub-btn" id="btn-u1-d" onclick="showSub('u1','u1-d')">4.Flow 模型與點數</button>
+        <button class="sec-sub-btn" id="btn-u1-e" onclick="showSub('u1','u1-e')">5.練習檔與燈號</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u2" onclick="showSection('u2')">
+          <span class="sec-num" style="background:var(--sec-3)">2</span>
+          S1 腳本與定稿：<br>製作前的 Word 腳本
+        </button>
+        <button class="sec-sub-btn" id="btn-u2-a" onclick="showSub('u2','u2-a')">1.問：主題與故事主軸</button>
+        <button class="sec-sub-btn" id="btn-u2-b" onclick="showSub('u2','u2-b')">2.定：畫風、角色、場景、聲音</button>
+        <button class="sec-sub-btn" id="btn-u2-c" onclick="showSub('u2','u2-c')">3.定稿圖：角色與場景</button>
+        <button class="sec-sub-btn" id="btn-u2-d" onclick="showSub('u2','u2-d')">4.骨：3 分鏡腳本</button>
+        <button class="sec-sub-btn" id="btn-u2-e" onclick="showSub('u2','u2-e')">5.生：Word 腳本與團隊討論</button>
+        <button class="sec-sub-btn" id="btn-u2-f" onclick="showSub('u2','u2-f')">6.核定後：Flow 提示詞</button>
+        <button class="sec-sub-btn" id="btn-u2-g" onclick="showSub('u2','u2-g')">7.既有腳本優化與換風格</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u3" onclick="showSection('u3')">
+          <span class="sec-num" style="background:var(--sec-4)">3</span>
+          S2 Google Flow：<br>完成整支影片
+        </button>
+        <button class="sec-sub-btn" id="btn-u3-a" onclick="showSub('u3','u3-a')">1.Flow 開始前設定</button>
+        <button class="sec-sub-btn" id="btn-u3-b" onclick="showSub('u3','u3-b')">2.建立角色與聲音</button>
+        <button class="sec-sub-btn" id="btn-u3-c" onclick="showSub('u3','u3-c')">3.逐格生成分鏡圖</button>
+        <button class="sec-sub-btn" id="btn-u3-d" onclick="showSub('u3','u3-d')">4.影片：口白與旁白一起生成</button>
+        <button class="sec-sub-btn" id="btn-u3-e" onclick="showSub('u3','u3-e')">5.常見問題與修改</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u4" onclick="showSection('u4')">
+          <span class="sec-num" style="background:var(--sec-5)">4</span>
+          S3 配音與配樂：<br>旁白、簡報、背景音樂
+        </button>
+        <button class="sec-sub-btn" id="btn-u4-a" onclick="showSub('u4','u4-a')">1.什麼時候要後製配音</button>
+        <button class="sec-sub-btn" id="btn-u4-b" onclick="showSub('u4','u4-b')">2.語音工具怎麼選</button>
+        <button class="sec-sub-btn" id="btn-u4-c" onclick="showSub('u4','u4-c')">3.Google AI Studio：旁白＋口白</button>
+        <button class="sec-sub-btn" id="btn-u4-d" onclick="showSub('u4','u4-d')">4.MyEdit、雅婷、TTSMaker 寫法</button>
+        <button class="sec-sub-btn" id="btn-u4-e" onclick="showSub('u4','u4-e')">5.原聲靜音，換上配音</button>
+        <button class="sec-sub-btn" id="btn-u4-f" onclick="showSub('u4','u4-f')">6.簡報備忘稿變旁白影片</button>
+        <button class="sec-sub-btn" id="btn-u4-g" onclick="showSub('u4','u4-g')">7.背景音樂：工具與授權</button>
+        <button class="sec-sub-btn" id="btn-u4-h" onclick="showSub('u4','u4-h')">8.背景音樂：Gemini 與 Suno 提示詞</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u5" onclick="showSection('u5')">
+          <span class="sec-num" style="background:var(--sec-1)">5</span>
+          S4 數字人：<br>虛擬講者解說
+        </button>
+        <button class="sec-sub-btn" id="btn-u5-a" onclick="showSub('u5','u5-a')">1.呈現方式與工具選擇</button>
+        <button class="sec-sub-btn" id="btn-u5-b" onclick="showSub('u5','u5-b')">2.準備：講者圖與講稿</button>
+        <button class="sec-sub-btn" id="btn-u5-c" onclick="showSub('u5','u5-c')">3.Flow 虛擬講者</button>
+        <button class="sec-sub-btn" id="btn-u5-d" onclick="showSub('u5','u5-d')">4.HeyGen 數字人</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u6" onclick="showSection('u6')">
+          <span class="sec-num" style="background:var(--sec-3)">6</span>
+          S5 剪輯合成：<br>Canva 影片
+        </button>
+        <button class="sec-sub-btn" id="btn-u6-a" onclick="showSub('u6','u6-a')">1.Canva 影片：免費與付費</button>
+        <button class="sec-sub-btn" id="btn-u6-b" onclick="showSub('u6','u6-b')">2.Canva 開始與介面</button>
+        <button class="sec-sub-btn" id="btn-u6-c" onclick="showSub('u6','u6-c')">3.排序、修剪、關原聲</button>
+        <button class="sec-sub-btn" id="btn-u6-d" onclick="showSub('u6','u6-d')">4.長段旁白切割對位</button>
+        <button class="sec-sub-btn" id="btn-u6-e" onclick="showSub('u6','u6-e')">5.數字人：子母畫面</button>
+        <button class="sec-sub-btn" id="btn-u6-f" onclick="showSub('u6','u6-f')">6.自動字幕</button>
+        <button class="sec-sub-btn" id="btn-u6-g" onclick="showSub('u6','u6-g')">7.字卡、配樂與輸出</button>
+        <button class="sec-sub-btn" id="btn-u6-h" onclick="showSub('u6','u6-h')">8.發布前檢查</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u7" onclick="showSection('u7')">
+          <span class="sec-num" style="background:var(--sec-5)">7</span>
+          延伸：<br>Gemini Notebook 直式短影音
+        </button>
+        <button class="sec-sub-btn" id="btn-u7-a" onclick="showSub('u7','u7-a')">1.影片摘要可以做什麼</button>
+        <button class="sec-sub-btn" id="btn-u7-b" onclick="showSub('u7','u7-b')">2.準備來源</button>
+        <button class="sec-sub-btn" id="btn-u7-c" onclick="showSub('u7','u7-c')">3.請 AI 寫引導提示詞</button>
+        <button class="sec-sub-btn" id="btn-u7-d" onclick="showSub('u7','u7-d')">4.生成直式短影音</button>
+        <button class="sec-sub-btn" id="btn-u7-e" onclick="showSub('u7','u7-e')">5.檢查、修改與後製</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u8" onclick="showSection('u8')">
+          <span class="sec-num" style="background:var(--sec-4)">8</span>
+          延伸：<br>資訊圖與宣導海報
+        </button>
+        <button class="sec-sub-btn" id="btn-u8-a" onclick="showSub('u8','u8-a')">1.圖文設計三元素</button>
+        <button class="sec-sub-btn" id="btn-u8-b" onclick="showSub('u8','u8-b')">2.從腳本萃取文字</button>
+        <button class="sec-sub-btn" id="btn-u8-c" onclick="showSub('u8','u8-c')">3.資訊圖：Prompt 生成器</button>
+        <button class="sec-sub-btn" id="btn-u8-d" onclick="showSub('u8','u8-d')">4.海報主視覺</button>
+        <button class="sec-sub-btn" id="btn-u8-e" onclick="showSub('u8','u8-e')">5.Canva 排版與社群貼文</button>
+      </div>
+
+    </div>
+  </div><!-- /sidebar -->
+
+  <!-- ===== 中欄：主內容 ===== -->
+  <div class="content-area" id="contentArea">
+
+    <!-- ======== U1 開始前 ======== -->
+    <div class="content-section" id="u1">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-1)">1</span>
+        開始前：流程、聲音與點數
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 官網防詐專區、臉書粉絲專頁需要定期更新宣導素材；地政事務所也有生硬的登記法規要說給民眾聽。<br><strong class="pp">- AI 產出的是「素材與片段」，不是一鍵完成的成品。先用 S1～S2 走完一支影片的完整流程，再依需要加上後製配音、數字人與剪輯。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 了解宣導影片的製作流程與工具分工<br>- 分清楚口白、旁白，以及避免嘴型對不上的做法<br>- 完成帳號準備，知道 Google Flow 每天的免費點數怎麼分配</span></div>
+
+      <!-- u1-a -->
+      <div class="sub-block" id="u1-a">
+        <div class="sec-sub-title">1.宣導影片製作流程</div>
+        <div class="content-h2">基本流程：S1～S2 完成整支影片</div>
+        <div class="flow-steps">
+          <div class="flow-step"><span>S1</span><b>腳本與定稿</b>Gemini<br>畫風、角色、場景、聲音定稿<br>3 分鏡（含口白、旁白）<br>Word 腳本 → 團隊討論</div>
+          <div class="flow-step"><span>S2</span><b>Flow 完成影片</b>Google Flow<br>建立角色 → 分鏡圖<br>影片（口白、旁白一起生成）<br>逐段下載影片 1～3</div>
+        </div>
+        <div class="content-h2">進階加工：依影片需要加入</div>
+        <div class="flow-steps">
+          <div class="flow-step ext"><span>S3</span><b>配音與配樂</b>Google AI Studio／MyEdit／雅婷<br>原聲靜音，換上台灣口音配音<br>簡報備忘稿變旁白、背景音樂</div>
+          <div class="flow-step ext"><span>S4</span><b>數字人</b>Google Flow／HeyGen<br>虛擬講者解說重點</div>
+          <div class="flow-step ext"><span>S5</span><b>剪輯合成</b>Canva 影片<br>配音對位、講者、字幕、字卡、配樂、輸出</div>
+        </div>
+        <table class="data-table">
+          <tr><th>原則</th><th>為什麼</th></tr>
+          <tr><td><strong>先定稿，再生成</strong></td><td>畫風、角色、場景、聲音、每格的口白與旁白都寫進 Word 腳本，團隊討論核定後才開始生成影片，避免做完才發現方向不對。</td></tr>
+          <tr><td><strong>畫面不放正式文字</strong></td><td>- AI 畫的字容易有錯字、簡體字。<br><span class="pp">- 機關名稱、法規名稱、標語用字幕與字卡加上，換活動時只改字卡。</span></td></tr>
+          <tr><td><strong>用 3D 動畫角色，不用真人寫實</strong></td><td>太像真人的人物較容易審核不通過、越動越走樣，也可能被誤認為真實民眾或同仁。<br><span class="pp">- 半寫實 3D 動畫人物生成較穩定。</span></td></tr>
+          <tr><td><strong>每一步都停下來檢查</strong></td><td>數字、法規用語、角色外觀錯了，在當下那一步修正，不要等影片做好才整支重來。</td></tr>
+        </table>
+        <div class="content-h2">建議課堂時間配置（3 小時）</div>
+        <table class="data-table">
+          <tr><th>序號</th><th>單元</th><th>內容</th></tr>
+          <tr><td>1</td><td>開始前</td><td>流程、聲音做法、帳號、點數</td></tr>
+          <tr><td>2</td><td>S1 腳本與定稿</td><td>問 → 定 → 定稿圖 → 3 分鏡 → Word 腳本 → Flow 提示詞</td></tr>
+          <tr><td>3</td><td>S2 Flow</td><td>建立角色、分鏡圖、3 段影片、逐段下載（等待時間講解 S3）</td></tr>
+          <tr><td>4</td><td>S3 配音與配樂</td><td>TTS 提示詞寫法、原聲靜音換配音（示範）、簡報旁白（介紹）、Gemini 音樂配樂</td></tr>
+          <tr><td>5</td><td>S4 數字人</td><td>Flow 虛擬講者（示範）、HeyGen（介紹免費版限制）</td></tr>
+          <tr><td>6</td><td>S5 剪輯</td><td>Canva：配音對位、講者子母畫面、字幕、字卡、配樂、輸出</td></tr>
+          <tr><td>7</td><td>延伸</td><td>Gemini Notebook 直式短影音（示範）</td></tr>
+          <tr><td>8</td><td>延伸</td><td>資訊圖與宣導海報（課後練習）</td></tr>
+        </table>
+      </div><!-- u1-a END -->
+
+      <!-- u1-b -->
+      <div class="sub-block" id="u1-b">
+        <div class="sec-sub-title">2.口白、旁白與對嘴</div>
+        <table class="data-table">
+          <tr><th>聲音</th><th>是什麼</th><th>需要對嘴嗎</th></tr>
+          <tr><td><strong>主角口白</strong></td><td>畫面中的角色開口說話</td><td>需要</td></tr>
+          <tr><td><strong>旁白</strong></td><td>畫面外的人說話，說明情節或重點</td><td>不需要</td></tr>
+          <tr><td>環境音、音效</td><td>街道聲、開門聲、手機提示音</td><td>不需要</td></tr>
+        </table>
+        <div class="content-h2">三種影片配音做法</div>
+        <table class="data-table">
+          <tr><th>做法</th><th>順序</th><th>優點</th><th>問題</th></tr>
+          <tr><td><strong class="nowrap">① 一般做法：影片做好，再配音</strong></td><td>畫面 → 配音</td><td>可以選道地的台灣口音聲音</td><td>有口白的畫面，<strong>嘴型容易對不上</strong>；旁白沒有這個問題</td></tr>
+          <tr><td><strong>② 影片和聲音一起生成</strong>（本課程 S2）</td><td>提示詞寫入口白與旁白，Flow 同時生成</td><td>嘴型自然對上，一次完成</td><td>中文口音不穩，可能變成英文；每段 8 秒能說的字數有限</td></tr>
+          <tr><td><strong>③ 新做法：先做語音，再讓人物對嘴</strong></td><td>語音 → 對嘴影片</td><td>口音道地，嘴型跟著語音走</td><td>- 需要對嘴工具（例如 Hedra），人物動作、鏡頭運動較少；<br>- 免費版有浮水印、不可商用</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 本課程的安排：</strong><br>- S2 用做法②，口白與旁白直接在 Flow 生成，提示詞明確要求「台灣口音的中文」<br>- S3 示範做法①，把原聲靜音後換上配音，比較兩者差異。<br>- 旁白不用對嘴，隨時可以後製；口白要對嘴，在腳本階段就決定用哪種做法。</div>
+        <div class="tip-card note"><strong>做法③怎麼運作？</strong><br>- 先用語音工具做好一句台灣口音的台詞，再把「角色圖片＋語音檔」上傳到 Hedra 這類對嘴工具，AI 依語音產生說話的嘴型與表情。<br>- 適合正面、近景、以說話為主的鏡頭。本課程只說明概念，不實際操作。</div>
+      </div><!-- u1-b END -->
+
+      <!-- u1-c -->
+      <div class="sub-block" id="u1-c">
+        <div class="sec-sub-title">3.工具與帳號準備</div>
+        <table class="data-table">
+          <tr><th>工具</th><th>用途</th><th>帳號</th><th>免費使用</th><th>開發公司</th></tr>
+          <tr><td>Gemini</td><td>腳本、定稿圖、Word 檔、TTS 稿、背景音樂</td><td>Google 帳號</td><td>可以，有限額</td><td>Google（美國）</td></tr>
+          <tr><td>Google Flow</td><td>角色、分鏡圖、影片、虛擬講者</td><td>Google 帳號（須滿 18 歲）</td><td>圖片不扣點；影片每日 50 點</td><td>Google（美國）</td></tr>
+          <tr><td>ChatGPT</td><td>生圖比較（選用）</td><td>OpenAI 帳號</td><td>每日生圖數量有限</td><td>OpenAI（美國）</td></tr>
+          <tr><td>Google AI Studio</td><td>多講者配音（旁白＋口白）</td><td>Google 帳號</td><td>可以</td><td>Google（美國）</td></tr>
+          <tr><td>MyEdit</td><td>台灣腔配音（多種聲音）</td><td>MyEdit 帳號</td><td>點數制</td><td>訊連科技（台灣）</td></tr>
+          <tr><td>雅婷文字轉語音</td><td>台灣口音配音</td><td>免註冊即可試用</td><td>可以</td><td>台灣</td></tr>
+          <tr><td>TTSMaker（備用）</td><td>單一聲音旁白</td><td>免註冊</td><td>每週 20,000 字，可商用</td><td>官網未公開 ⚠️</td></tr>
+          <tr><td>Suno</td><td>背景音樂（比較用）</td><td>Suno 帳號</td><td>每天 50 點；不可商用</td><td>Suno（美國）</td></tr>
+          <tr><td>HeyGen</td><td>數字人講者（1 分鐘內）</td><td>Google 帳號登入</td><td>每月最多 3 支，有浮水印</td><td>HeyGen（美國）</td></tr>
+          <tr><td>Canva</td><td>影片剪輯、字幕、字卡、海報</td><td>Canva 帳號</td><td>基本功能可以；付費素材會有浮水印</td><td>Canva（澳洲）</td></tr>
+          <tr><td>Gemini Notebook</td><td>直式短影音（影片摘要）</td><td>Google 帳號</td><td>短片格式依方案開放，課前實測</td><td>Google（美國）</td></tr>
+          <tr><td>資訊圖 Prompt 生成器</td><td>資訊圖視覺風格提示詞</td><td>免登入</td><td>可以</td><td>講師自製網頁</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 課前確認：</strong>
+          <ul>
+            <li>TTSMaker 官網沒有公開營運公司與國家，開發來源無法確認，列為<strong>備用</strong>：只貼已公開的宣導稿，不貼未公開或含個資的內容（說明見 4-4）。</li>
+            <li>Google 帳號已完成年齡驗證，Google Flow 才能使用。</li>
+            <li>Canva 帳號可以登入；HeyGen 用 Google 帳號登入即可（不需要信用卡）。</li>
+            <li>本課程以<strong>個人帳號</strong>練習。回到機關使用前，確認機關網路可以連線，以及單位對雲端 AI 工具的使用規定。</li>
+          </ul>
+        </div>
+      </div><!-- u1-c END -->
+
+      <!-- u1-d -->
+      <div class="sub-block" id="u1-d">
+        <div class="sec-sub-title">4.Google Flow 模型與點數</div>
+        <div class="tip-card note"><strong>免費帳號每天 50 點：</strong><br>- 沒有訂閱的帳號每天有 50 點，當天沒用完不會累積到隔天。<strong><br>- 生成圖片不扣點</strong><br>- 只有影片扣點，所以角色、分鏡圖都可以在 Flow 畫，點數全部留給影片。</div>
+        <table class="data-table">
+          <tr><th>模型</th><th>專長（什麼時候選）</th><th>影片長度</th><th>解析度</th><th>扣點原則（免費帳號）</th><th>50 點可做</th></tr>
+          <tr><td class="pp"><strong>Veo 3.4 Lite</strong><br>（本課程主力）</td><td>- 圖片轉影片畫風穩定，可同時生成口白、旁白與環境音<br>- 點數固定好計算</td><td>4、6、8 秒</td><td>720p</td><td>每次 10 點（不分秒數）</td><td>8 秒影片 5 段</td></tr>
+          <tr><td><strong>Omni 1.3 Flash</strong></td><td>- 可放多張參考圖、多個角色與多種聲音<br>- 可用對話修改影片<br>- 適合多角色對話同框</td><td>最長 10 秒</td><td>360p、720p</td><td>依秒數：<br>- 360p 每秒 1 點；<br>- 720p 每秒 3 點</td><td>- 720p 8 秒＝24 點，可做 2 段<br>- 360p 8 秒＝8 點，可做 6 段</td></tr>
+          <tr><td>圖片（Nano Banana）</td><td>角色設計圖、場景圖、分鏡圖、講者圖、海報主視覺</td><td>—</td><td>可選比例</td><td><strong>不扣點</strong></td><td>每日仍有未公開的上限</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 版本與點數以畫面為準：</strong>模型版本更新很快（例如由 Veo 3.1 Lite、Omni Flash 1.2 更新為 Veo 3.4 Lite、Omni 1.3 Flash），上表點數依前一版官方說明整理；生成前看一下按鈕旁顯示的點數，與上表不同時以畫面為準。</div>
+        <div class="tip-card info"><strong>💡 360p 當草稿：</strong>不確定提示詞效果時，可以先用 Omni 1.3 Flash 的 360p 生成 8 秒試看（8 點），確定動作與口白方向再用 Veo 3.4 Lite 正式生成。重新生成的結果不會和草稿完全一樣。</div>
+        <div class="content-h2">課堂點數分配（每人 50 點）</div>
+        <table class="data-table">
+          <tr><th>用途</th><th>模型</th><th>點數</th></tr>
+          <tr><td>S2 分鏡影片 3 段（3 × 8 秒＝24 秒）</td><td>Veo 3.4 Lite</td><td>30 點</td></tr>
+          <tr><td>S4 虛擬講者 1 段</td><td>Veo 3.4 Lite</td><td>10 點</td></tr>
+          <tr><td>重做 1 次</td><td>Veo 3.4 Lite</td><td>10 點</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 尖峰時段：</strong>沒有訂閱的帳號在尖峰時段可能無法生成影片（仍可生成圖片）。各版說明寫法不一，曾出現 UTC 02:00～05:00（<strong>台灣上午 10:00～下午 1:00</strong>）與 UTC 14:00～17:00（<strong>台灣晚上 10:00～凌晨 1:00</strong>）兩種；遇到無法生成時，先做圖片，晚一點再生成影片。</div>
+      </div><!-- u1-d END -->
+
+      <!-- u1-e -->
+      <div class="sub-block" id="u1-e">
+        <div class="sec-sub-title">5.練習檔與燈號</div>
+        <table class="data-table">
+          <tr><th>練習檔／素材</th><th>內容</th><th>用在哪裡</th></tr>
+          <tr><td>2-1 提示詞內附的模擬宣導內容</td><td>依本局官網防詐專區整理的租屋防詐提醒（課堂模擬，已放在提示詞中，不用另外開官網）</td><td>S1～S2 主練習、單元 7 短影音、單元 8 資訊圖與海報</td></tr>
+          <tr><td>2-1-剩餘財產差額分配登記_宣導腳本.docx</td><td>性平宣導影片「誰的錢」約 60 秒正式腳本</td><td>2-7 腳本優化、5-2 講者講稿</td></tr>
+          <tr><td>4-1-撥用不動產計畫書_短影片腳本.docx</td><td>約 3 分鐘操作說明影片腳本（畫面＋旁白＋重點字幕）</td><td>S3 長段旁白、S5 切割對位、單元 7 短影音來源</td></tr>
+          <tr><td>4-2-撥用不動產計畫書.odt</td><td>空白計畫書表格</td><td>S5 錄製操作畫面（選用）</td></tr>
+          <tr><td>4-3-複審簡報_含講者備註.pptx</td><td>第 4 階完成的簡報，每頁有講者備註</td><td>4-6 簡報備忘稿變旁白影片</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 燈號：</strong>
+          <ul>
+            <li>腳本、講稿只用官網或已公開的宣導內容；民眾案例、姓名、地號、電話一律不上傳（🔴 紅燈）。</li>
+            <li>角色使用虛構人物；<strong>不要用同仁或民眾的照片、聲音做數字人</strong>（Flow、HeyGen 都有用本人臉孔建立分身的功能，本課程不使用）。</li>
+            <li>畫面中的書約、申請書、權狀一律用虛構資料。</li>
+            <li>對外發布的影片與海報，標示「本影片含 AI 生成內容」（見第 2–3 階 1-1）。</li>
+          </ul>
+        </div>
+      </div><!-- u1-e END -->
+    </div><!-- u1 END -->
+
+
+    <!-- ======== U2 S1 腳本與定稿 ======== -->
+    <div class="content-section" id="u2">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-3)">2</span>
+        S1 腳本與定稿：製作前的 Word 腳本
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 單位決定宣導主題，例如「租屋防詐」，要做一支動畫短片。<br>- 拍片前要有腳本，讓長官、科室同事先討論。<br><strong class="blue">- 過去的腳本只能放參考圖，之後才去找演員、定裝、找場景<br>- 有了 AI，角色與場景可以先畫成定稿圖，連同畫風、聲音、每格的口白與旁白一起放進 Word 腳本，團隊核定後再生成影片。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 確認宣導重點與故事主軸<br>- 定稿畫風、角色、場景、道具與聲音，並生成定稿圖<br>- 完成含口白、旁白的 3 分鏡腳本，下載 Word 檔供團隊討論<br>- 核定後取得 Flow 生圖、生影提示詞</span></div>
+
+      <!-- u2-a -->
+      <div class="sub-block" id="u2-a">
+        <div class="sec-sub-title">1.問：主題與故事主軸</div>
+        <div class="tip-card info"><strong>開新的 Gemini 對話</strong>，2-1～2-6 都在同一個對話完成，AI 才記得前面確認過的內容。提示詞最後已附上模擬宣導內容，直接複製送出即可；回到工作時，換成官網的實際宣導內容。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 問：GPS＋故事主軸＋AI 反問</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">**先不要生成任何圖片，也先不要寫腳本**
+我要製作一支【不動產防詐】宣導動畫短片，下方是本局官網的宣導內容。
+G 目標：讓【一般民眾】記住【租屋前先查謄本，確認出租人就是屋主】
+P 背景：發布在【官網防詐專區、臉書粉絲專頁】；觀眾不熟悉地政用語，常在手機上觀看
+S 成果：16:9 動畫短片，共 3 個分鏡、每格 8 秒（約 24 秒）；角色可以開口說話（口白），也可以有畫面外的旁白；正式文字之後在剪輯軟體加上
+請你：
+1. 用 3 句話說出這支影片最想讓民眾記住的重點
+2. 提出 3 個不同的故事主軸（例如：情境短劇、反轉劇情、問答解說），每個用 2 句話說明，並標示最推薦的一個
+3. 問我最多 3 個問題，每題附建議答案（例如：主角設定、視覺風格、哪幾格要有角色口白）
+我可以逐題回答，或只回覆「照建議」。完成後停下來，等我確認。
+
+【官網宣導內容（課堂模擬，依本局防詐專區整理）】
+租屋防詐小提醒：看屋簽約前，先確認「房東」就是屋主！
+1. 網路上租金特別便宜、照片很漂亮的房子，若房東說「人在外地不能帶看」，要特別小心。
+2. 不要在還沒看屋、還沒簽約前，就先匯訂金或押金。
+3. 簽約時請出租人出示身分證件，並和建物登記謄本上的所有權人資料比對；由他人代理出租時，要確認有屋主的授權書。
+4. 屋主保護自己的房子：可向地政事務所申請「地籍異動即時通」，房地產有移轉、設定抵押或補發權狀時，系統會主動通知；也可以申請「電子產權憑證」，降低紙本權狀被冒用的風險。
+5. 遇到可疑情況，撥打 165 反詐騙諮詢專線查證。
+桃園市政府地政局 關心您</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>3 句重點有沒有離開官網內容？有沒有自己加上電話、網址、罰則或統計數字？</li>
+            <li>故事主軸 24 秒講得完嗎？角色太多、場景太多，後面生圖和生成影片都會很辛苦。</li>
+            <li>最後有沒有停下來？還是直接寫出腳本？</li>
+          </ul>
+        </div>
+        <!-- ===== Memo：2-1 回覆建議（通用版） ===== -->
+        <div style="border:1px solid #f0dc9a;border-left:4px solid #e0b13a;background:#fffdf5;border-radius:8px;padding:12px 16px;margin:10px 0 20px;font-size:14.5px;line-height:1.75;color:#3a3a3a;box-shadow:0 1px 3px rgba(0,0,0,.05);">
+          <p style="margin:0 0 6px;font-weight:bold;font-size:15.5px;color:#8a6200;">📝 Memo｜回覆建議（通用版）</p>
+          <ul style="margin:0;padding-left:20px;">
+            <li style="margin-bottom:4px;"><b style="color:#1f3a5f;">為什麼用通用版</b>：每個人拿到的故事主軸、問題與題號都不同，不用逐題回答。直接貼下面這段：採用 AI 最推薦的主軸，同時把後面每一步都要遵守的條件一次講清楚。
+              <pre style="background:#2b2b2b;color:#e8e8e8;border-radius:6px;padding:7px 12px;white-space:pre-wrap;font-family:Consolas,'Microsoft JhengHei',monospace;font-size:13.5px;line-height:1.6;margin:5px 0 2px;">故事主軸採用你最推薦的那一個，問題都照建議答案。另外固定以下條件，和建議答案衝突時以這裡為準：
+- 視覺風格：溫暖明亮的 3D 動畫電影風格，人物為半寫實卡通造型
+- 長度：3 個分鏡、每格 8 秒；角色口白依情境需要，至少 1 格有主角口白，旁白補充重點
+- 宣導內容只用上方提供的內容，不新增電話、網址、罰則或數字
+- 角色都是虛構人物；詐騙者用表情與行為呈現，不醜化特定族群
+請用 3 句話確認你採用的故事主軸，先不要寫腳本、不要生成圖片，等我下一個指令。</pre></li>
+            <li style="margin-bottom:4px;"><b style="color:#1f3a5f;">想選其他主軸時</b>：把第一句改成「故事主軸採用第【2】個」，其他不變。</li>
+            <li style="margin-bottom:4px;"><b style="color:#b54708;">⚠️ AI 直接寫出腳本時</b>：不用重來，直接貼 2-2 的提示詞；先寫出來的腳本留著，2-4 拿來比較。</li>
+            <li><b style="color:#1f3a5f;">看確認的 3 句話</b>：主軸有沒有對應宣導重點？有沒有偷偷加上內容沒有的資訊？沒問題再進 2-2。</li>
+          </ul>
+        </div>
+        <!-- ===== /Memo END ===== -->
+      </div><!-- u2-a END -->
+
+      <!-- u2-b -->
+      <div class="sub-block" id="u2-b">
+        <div class="sec-sub-title">2.定：畫風、角色、場景、聲音</div>
+        <div class="tip-card note"><strong>為什麼先定這些？</strong>這一段就是影片的「設定集」，每一格分鏡、每一個生圖與生影提示詞都會引用它。設定越具體，3 格畫出來越像同一支影片。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 定：影片設定集（先不要寫分鏡）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依剛才確認的故事主軸，請先整理「影片設定集」，先不要寫分鏡、不要生成圖片。
+用表格輸出，並在最後把全部內容放在一個程式碼區塊：
+1. 影片資訊：長度、比例、對象、發布平台
+2. 視覺風格：畫風（【3D 動畫電影風格】）、色調、光線，各一句
+3. 角色（最多 3 位）：名字（英文或拼音，例如 Mei）、身分、年齡、外觀（髮型、服裝、配色）、個性、聲音設定（性別、年齡感、語氣，台灣口音的中文）
+4. 場景（最多 2 個）：地點、時間、陳設、光線
+5. 重要道具（最多 3 個）：例如手機、謄本、租屋合約；文件只呈現版面，不出現可辨識的文字與個資；身分證件只呈現背面或模糊的側面，不要畫出照片、姓名與證號欄位
+6. 旁白聲音設定：性別、年齡感、語氣（例如：溫和沉穩的女聲，台灣口音的中文）
+規則：
+- 角色是虛構人物，詐騙者以表情與行為呈現，不醜化特定族群
+- 只用官網提供的宣導內容，沒有的寫【待確認】
+完成後停下來，等我確認。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>外觀描述夠具體嗎（例如「米色針織外套」比「休閒服」好畫）？角色之間的服裝配色有明顯區別嗎？聲音設定有沒有寫「台灣口音」？</div>
+      </div><!-- u2-b END -->
+
+      <!-- u2-c -->
+      <div class="sub-block" id="u2-c">
+        <div class="sec-sub-title">3.定稿圖：角色與場景</div>
+        <div class="tip-card info"><strong>為什麼現在就畫？</strong>文字描述每個人想像的都不一樣，討論時放上定稿圖，大家看的是同一個角色、同一個場景。核定後，S2 直接用這些圖在 Flow 建立角色，分鏡圖就會照著畫。</div>
+        <table class="data-table">
+          <tr><th>定稿圖</th><th>內容</th><th>張數</th></tr>
+          <tr><td>主角設計圖</td><td>4 個角度＋4 種表情</td><td>1 張</td></tr>
+          <tr><td>次要角色設計圖</td><td>每位次要角色各 1 張：正面全身＋2 個表情（S2 建立 Flow 角色時，一張圖對一個角色）</td><td>每位 1 張（沒有就跳過）</td></tr>
+          <tr><td>場景設定圖</td><td>2～3 個取景角度合併 1 張</td><td>1 張</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：主角設計圖（接續設定集的對話）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">設定集確認。請依設定集中【主角】的外觀與視覺風格，生成「一張」角色設計資料圖（character design sheet），橫式 16:9 比例，純白色背景：
+- 上方並排同一角色的 4 個角度：正面、45 度側面、正側面、背面，全身、比例一致、外觀完全相同
+- 下方並排 4 種表情特寫：開心、疑惑、驚訝、安心
+- 每個角度與表情下方標註繁體中文小標籤
+- 半寫實卡通造型，五官圓潤自然，比例接近正常人，不使用誇張大頭 Q 版造型，精緻 3D 建模與柔和打光
+- 畫面中不要寫出比例數字，也不要出現機關標誌、品牌商標與標籤以外的文字</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：次要角色設計圖（每位一張）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請依設定集中的次要角色【假房東】，生成「一張」角色設計圖，橫式 16:9 比例，純白色背景：
+- 左側畫 1 個正面全身像，右側並排 2 個符合個性的表情特寫
+- 身高比例和主角設計圖一致；服裝配色不要和主角撞色
+- 下方標註繁體中文小標籤，只寫身分與表情（例如：假房東、熱情、心虛）
+- 畫風和主角設計圖相同；畫面中不要寫出比例數字，也不要出現標籤以外的文字
+有其他次要角色時，換掉【】中的角色名稱，再生成一張。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：場景設定圖</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請依設定集中的場景，生成「一張」場景設定圖（environment reference sheet），橫式 16:9 比例：
+- 依分鏡會用到的位置，挑 2～3 個取景角度並排（例如：咖啡店窗邊座位＋公寓門口）
+- 每個角度的陳設、色調、光線維持一致，下方標註繁體中文小標籤，只寫取景位置
+- 不出現人物、招牌文字、品牌商標與機關標誌；畫面中不要寫出比例數字
+- 畫風和角色設計圖相同</div>
+        </div>
+        <table class="data-table">
+          <tr><th>拿到圖片後</th><th>操作</th></tr>
+          <tr><td>不滿意</td><td>一次只改一個地方：「側面的髮型要和正面完全相同，其他不變」</td></tr>
+          <tr><td>下載</td><td>點圖片下載，檔名改為「定稿_主角」「定稿_假房東」「定稿_場景」，2-5 放進 Word 腳本</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 Gemini 生圖額度不夠時：</strong>同樣的提示詞貼到 Google Flow 的【圖片】生成，不扣點（設定集內容要一起貼上，Flow 看不到 Gemini 的對話）。也可以貼到 ChatGPT 生成，和 Gemini 比較角色一致性。</div>
+      </div><!-- u2-c END -->
+
+      <!-- u2-d -->
+      <div class="sub-block" id="u2-d">
+        <div class="sec-sub-title">4.骨：3 分鏡腳本</div>
+        <div class="tip-card note"><strong>每格 8 秒能說多少？</strong>台灣華語每秒約 4 字，8 秒約 30 字，口白加旁白要一起算。說話太滿，影片會講不完或被截斷；建議每格口白 1 句、旁白 1 句，合計 25 字內。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 骨：3 分鏡腳本（含口白、旁白、聲音）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">定稿圖確認。請依設定集寫出 3 分鏡腳本，每格 8 秒，先不要生成圖片：
+用表格輸出，欄位：
+分鏡｜時間｜畫面說明｜鏡頭運動｜主角口白（角色名：台詞）｜旁白｜重點字幕｜環境音／音效
+規則：
+- 依「開場情境 → 轉折重點 → 正確做法」安排 3 格，每格只有一個主要動作
+- 口白依情境需要才放：需要角色開口時，寫出是誰說、說什麼；不需要就寫「無」
+- 口白與旁白合計每格 25 字內（約 6 秒唸完），使用台灣口語
+- 有口白的畫面，說話的角色要看得到臉，鏡頭以近景、中景為主
+- 正式文字（機關名稱、標語）放在「重點字幕」欄，畫面中不出現文字
+- 只用官網提供的宣導內容，不自行補充電話、網址、罰則或數字
+完成後停下來，等我確認。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>每格口白＋旁白字數 ÷ 4，有沒有超過 6 秒？太長就請 AI「精簡第 2 格的旁白，其他不要改」。</li>
+            <li>口白是不是角色會說的話？旁白是不是在補充畫面沒說的重點？兩者不要重複。</li>
+            <li>「重點字幕」是不是官網上的正確說法？法規用語、機關名稱由同仁確認。</li>
+          </ul>
+        </div>
+      </div><!-- u2-d END -->
+
+      <!-- u2-e -->
+      <div class="sub-block" id="u2-e">
+        <div class="sec-sub-title">5.生：Word 腳本與團隊討論</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 生：整理成 Word 腳本檔</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">腳本確認。請把這段對話確認過的設定集與分鏡腳本，整理成一份完整的製作腳本文件：可以直接產生 Word 檔（.docx）就提供下載；不行就直接在回覆中用標題與表格排版（不要放在程式碼區塊），我會匯出至 Google 文件。內容依下列順序：
+1. 標題：【影片名稱】製作腳本｜約【24】秒｜版本【v1】
+2. 影片資訊表：長度、比例、對象、發布平台、視覺風格
+3. 設定集：角色（外觀、個性、聲音）、場景、道具、旁白聲音；每個角色與場景下方保留一行【插入定稿圖：定稿_主角】這類標示，我會自己插入圖片
+4. 分鏡表：分鏡｜時間｜畫面說明｜鏡頭運動｜主角口白｜旁白｜重點字幕｜環境音／音效
+5. 片尾字幕與署名【桃園市政府地政局 關心您】
+6. 最後一頁「討論紀錄」表格：日期｜意見｜修改處｜確認人（空白，供團隊填寫）
+- 有【待確認】的地方用紅字標示；繁體中文，標題使用 Word 標題樣式</div>
+        </div>
+        <div class="tip-card note"><strong>Gemini 回覆「無法直接產生 .docx 檔案」怎麼辦？</strong>這是正常情況，能不能直接產生檔案依模型與當下環境而定。<strong>不用重問，也不用複製貼上</strong>，直接用方法 A 匯出成 Google 文件，再下載成 Word 檔。</div>
+        <div class="content-h2">方法 A（建議）：匯出至 Google 文件，再下載 Word</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Gemini 回覆下方點【分享與匯出】（分享圖示）＞【匯出至 Google 文件】</td></tr>
+          <tr><td>2</td><td>點【開啟文件】，確認標題、表格完整、沒有跑版</td></tr>
+          <tr><td>3</td><td>游標放在【插入定稿圖】那一行 →【插入】＞【圖片】＞【從電腦上傳】→ 選 2-3 下載的定稿圖 → 刪除標示文字；拖曳圖片角落調整大小</td></tr>
+          <tr><td>4</td><td>左上角改文件名稱「租屋防詐_製作腳本_v1」</td></tr>
+          <tr><td>5</td><td>【檔案】＞【下載】＞【Microsoft Word (.docx)】，提供長官或科室討論；修改後存為 v2、v3</td></tr>
+        </table>
+        <div class="content-h2">方法 B：Gemini 有提供 .docx 下載時</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Word）</th></tr>
+          <tr><td>1</td><td>點檔案下載，用 Word 開啟，確認可以編輯、表格沒有跑版</td></tr>
+          <tr><td>2</td><td>游標放在【插入定稿圖】那一行 →【插入】＞【圖片】＞【此裝置】→ 選定稿圖 → 刪除標示文字</td></tr>
+          <tr><td>3</td><td>圖片太大時，選取圖片 →【圖片格式】＞ 大小設為寬度約 15 公分；另存檔名「租屋防詐_製作腳本_v1」</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 團隊討論看什麼：</strong>宣導重點對不對、法規用語是否正確、角色形象是否合適（例如詐騙者會不會讓人聯想到特定族群）、口白語氣是否符合機關形象。討論後的修改回到同一個 Gemini 對話，請 AI「依討論紀錄修改，其他不變」，再下載新版本。</div>
+      </div><!-- u2-e END -->
+
+      <!-- u2-f -->
+      <div class="sub-block" id="u2-f">
+        <div class="sec-sub-title">6.核定後：Flow 提示詞</div>
+        <div class="tip-card info"><strong>為什麼最後才產生提示詞？</strong>腳本還在改，提示詞就要跟著改。核定之後一次產生，S2 一格一格貼到 Flow 即可。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow 生圖、生影提示詞（腳本核定後）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">**協助整理提示詞，不要生成任何圖片**
+腳本已核定，請依最新版本產生 Google Flow 用的提示詞，全程繁體中文。
+
+最前面依設定集，為每個角色各輸出一個程式碼區塊（在 Flow 建立角色時直接貼上），格式：
+【角色名】
+角色資訊：身分、年齡、外觀（髮型、服裝、配色）、個性，寫成一段話；可疑角色只用表情與行為呈現，不醜化外貌
+挑聲音：性別（Female 或 Male）＋音高（high／mid／low pitch）＋2 個特質關鍵字（從 soft、bright、breezy、easy-going、smooth、friendly、firm、informative、gravelly、upbeat、warm、youthful 中選）
+對話範例：這個角色在腳本中最有代表性的一句台詞（120 字內，和腳本一字不差）
+自訂風格：只寫角色固定的語氣與說話方式（每格不同的情緒不要寫進來），最後固定加上「用台灣口音的中文（國語）說話，語速中等、咬字清楚，沒有兒化音與捲舌腔。Speak in natural Taiwanese Mandarin with a Taiwan accent: soft, relaxed intonation, no Beijing-style erhua.」
+沒有口白的角色，挑聲音、對話範例、自訂風格都寫「不設定聲音」
+
+接著用表格輸出各分鏡，欄位：分鏡編號｜畫面描述｜AI生圖Prompt｜鏡頭運動｜AI生影Prompt｜旁白｜主角口白
+
+再把各分鏡依序放在「同一個」程式碼區塊內（不要用表格），每個分鏡之間用一行「---」分隔，格式：
+【分鏡 N】
+生圖：（AI生圖Prompt）
+生影：（AI生影Prompt）
+
+注意：
+- AI生圖、生影 Prompt 只描述這一格的動作與場景，不用重複設定集的外觀描述；角色用「@角色名」代表
+- AI生圖 Prompt：開頭寫「3D 動畫電影風格，16:9」；有口白的格子，說話的角色臉部要清楚可見；結尾固定寫「畫面中不要出現任何文字、機關標誌、品牌商標與真實人物；手機螢幕、文件只呈現模糊的畫面；身分證件只呈現背面或模糊的側面，不要畫出照片、姓名與證號欄位」
+- AI生影 Prompt 依下列格式組成，不可省略：
+  - 開頭固定寫：「3D 動畫電影風格，完全沿用起始畫面的人物外觀與畫風，不要轉成真人實拍。」
+  - 中間寫：鏡頭運動＋這一格新增的動態＋環境音
+  - 有口白：「@角色名 用台灣口音的中文（國語）說：『口白』」
+  - 有旁白：「畫面外的旁白（設定集的旁白聲音）用台灣口音的中文（國語）說：『旁白』」；只有旁白時加上「畫面中的人物不說話，嘴巴保持閉合。」
+  - 沒有口白也沒有旁白：「無對白，只有環境音。」
+  - 結尾固定寫：「所有聲音只說中文（國語），不要說英文；不要字幕與背景音樂。」
+- 口白、旁白和核定版腳本一字不差
+- 人物為半寫實卡通造型，五官圓潤自然、表情生動，比例接近正常人比例，不使用誇張大頭 Q 版造型，具備精緻 3D 建模與動畫電影渲染質感
+- 光線明亮清晰、色調溫暖柔和；構圖自然、有故事性，如同從一部高品質 3D 動畫電影中擷取的畫面</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>每格生影提示詞的開頭、結尾固定句有沒有漏掉？口白、旁白是不是和 Word 腳本一字不差？把程式碼區塊整段複製到記事本存檔，S2 每一格先貼「生圖」那一行，再貼「生影」那一行。</div>
+      </div><!-- u2-f END -->
+
+      <!-- u2-g -->
+      <div class="sub-block" id="u2-g">
+        <div class="sec-sub-title">7.既有腳本優化與換風格</div>
+        <div class="tip-card note"><strong>工作情境：</strong>已經有腳本或初版影片，想讓節奏更好、或試試不同的呈現方式。做法和 2-1～2-6 相同，只是起點不同：<strong>先請 AI 診斷，再選風格改寫。</strong></div>
+        <table class="data-table">
+          <tr><th>呈現風格</th><th>適合的內容</th><th>製作重點</th></tr>
+          <tr><td>情境短劇</td><td>生活中會遇到的情境（結婚、租屋、買賣）</td><td>固定角色、2～3 個場景，角色口白推進劇情</td></tr>
+          <tr><td>動畫解說</td><td>法規概念、計算方式、申辦流程</td><td>紙卡、圖示、流程動畫；旁白說明，文字全部後製加上</td></tr>
+          <tr><td>虛擬講者解說</td><td>需要「有人說明」的法規重點</td><td>S4 數字人＋子母畫面；畫面放流程圖或重點卡</td></tr>
+          <tr><td>操作示範</td><td>書表填寫、系統操作</td><td>螢幕錄影＋放大欄位＋重點字幕＋旁白（S3、S5）</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 診斷既有腳本｜附件：2-1 腳本（有初版影片可一起上傳）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">**先不要生成任何圖片，也先不要改寫**
+附件是【剩餘財產差額分配登記】宣導影片的腳本【和初版影片】，對象是【一般民眾】。請先診斷：
+1. 用表格逐段列出：時間｜目前的問題（節奏、旁白長度、法規用語太硬、畫面難以生成）｜建議
+2. 旁白以台灣華語每秒約 4 字估算，標出唸不完的段落
+3. 提出 2 種不同的呈現風格（從：情境短劇、動畫解說、虛擬講者解說中選），各說明開場怎麼抓住注意力，以及哪些段落適合加入角色口白
+- 法規名稱、條號、登記名稱一律不可更動
+完成後停下來，等我確認。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 依選定風格改寫</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我選擇【情境短劇＋虛擬講者解說】風格，請改寫腳本：
+- 生活情境的段落改為角色口白演出；法規說明的段落改由虛擬講者說明，畫面放重點卡或流程圖
+- 分鏡表欄位：時間｜畫面說明｜主角口白（角色名：台詞）｜講者講稿或旁白｜重點字幕
+- 口白、講稿每句 20 字內，口語、親切，不改變法規原意
+- 法規名稱、條號、登記名稱與原腳本一致，不新增內容
+完成後停下來，等我確認；確認後依 2-2～2-5 的方式整理設定集、定稿圖與 Word 檔。</div>
+        </div>
+        <div class="tip-card warning">⚠️ 法規說明由承辦同仁確認：AI 改成口語時，容易把「得」寫成「一定要」、把「請求權」講成「可以拿到」，意思就不一樣了。</div>
+      </div><!-- u2-g END -->
+    </div><!-- u2 END -->
+
+
+    <!-- ======== U3 S2 Google Flow ======== -->
+    <div class="content-section" id="u3">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-4)">3</span>
+        S2 Google Flow：完成整支影片
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- Word 腳本已核定，手上有定稿圖與 Flow 提示詞。<br><strong class="blue">- 在 Google Flow 一個專案內完成：建立角色（定稿圖＋聲音）→ 逐格畫分鏡圖 → 影片連同口白、旁白一起生成 → 逐段下載，S5 再接成一支影片。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 用定稿圖建立 Flow 角色，並設定聲音<br>- 生成 3 張風格一致的分鏡圖<br>- 生成 3 段含口白、旁白的 8 秒影片<br>- 下載 3 段影片，依序命名為影片1～3</span></div>
+
+      <!-- u3-a -->
+      <div class="sub-block" id="u3-a">
+        <div class="sec-sub-title">1.Flow 開始前設定</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>開啟右欄【Google Flow】，用 Google 帳號登入</td></tr>
+          <tr><td>2</td><td>點【新專案】，專案名稱例如「租屋防詐宣導」；同一支影片的圖片、角色、影片都放在這個專案</td></tr>
+          <tr><td>3</td><td>輸入框旁的設定：切到【圖片】，比例選【16:9】，數量選 1～2</td></tr>
+          <tr><td>4</td><td>切到【影片】時，模型選【Veo 3.4 Lite】、長度【8 秒】、<strong>數量 1</strong></td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>Flow 功能</th><th>做什麼</th><th>本單元用在</th></tr>
+          <tr><td>圖片</td><td>文字生圖、參考圖改圖（不扣點）</td><td>分鏡圖</td></tr>
+          <tr><td>角色（Characters）</td><td>把 1～2 張角色圖和聲音存成可重複使用的角色，提示詞用 @角色名 叫出</td><td>角色外觀與聲音一致</td></tr>
+          <tr><td>Frames（影格）</td><td>指定起始畫面，讓「這張圖」動起來，畫風最穩</td><td>3 段分鏡影片</td></tr>
+          <tr><td>Ingredients（素材）</td><td>參考多張圖片或角色重新生成畫面；人物可能被重新畫過</td><td>起始畫面不理想時的替代做法</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ Flow 介面更新頻繁，按鈕名稱與位置以上課當天畫面為準。圖片不扣點，但每日仍有未公開的上限，不滿意時先修改提示詞，不要一直按重新生成。</div>
+      </div><!-- u3-a END -->
+
+      <!-- u3-b -->
+      <div class="sub-block" id="u3-b">
+        <div class="sec-sub-title">2.建立角色與聲音</div>
+        <div class="tip-card info"><strong>為什麼要建立角色？</strong>角色把「定稿圖＋聲音」綁在一起，每一格只要輸入 @角色名，外觀和聲音都會參考同一組設定，主角才不會每格長得不一樣、聲音也不會每格換人。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>左側點【Characters（角色）】＞ 新增角色</td></tr>
+          <tr><td>2</td><td>【上傳】S1 的「定稿_主角」設計圖（可再加一張正面半身圖，用下方提示詞在 Flow 生成）；畫面下方的【肖像】保持選取</td></tr>
+          <tr><td>3</td><td>點左上角【未命名的角色】旁的鉛筆圖示，輸入角色名稱，和 Word 腳本一致，用<strong>英文或拼音</strong>，例如 <code>Lin</code></td></tr>
+          <tr><td>3-1</td><td>【角色資訊（選填）】貼上 2-6 該角色的「角色資訊」；Flow 代理會參考它安排適合角色的表情與動作</td></tr>
+          <tr><td>4</td><td>【選取語音】：
+            <ul>
+              <li>左側清單依 2-6「挑聲音」的關鍵字（例如 Female、mid pitch、bright），找 2～3 個候選聲音</li>
+              <li>【對話範例】貼上 2-6 的對話範例；【自訂風格】貼上 2-6 的自訂風格</li>
+              <li>每個候選聲音都按【試聽】同一句，聽有沒有大陸腔、年齡感對不對 → 選定後按【新增至角色】</li>
+            </ul></td></tr>
+          <tr><td>5</td><td>次要角色重複步驟 1～4；2-6 寫「不設定聲音」的角色，跳過步驟 4</td></tr>
+          <tr><td>6</td><td>在輸入框輸入 <code>@</code>，確認清單中出現這些角色</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow：正面半身圖（角色第 2 張參考圖）｜附加：定稿_主角</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依附加的角色設計圖，生成同一位角色的正面半身像，16:9，純白色背景。
+臉部清楚、表情自然微笑，服裝、髮型、配色與設計圖完全相同，3D 動畫電影風格，不要出現任何文字。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow：自訂風格（2-6 沒有產生時使用，依 Word 腳本的聲音設定修改）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">語氣【自然生活化、親切】，用台灣口音的中文（國語）說話，語速中等、咬字清楚，沒有兒化音與捲舌腔。Speak in natural Taiwanese Mandarin with a Taiwan accent: soft, relaxed intonation, no Beijing-style erhua.</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>試聽的聲音是中文、台灣口音嗎？和角色年齡、個性相符嗎？不像就換一個預設聲音再試。<br><strong>情緒不放在聲音裡：</strong>聲音只決定「這個角色是誰」；每一格不同的情緒（例如從期待轉為警覺），寫在該格的生影提示詞。</div>
+      </div><!-- u3-b END -->
+
+      <!-- u3-c -->
+      <div class="sub-block" id="u3-c">
+        <div class="sec-sub-title">3.逐格生成分鏡圖</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Flow 切到【圖片】，比例 16:9</td></tr>
+          <tr><td>2</td><td>貼上 2-6 程式碼區塊中【分鏡 1】的「生圖」；確認 @角色名 有被選取（反白或變成標籤）</td></tr>
+          <tr><td>3</td><td>選不到角色時：點輸入框的【＋】加入定稿圖當參考圖，提示詞改成「主角依參考圖」</td></tr>
+          <tr><td>4</td><td>需要固定場景時，把「定稿_場景」也加入參考圖，提示詞加「場景依參考圖」</td></tr>
+          <tr><td>5</td><td>生成 → 挑一張 → 依序完成分鏡 2、3</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow：分鏡圖（2-6 提示詞沒有固定句時，用這段包起來）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">3D 動畫電影風格，16:9，光線明亮、色調溫暖。
+@【Mei】【貼上分鏡 1 的畫面說明，例如：坐在咖啡店窗邊用手機看租屋廣告，表情期待，桌上有一杯熱飲】
+角色外觀、服裝與角色設計完全一致；說話的角色臉部清楚可見；構圖自然、有故事性。
+畫面中不要出現任何文字、機關標誌、品牌商標與真實人物；手機螢幕、文件只呈現模糊的畫面；身分證件只呈現背面或模糊的側面，不要畫出照片、姓名與證號欄位。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ChatGPT：分鏡圖（比較用）｜附件：定稿_主角、定稿_場景</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成「分鏡【1】」的畫面，16:9 橫式，主角依附件的角色設計圖、場景依附件的場景設定圖：
+【貼上分鏡 1 的畫面說明】
+- 主角的臉、髮型、服裝、配色與設計圖完全相同
+- 3D 動畫電影風格，光線明亮、色調溫暖；說話的角色臉部清楚可見
+- 畫面中不要出現任何文字、機關標誌、品牌商標與真實人物；手機螢幕、文件只呈現模糊的畫面
+- 身分證件只呈現背面或模糊的側面，不要畫出照片、姓名與證號欄位
+- 一次只生成這一格</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>主角和定稿圖是同一個人嗎？手機、文件、招牌上有沒有亂碼文字？有就追問：「把手機螢幕改成模糊畫面，其他不要動」。ChatGPT 的圖下載後，在 Flow 的起始畫面用【上傳】放入。</div>
+      </div><!-- u3-c END -->
+
+      <!-- u3-d -->
+      <div class="sub-block" id="u3-d">
+        <div class="sec-sub-title">4.影片：口白與旁白一起生成</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Flow 切到【影片】＞【Frames（影格）】，模型【Veo 3.4 Lite】、8 秒、數量 1</td></tr>
+          <tr><td>2</td><td>【起始畫面】選分鏡 1 的圖；結束畫面留空</td></tr>
+          <tr><td>3</td><td>貼上 2-6 程式碼區塊中【分鏡 1】的「生影」；確認口白中的 @角色名 有被選取 → 生成（扣 10 點）</td></tr>
+          <tr><td>4</td><td><strong>先生成 1 格確認效果</strong>：聲音是中文嗎？口白有唸完嗎？滿意再生成分鏡 2、3</td></tr>
+          <tr><td>5</td><td>每段滿意後，點影片右上角【下載】存成 MP4，檔名依序改為「影片1」「影片2」「影片3」；三段影片在 S5 用 Canva 接成一支（6-3）</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow：生影提示詞格式（有口白＋旁白）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">3D 動畫電影風格，完全沿用起始畫面的人物外觀與畫風，不要轉成真人實拍。
+【鏡頭運動，例如：鏡頭緩慢推近主角】，【這一格新增的動態，例如：主角看著手機皺起眉頭】，背景有【咖啡店輕微人聲】。
+@【Mei】用台灣口音的中文（國語），【疑惑】的語氣說：「【這個房東怎麼一直催我先匯訂金？】」
+畫面外的旁白（溫和沉穩的女聲）用台灣口音的中文（國語）說：「【租屋前，先確認出租人是不是屋主。】」
+所有聲音只說中文（國語），不要說英文；不要字幕與背景音樂。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow：生影提示詞格式（沒有口白、只有旁白）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">3D 動畫電影風格，完全沿用起始畫面的人物外觀與畫風，不要轉成真人實拍。
+【鏡頭運動】，【這一格新增的動態】，背景有【環境音】。
+畫面中的人物不說話，嘴巴保持閉合。
+畫面外的旁白（溫和沉穩的女聲）用台灣口音的中文（國語）說：「【旁白】」
+所有聲音只說中文（國語），不要說英文；不要字幕與背景音樂。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>寫法</th><th>為什麼</th></tr>
+          <tr><td>台詞放在引號「」裡</td><td>AI 才知道哪些字要唸出來、一字不差</td></tr>
+          <tr><td>寫出誰說：@角色名／畫面外的旁白</td><td>分清楚是角色開口還是旁白，避免旁白變成角色在說話</td></tr>
+          <tr><td>只有旁白時寫「人物不說話，嘴巴保持閉合」</td><td>避免角色嘴巴跟著旁白動</td></tr>
+          <tr><td>語言寫兩次（台詞前、結尾）</td><td>Flow 的語音沒寫清楚時常預設英文</td></tr>
+          <tr><td>口白加旁白 25 字內</td><td>8 秒說不完會被截斷或語速變快</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 逐格檢查：</strong>人物有沒有變成真人？說的是中文、台灣口音嗎？口白和旁白有沒有唸錯、漏唸？嘴型對得上嗎？旁白是不是同一個聲音？<strong>聲音不理想不一定要重做</strong>：畫面滿意就留著，S3 可以把原聲靜音換上配音。</div>
+        <div class="tip-card info"><strong>💡 等待時間：</strong>影片生成需要幾分鐘，等待時先看 S3 的語音工具說明。</div>
+      </div><!-- u3-d END -->
+
+      <!-- u3-e -->
+      <div class="sub-block" id="u3-e">
+        <div class="sec-sub-title">5.常見問題與修改</div>
+        <div class="tip-card info"><strong>💡 每支影片的內容不同，但遇到的問題和改法大多相同。</strong>以下是實際製作時常見的狀況；改提示詞時，<strong>一次只改一個地方</strong>，才知道是哪個改動有效。</div>
+
+        <div class="content-h2">① 生圖：畫面沒有照提示詞出現</div>
+        <table class="data-table">
+          <tr><th>狀況</th><th>原因</th><th>改法</th></tr>
+          <tr><td>要求的元素沒出現（例如手機螢幕裡的視訊小視窗）</td><td>元素太小，或位置拍不到（手機螢幕通常朝向角色，不朝鏡頭）；又和結尾「手機螢幕只呈現模糊」的固定句互相衝突，AI 直接把它糊掉</td><td>改成鏡頭看得到的位置與形式，例如「畫面右上角的圓形視訊框，清楚呈現 @角色 的半身正面」；仍不出現就改成「左右分割畫面，@A 在左、@B 在右，中間一條白色細線」</td></tr>
+          <tr><td>指令互相打架，AI 只做其中一個</td><td>前面要「看得到某畫面」，後面又寫「螢幕、文件要模糊」</td><td>把要清楚呈現的東西寫成獨立的畫面元素（視訊框、分割畫面），不要放在螢幕或文件裡</td></tr>
+          <tr><td>動作描述太繞口，畫錯</td><td>例如「拿著卡片背面進行比對」，AI 很難理解</td><td>改成具體的擺放位置：「茶几上放著一份文件與一張反面朝上的卡片」</td></tr>
+          <tr><td>人物變成真人</td><td>沒寫畫風，或出現「電影感、實拍、真實」等字</td><td>開頭固定寫「3D 動畫電影風格」；生影時用 Frames，不用 Ingredients</td></tr>
+        </table>
+
+        <div class="content-h2">② 生圖改了，生影也要一起改</div>
+        <table class="data-table">
+          <tr><th>原則</th><th>說明</th></tr>
+          <tr><td><strong>分鏡圖＝影片的第 0 秒</strong></td><td>生影只寫「從這張圖之後發生的動作」。分鏡圖已經拿著文件，生影就不能再寫「拿起桌上的文件」，否則會出現手上有文件又去桌上拿的穿幫畫面</td></tr>
+          <tr><td><strong>描述要對得上</strong></td><td>生圖把「手機裡的小視窗」改成「右上角的圓形視訊框」，生影也要寫「右上角圓形視訊框中的 @角色」，AI 才找得到</td></tr>
+          <tr><td><strong>改生圖前先想好動作</strong></td><td>要讓角色在影片中「拿起」文件，分鏡圖就讓文件放在桌上；要讓角色「放下」手機，分鏡圖就讓她拿著手機</td></tr>
+        </table>
+
+        <div class="content-h2">③ 生影：聲音出問題</div>
+        <table class="data-table">
+          <tr><th>狀況</th><th>原因</th><th>改法</th></tr>
+          <tr><td>出現「<strong>無法生成音訊</strong>，請改用其他提示詞」</td><td>同一格塞了角色口白＋畫面外旁白兩個人聲；旁白沒有綁定任何聲音；台詞太長；或音效詞容易被誤判（例如「心臟咚一聲」）</td><td><strong>每格只留一個人說話</strong>：保留角色口白，旁白改到 S3 後製；台詞 20 字內；音效改成一般說法，例如「清脆提示音效」</td></tr>
+          <tr><td>說成英文、夾雜外語</td><td>語言要求只寫在最後一句，力道不夠</td><td>台詞前寫「用台灣口音的中文（國語）說」，結尾改成「<strong>嚴格要求</strong>：全程所有聲音只說台灣口音的中文（國語），絕對不要說任何英文或外語；畫面中完全不要出現任何文字與字幕，也不要有任何背景音樂。」仍冒英文時，把角色【自訂風格】最後的英文句拿掉，只留中文描述</td></tr>
+          <tr><td>專有名詞、某些字唸不清楚</td><td>地政用語在語音資料中少見；連讀時聲調被吞掉</td><td>見下方④：只在引號內的台詞換成同音字、加標點斷句</td></tr>
+          <tr><td>數字唸錯（例如 165 唸成「一百六十五」）</td><td>阿拉伯數字會被當成數值唸</td><td>電話、專線號碼寫成國字並用頓號隔開：「一、六、五」</td></tr>
+          <tr><td>每格的聲音不一樣</td><td>沒有掛載角色，或旁白沒有綁定聲音</td><td>說話的角色一定要掛載（見⑤）；旁白統一在 S3 後製</td></tr>
+        </table>
+
+        <div class="content-h2">④ 唸錯字：同音字的取捨</div>
+        <div class="tip-card note"><strong>取捨原則：語音優先，正式文字交給字幕。</strong>畫面不放字，引號裡的台詞只給 AI 唸，所以可以換成發音更準的同音字；動作描述照常用正確的字，AI 一樣看得懂情境。<strong>S5 上字幕時，一律打回腳本的正確用字。</strong></div>
+        <table class="data-table">
+          <tr><th>腳本正確用字（字幕）</th><th>給 AI 唸的寫法（範例）</th><th>說明</th></tr>
+          <tr><td>匯款</td><td>會款、慧款</td><td>同音字，避免「匯」被弱化成「回」</td></tr>
+          <tr><td>謄本</td><td>騰本</td><td>同音常用字，避免被唸成其他讀音</td></tr>
+          <tr><td>查證</td><td>查正</td><td>同音字，咬字較清楚</td></tr>
+          <tr><td>疑問</td><td>宜問；或改說「問題」</td><td>同音字；改成口語說法最自然</td></tr>
+          <tr><td>簽約</td><td>簽、約</td><td>加頓號拆開，讓每個字唸飽滿；同音字不好找時用這招</td></tr>
+          <tr><td>165</td><td>一、六、五</td><td>專線號碼逐字唸</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 讓語速放慢：</strong>台詞前加「放慢語速、咬字清楚地說」，台詞中多用逗號斷句，例如「確認是真屋主，再簽、約，有問題，就打一、六、五，查正！」。每個聲音的唸法不同，<strong>換字後一定要試聽</strong>；同音字只用在語音，不要寫進 Word 腳本與字幕。</div>
+
+        <div class="content-h2">⑤ 生影時要掛載哪些素材？</div>
+        <table class="data-table">
+          <tr><th>素材</th><th>作用</th><th>沒有掛會怎樣</th></tr>
+          <tr><td>分鏡圖（起始畫面）</td><td>鎖定這一格的構圖、場景與人物起始姿勢</td><td>影片重新隨機生成畫面，接不上分鏡圖</td></tr>
+          <tr><td>說話角色（@角色名）</td><td>套用角色綁定的聲音，轉頭時五官較一致</td><td>聲音變成隨機，容易出現大陸腔或英文</td></tr>
+        </table>
+        <div class="tip-card note"><strong>只掛「這格分鏡圖＋這格開口說話的角色」。</strong>畫面中出現但不說話的角色（例如視訊框裡的假房東）不用掛，避免兩個聲音混在一起。角色卡裡的「對話範例」只用來試聽，每格要說的台詞仍要寫在生影提示詞裡。</div>
+
+        <div class="content-h2">⑥ 其他狀況</div>
+        <table class="data-table">
+          <tr><th>狀況</th><th>改法</th></tr>
+          <tr><td>口音一直不理想，想換模型</td><td>用同一張分鏡圖、同一段提示詞，換 Omni 1.3 Flash 的 360p 生成一次比較（扣點較少）；比較口音、嘴型、畫風有沒有跑掉，再決定用哪個模型</td></tr>
+          <tr><td>口白試了幾次仍唸不好</td><td>畫面滿意就保留，S3 用語音工具重新配這一句；句子短時嘴型落差不明顯</td></tr>
+          <tr><td>越動越走樣</td><td>肢體動作簡單，生動感改用表情、背景和鏡頭推近</td></tr>
+          <tr><td>無法生成影片</td><td>尖峰時段或點數用完：先做圖片，改到非尖峰時段，或使用講師備用影片</td></tr>
+        </table>
+
+        <div class="content-h2">Flow 與 ChatGPT 生圖比較（課堂觀察）</div>
+        <table class="data-table">
+          <tr><th>觀察項目</th><th>看什麼</th></tr>
+          <tr><td>角色一致性</td><td>3 張分鏡圖的主角是不是同一個人？Flow 用 @角色、ChatGPT 用附件定稿圖，哪個比較穩？</td></tr>
+          <tr><td>指令遵守</td><td>「不要出現文字」「16:9」「3D 動畫風格」有沒有做到？</td></tr>
+          <tr><td>速度與額度</td><td>生成要等多久？今天還能畫幾張？</td></tr>
+          <tr><td>修改方便度</td><td>只改一個地方（例如表情）時，其他地方會不會跟著變？</td></tr>
+          <tr><td>後續銜接</td><td>Flow 的圖可直接當起始畫面；ChatGPT 的圖要下載再上傳</td></tr>
+        </table>
+      </div><!-- u3-e END -->
+    </div><!-- u3 END -->
+
+
+    <!-- ======== U4 S3 後製配音 ======== -->
+    <div class="content-section" id="u4">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-5)">4</span>
+        S3 配音與配樂：旁白、簡報、背景音樂
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- S2 的影片完成了，但有一格說成英文、旁白聲音每格不一樣；或是長篇的操作說明影片，需要一段完整的旁白。<br><strong class="blue">- 請 AI 把腳本整理成語音工具看得懂的格式，用台灣口音的聲音重新配音，再把影片原聲靜音、換上配音；簡報的講者備註也能用同樣的方法變成旁白影片；最後依分鏡情緒做一首背景音樂。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 判斷哪些聲音適合後製<br>- 會用提示詞請 AI 整理 Google AI Studio、MyEdit、雅婷的配音稿<br>- 把 S2 影片原聲靜音，換上後製配音並比較差異<br>- 把簡報講者備註變成旁白，匯出 MP4 簡報影片<br>- 依分鏡規劃配樂，用 Gemini 音樂生成 24 秒純音樂</span></div>
+
+      <!-- u4-a -->
+      <div class="sub-block" id="u4-a">
+        <div class="sec-sub-title">1.什麼時候要後製配音</div>
+        <table class="data-table">
+          <tr><th>情況</th><th>建議</th></tr>
+          <tr><td>旁白聲音每格不一樣、口音不道地</td><td><strong>旁白後製</strong>：不用對嘴，整支影片用同一個聲音，最適合後製</td></tr>
+          <tr><td>口白說成英文或唸錯</td><td>先重新生成那一格；點數不夠時後製配音，嘴型會有些許落差，句子短時較不明顯</td></tr>
+          <tr><td>長篇說明影片（例如 3 分鐘的操作說明）</td><td>畫面用螢幕錄影或圖片，旁白全部後製</td></tr>
+          <tr><td>簡報要變成自動播放的影片</td><td>講者備註整理成旁白，每頁一個音檔（4-6）</td></tr>
+        </table>
+        <div class="tip-card note"><strong>口白後製一定會對不上嘴嗎？</strong>畫面中的角色已經依原本的聲音動了嘴，換上新配音後，長度與節奏不同就會有落差。要徹底解決，就是 1-2 說明的做法③：先做語音，再讓角色對嘴。</div>
+      </div><!-- u4-a END -->
+
+      <!-- u4-b -->
+      <div class="sub-block" id="u4-b">
+        <div class="sec-sub-title">2.語音工具怎麼選</div>
+        <table class="data-table">
+          <tr><th>工具</th><th>特色</th><th>適合</th></tr>
+          <tr><td>Google AI Studio（Gemini TTS）</td><td>一次生成可分段設定不同講者與語氣，可插入嘆氣、笑聲等聲音標籤，免費</td><td><strong>旁白＋多個角色口白</strong>、語氣要有起伏</td></tr>
+          <tr><td>MyEdit</td><td>多種中文聲音，含台灣腔；點數制，一次一種聲音</td><td>要道地台灣腔、單一聲音的旁白</td></tr>
+          <tr><td>雅婷文字轉語音</td><td>免費、操作最簡單，台灣口音道地</td><td>先試聽效果、單一聲音的旁白</td></tr>
+          <tr><td>TTSMaker（備用）</td><td>免註冊、每週 20,000 字免費，可商用，中文聲音多；開發來源未公開</td><td>前三個額度用完時，為公開宣導稿做單一聲音旁白</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 一句一檔，還是整段一檔？</strong>整段一次生成比較快、語氣連貫，剪輯時再依停頓切割（6-4）；有多個角色時用 Google AI Studio 一次生成；簡報旁白則每頁一個音檔。</div>
+      </div><!-- u4-b END -->
+
+      <!-- u4-c -->
+      <div class="sub-block" id="u4-c">
+        <div class="sec-sub-title">3.Google AI Studio：旁白＋口白</div>
+        <table class="data-table">
+          <tr><th>介面元件</th><th>作用</th><th>填什麼</th></tr>
+          <tr><td>Speaker</td><td>誰來講（選哪個聲音）</td><td>Speaker 1 旁白／Speaker 2 主角；聲音在右側「Speaker settings」挑選</td></tr>
+          <tr><td>Style</td><td>這一段的情緒、語速</td><td>點開後在最上方輸入框貼英文描述；也可直接點選預設語氣</td></tr>
+          <tr><td>文字框</td><td>真正要唸的台詞</td><td>只放中文台詞，不放語氣說明</td></tr>
+          <tr><td>+ Expression</td><td>插入嘆氣、笑聲、吸氣等聲音</td><td>點選標籤，或在文字框輸入「&lt;」叫出清單</td></tr>
+          <tr><td>+ Add speech block</td><td>新增下一段</td><td>一段台詞一個語音塊，依序往下加</td></tr>
+        </table>
+        <div class="content-h2">遇到看不懂的新畫面：截圖問 AI</div>
+        <div class="tip-card info"><strong>💡 工具介面常常改版。</strong>第一次打開、或畫面和講義不一樣時，不用猜：按【Win＋Shift＋S】截取整個畫面，貼到 Gemini，說清楚「我要做什麼」，請它告訴你點哪裡、參數怎麼設。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 截圖問操作｜附件：工具畫面截圖</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附圖是【Google AI Studio 文字轉語音】的畫面，我要【為 3 分鏡腳本製作配音，有旁白與主角兩個講者】。請告訴我：
+1. 我應該點哪一個項目開始？為什麼不選其他項目
+2. 畫面上的【右側 Temperature】是什麼？這次建議設定多少
+3. 用步驟列出接下來的操作，按鈕名稱照畫面上的文字寫
+只根據畫面上看得到的內容回答；看不清楚或不確定的地方，直接說不確定，不要猜。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>畫面項目</th><th>用途</th><th>本課程</th></tr>
+          <tr><td><strong>Create new dialog</strong></td><td>建立對話（多講者劇本），可新增多個語音塊，分別指定講者與語氣</td><td>✅ 旁白＋主角配音用這個</td></tr>
+          <tr><td>Create new voice</td><td>設計單一新聲音</td><td>不用</td></tr>
+          <tr><td>The Everyday Assistant 等範例卡片</td><td>系統預設的英文範例，點進去要再刪除範例內容</td><td>不用</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>Temperature（溫度）</th><th>效果</th><th>什麼時候用</th></tr>
+          <tr><td>較低（約 0.7～0.8）</td><td>咬字工整、語調平穩，比較不會亂加喘氣聲或跑出怪腔調</td><td>口音跑掉、專有名詞唸不清楚時往下調</td></tr>
+          <tr><td><strong>預設 1</strong></td><td>保留自然的情緒起伏</td><td><strong>先用預設試聽一次</strong></td></tr>
+          <tr><td>較高（1.2 以上）</td><td>語氣變化大，但容易忽快忽慢、腔調飄移</td><td>宣導配音不建議</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>AI 說的按鈕名稱，畫面上真的有嗎？AI 是看截圖回答的，有時會說錯位置或名稱；照著做不對時，追問：「畫面上沒有【○○】，請重新看截圖」。截圖前先確認畫面上沒有個資或機關內部資料。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：整理成 AI Studio 語音塊（接續 S1 對話，或上傳 Word 腳本）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我要用 Google AI Studio 的 Gemini TTS，為已核定的 3 分鏡腳本重新配音，聲音要像台灣人說話。
+介面中每個「語音塊」可分別設定：Speaker（講者）、Style（英文語氣描述）、文字框（只放要唸的台詞，可插入聲音標籤）。
+# 講者設定（依腳本的聲音設定）
+- Speaker 1：旁白【溫和沉穩的女聲】
+- Speaker 2：主角【Mei，30 歲左右女性，明亮自然】
+# 整理規則
+1. 依分鏡順序，把旁白與主角口白拆成語音塊，連成完整故事線
+2. Style：用 1～2 句英文，開頭固定寫：
+   「Speak in natural Taiwanese Mandarin with a Taiwan accent: soft, relaxed intonation, no Beijing-style erhua, no heavy retroflex sounds.」
+   後面寫這一塊的情緒與語速；各塊情緒要有明顯轉折
+3. 文字框：只放繁體中文台詞，使用台灣口語語氣詞（欸、啦、喔），不放語氣說明或方括號
+4. 需要時才插入聲音標籤，例如 &lt;sigh&gt;、&lt;gasp&gt;、&lt;chuckle&gt;，整支影片 2～3 個就好
+5. 每格的口白＋旁白要能在 8 秒內唸完，太長請精簡，不要靠加快語速
+6. 台詞與腳本一字不差；容易唸錯的多音字或專有名詞，在最後另外列出
+# 輸出格式
+先用一句話說明共幾個語音塊，再依序輸出：
+### 語音塊 N｜分鏡 X｜Speaker 1 旁白（或 Speaker 2 主角）
+- Style：放在一個程式碼區塊
+- 文字：放在另一個程式碼區塊</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>開啟右欄【Google AI Studio（旁白）】，在右側 Speaker settings 替 Speaker 1、Speaker 2 選好聲音（先各試聽一句，選語調柔和、不捲舌的）</td></tr>
+          <tr><td>2</td><td>第一個語音塊：選 Speaker → 點 Style 貼上 → 文字框貼台詞</td></tr>
+          <tr><td>3</td><td>點【+ Add speech block】，依序貼完所有語音塊 → 執行 → 試聽 → 下載音檔</td></tr>
+        </table>
+        <div class="tip-card info"><strong>旁白和主角要分兩次生成嗎？不用。</strong>同一次生成裡用多個語音塊切開，每一塊各自選講者和語氣，按一次執行就串成一整段音檔，S5 再依停頓切開對位。</div>
+        <table class="data-table">
+          <tr><th>試聽狀況</th><th>改善做法</th></tr>
+          <tr><td>口音偏大陸腔、有兒化音</td><td>確認 Style 開頭的台灣口音句有貼上；仍不明顯就換一個聲音</td></tr>
+          <tr><td>多音字、專有名詞唸錯</td><td>改成同音字（只用在語音，字幕仍用正確字），或換個說法</td></tr>
+          <tr><td>旁白和主角聲音太像</td><td>兩個 Speaker 選音高差距大的聲音（一個低沉、一個明亮）</td></tr>
+          <tr><td>某格太長，對不上畫面</td><td>精簡台詞，不要靠加快語速；只重新生成那一塊</td></tr>
+        </table>
+      </div><!-- u4-c END -->
+
+      <!-- u4-d -->
+      <div class="sub-block" id="u4-d">
+        <div class="sec-sub-title">4.MyEdit、雅婷、TTSMaker 寫法</div>
+        <div class="tip-card note"><strong>和 Google AI Studio 有什麼不同？</strong>MyEdit、雅婷、TTSMaker 一次只能選一種聲音，也不能分段設定情緒，所以要先把稿子整理成「純文字＋停頓」。有多個角色時，每個角色各生成一次，或只用來做旁白。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：整理成 MyEdit、雅婷、TTSMaker 用的純文字稿</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我要改用 MyEdit（或雅婷文字轉語音、TTSMaker）配音，這類工具一次只能選一種聲音，不支援情緒標籤，點數有限，要一次生成完畢。
+請把已核定腳本中的【旁白】（有角色口白時，另外分開一份【Mei 的口白】）整理成可以直接貼上的純文字稿：
+- 去除分鏡編號、時間、角色名稱與任何標籤
+- 依分鏡分段，段落之間加上「……」，讓語音在段落交界自然停頓，剪輯時容易從波形看出切點
+- 句子之間用全形標點；使用台灣用語與自然口語，台詞與腳本一字不差
+- 最後統計各份的總字數，並依每秒約 4 字估算長度
+每一份各放在一個程式碼區塊。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>工具</th><th>操作重點</th></tr>
+          <tr><td>MyEdit</td><td>【文字轉語音】→ 語言選中文（台灣）→ 挑聲音與風格 → 貼上全段 → 生成 → 下載；點數有限，先用一小段試聽再生成全段</td></tr>
+          <tr><td>雅婷文字轉語音</td><td>貼上旁白稿 → 選聲音 → 調整語速 → 試聽 → 下載；段落間的「……」會形成停頓</td></tr>
+          <tr><td>TTSMaker（備用）</td><td>貼上旁白稿 → 語言選中文 → 挑聲音 → 先用試聽模式聽前 50 字 → 滿意再整段轉換 → 下載 MP3；可調語速、音量、音高與段落停頓</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ TTSMaker 為什麼只當備用？</strong><br>- <strong>已確認：</strong>功能可用，免註冊，每週 20,000 字免費，官網註明可商用、不必標註來源。<br>- <strong>待確認：</strong>官網沒有公開營運公司、國家與地址，也查不到隱私權政策，開發來源無法確認。<br>- <strong>使用原則：</strong>只貼<strong>已在官網公開</strong>的宣導稿；未公開資料、含個資或內部文件，一律改用 Google AI Studio、MyEdit 或雅婷。回機關使用前，依單位資安規定確認。</div>
+        <div class="tip-card note"><strong>長篇旁白練習：</strong>用 4-1 撥用計畫書腳本（約 3 分鐘），把提示詞的【旁白】換成「配音旁白」，練習整段生成，S5 再切割對位。</div>
+      </div><!-- u4-d END -->
+
+      <!-- u4-e -->
+      <div class="sub-block" id="u4-e">
+        <div class="sec-sub-title">5.原聲靜音，換上配音</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Canva 影片）</th></tr>
+          <tr><td>1</td><td>Canva【建立設計】＞【影片】（16:9）→ 左側【上傳】放入 S2 的影片1～3 與配音檔</td></tr>
+          <tr><td>2</td><td>影片1～3 依序拖到時間軸，選取影片 → 上方工具列【音量】拉到 0（<strong>原聲靜音</strong>）</td></tr>
+          <tr><td>3</td><td>配音檔拖到影片下方的音訊軌，起點對齊影片開頭</td></tr>
+          <tr><td>4</td><td>依停頓切開配音，對齊每一格畫面（詳細操作見 6-4）</td></tr>
+          <tr><td>5</td><td>【分享】＞【下載】＞ MP4，檔名「租屋防詐_後製配音版」</td></tr>
+        </table>
+        <div class="content-h2">兩個版本比較</div>
+        <table class="data-table">
+          <tr><th>比較</th><th>S2 原聲版（影片和聲音一起生成）</th><th>S3 後製配音版</th></tr>
+          <tr><td>口音</td><td>可能不穩，偶爾變英文</td><td>台灣口音，可挑聲音</td></tr>
+          <tr><td>旁白聲音</td><td>每格可能不同</td><td>整支一致</td></tr>
+          <tr><td>口白嘴型</td><td>自然對上</td><td>可能有落差</td></tr>
+          <tr><td>環境音</td><td>有</td><td>靜音後沒有，可保留原聲 10～20% 或另加音效</td></tr>
+          <tr><td>適合</td><td>口白多、對嘴重要的情境短劇</td><td>旁白為主的說明、宣導影片</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 只換旁白、保留口白：</strong>如果口白滿意、只有旁白要換，原聲不要全部靜音：只在「沒有口白」的片段用【分割】切開後把音量調到 0，有口白的片段保留原聲。</div>
+      </div><!-- u4-e END -->
+
+      <!-- u4-f -->
+      <div class="sub-block" id="u4-f">
+        <div class="sec-sub-title">6.簡報備忘稿變旁白影片</div>
+        <div class="tip-card info"><strong>工作情境：</strong>第 4 階的簡報每頁都有講者備註。把備註變成旁白，簡報就能做成自動播放的說明影片，放在官網或會議前寄給長官預覽。練習檔：<strong>4-3-複審簡報_含講者備註.pptx</strong>。</div>
+        <div class="flow-steps">
+          <div class="flow-step"><span>1</span><b>整理旁白</b>Gemini 依講者備註<br>每頁一段</div>
+          <div class="flow-step"><span>2</span><b>生成語音</b>雅婷／AI Studio<br>每頁一個音檔</div>
+          <div class="flow-step"><span>3</span><b>插入音訊</b>PowerPoint<br>每頁自動播放、自動換頁</div>
+          <div class="flow-step"><span>4</span><b>匯出影片</b>PowerPoint<br>建立視訊 MP4</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：講者備註 → 逐頁旁白稿｜附件：4-3 簡報</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件簡報每頁都有講者備註。請依講者備註整理成逐頁旁白稿：
+- 每頁一段，標示【第 N 頁】，段落之間空一行
+- 只用講者備註與投影片上的內容，不新增數字與說法，不加誇大形容詞
+- 口語化、句子短；每頁約 20～30 秒（台灣華語每秒約 4 字，約 80～120 字）
+- 數字改成好唸的說法（例如「33.33%」唸作「百分之三十三點三三」），另外列出改過的地方
+用表格輸出：頁次｜旁白｜字數｜預估秒數；再把每頁旁白依序放在一個程式碼區塊，一頁一段。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（PowerPoint）</th></tr>
+          <tr><td>1</td><td>每頁旁白各生成一個音檔，檔名用頁次：01.mp3、02.mp3…</td></tr>
+          <tr><td>2</td><td>選第 1 頁 →【插入】＞【音訊】＞【我電腦上的音訊】→ 選 01.mp3，喇叭圖示拖到頁面角落</td></tr>
+          <tr><td>3</td><td>點喇叭 →【播放】索引標籤：【開始】選【自動】，勾選【放映時隱藏】</td></tr>
+          <tr><td>4</td><td>【轉場】索引標籤 ＞【預存時間】：取消【滑鼠按下時】，勾選【之後】，秒數設為音檔長度＋1 秒</td></tr>
+          <tr><td>5</td><td>每一頁重複步驟 2～4；按【F5】從頭播放檢查</td></tr>
+          <tr><td>6</td><td>【檔案】＞【匯出】＞【建立視訊】→ 品質選【Full HD (1080p)】→【使用錄製的時間和旁白】→【建立視訊】，存成 MP4</td></tr>
+        </table>
+        <div class="tip-card note"><strong>其他做法：</strong>想用自己的聲音，【投影片放映】＞【錄製】直接邊講邊錄；想加虛擬講者或字幕，把匯出的 MP4 放進 Canva 影片設計，依 6-5、6-6 加上。</div>
+      </div><!-- u4-f END -->
+
+      <!-- u4-g -->
+      <div class="sub-block" id="u4-g">
+        <div class="sec-sub-title">7.背景音樂：工具與授權</div>
+        <div class="tip-card info"><strong>為什麼要自己做配樂？</strong>Flow 生影提示詞寫了「不要背景音樂」，避免音樂蓋過口白、每格音樂又不一樣。整支影片接好後，再用<strong>同一首</strong>配樂從頭鋪到尾，節奏才會連貫。</div>
+        <table class="data-table">
+          <tr><th>工具</th><th>開發公司</th><th>免費額度</th><th>授權與限制</th><th>本課程</th></tr>
+          <tr><td><strong>Gemini 音樂（Lyria 3）</strong></td><td>Google（美國）</td><td>免費，每首最長 30 秒；付費方案可生成更長的曲子</td><td>- 內嵌 SynthID 浮水印（聽不到，用來識別 AI 生成）<br>- 有人聲的歌曲目前不支援中文，本課程只做純音樂<br>- 對外發布的授權條款：待確認</td><td>✅ 主要練習：24 秒純音樂</td></tr>
+          <tr><td><strong>Suno</strong></td><td>Suno（美國）</td><td>每天 50 點（約 10 首），隔天重置、不累積</td><td>- 免費版只限個人、非商業使用，歌曲所有權屬 Suno<br>- 免費帳號下載次數有限制<br>- 付費 Pro 方案才有商用授權，升級前做的歌不會補授權</td><td>比較寫法，不對外發布</td></tr>
+          <tr><td><strong>Canva 內建音樂</strong></td><td>Canva（澳洲）</td><td>沒有皇冠圖示的曲目免費使用</td><td>依 Canva 內容授權；付費曲目加入後，免費帳號下載會有浮水印</td><td>✅ 正式發布首選（6-7）</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 宣導影片要對外發布，配樂授權最重要：</strong><br>- Suno 免費版的歌曲<strong>不能</strong>用在對外發布的影片。<br>- Gemini 音樂的對外使用條款尚未確認，正式發布前依機關規定確認，或改用 Canva 內建的免費音樂。<br>- 不要請 AI 模仿特定歌手或歌曲。</div>
+        <div class="content-h2">配樂結構規劃（接續 S1 對話）</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：依分鏡規劃配樂</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">**只整理文字，不要生成音樂或圖片**
+依已核定的 3 分鏡腳本（共 24 秒，每格 8 秒），規劃這支宣導影片的背景音樂：
+1. 用表格輸出「配樂結構規劃」：時間｜分鏡｜畫面情緒｜配器｜節奏與強弱
+2. 純音樂、不要人聲；音量要低於旁白與口白，旋律簡單、不搶戲
+3. 整體氣氛：溫暖、可信賴；轉折處帶一點提醒的緊張感，但不要恐怖或誇張
+4. 結尾 2 秒漸弱收尾，方便接片尾字卡
+完成後停下來，等我確認。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>每一段的情緒有沒有對上分鏡（開場情境 → 轉折重點 → 正確做法）？配器會不會太熱鬧？宣導影片的配樂是「襯底」，聽得到旁白比好聽更重要。</div>
+      </div><!-- u4-g END -->
+
+      <!-- u4-h -->
+      <div class="sub-block" id="u4-h">
+        <div class="sec-sub-title">8.背景音樂：Gemini 與 Suno 提示詞</div>
+        <div class="tip-card note"><strong>兩個平台的寫法不同：</strong>Suno 用結構標籤（例如 [Intro]）搭配「風格」「排除風格」兩個欄位；Gemini 音樂沒有標籤，要用「時間軸分段描述」，把每一段的樂器、情緒、強弱用英文寫清楚。同一份配樂規劃，要拆成兩種寫法。</div>
+        <div class="content-h2">① Gemini 音樂（Lyria 3）</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：改寫成 Gemini 音樂提示詞</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請把剛才的配樂結構規劃，改寫成 Gemini 音樂（Lyria 3）用的英文提示詞：
+- 開頭註明 instrumental only, no vocals
+- 用英文自然語言、時間軸分段描述（例如 0:00 to 0:08），每段寫出樂器、情緒與強弱變化
+- 不要使用 [Verse]、[Chorus] 這類結構標籤
+- 總長 24 秒，結尾 2 秒漸弱，最後完全安靜
+- 不要提到任何歌手、樂團或歌曲名稱
+只輸出提示詞，放在一個程式碼區塊。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 範例：租屋防詐 24 秒配樂（可直接貼到 Gemini 音樂）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">Create a 24-second instrumental background track for a public service video. Instrumental only, no vocals. Warm, trustworthy and calm, with soft piano and light acoustic guitar. Keep the volume gentle so a narrator can be heard clearly.
+
+- 0:00 to 0:08 (Scene 1): Light, curious piano melody with soft guitar plucks, relaxed everyday mood.
+- 0:08 to 0:16 (Scene 2): Add soft low strings and a subtle ticking pulse to create mild tension and a sense of caution. Not scary, not dramatic.
+- 0:16 to 0:24 (Scene 3): Return to a warm, reassuring major-key melody with gentle strings, giving a feeling of safety and relief. Fade out smoothly over the last 2 seconds and end in complete silence at 24 seconds.</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Gemini）</th></tr>
+          <tr><td>1</td><td>開新的 Gemini 對話 → 輸入框的【工具】選【音樂】（以畫面名稱為準）</td></tr>
+          <tr><td>2</td><td>貼上英文提示詞 → 送出，約數十秒生成一段約 30 秒的音樂</td></tr>
+          <tr><td>3</td><td>試聽：有沒有人聲？轉折有沒有對上 8 秒、16 秒？不滿意就追問「第二段的緊張感再淡一點，其他不變」</td></tr>
+          <tr><td>4</td><td>下載 MP3，檔名「配樂_Gemini」；S5 放到時間軸最下方，超過 24 秒的部分裁掉並淡出</td></tr>
+        </table>
+        <div class="content-h2">② Suno（比較寫法）</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：改寫成 Suno 自訂模式</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請把剛才的配樂結構規劃，改寫成 Suno 自訂模式（Custom）的內容，分成三個程式碼區塊：
+1. Style of Music：一段英文風格關鍵字（樂器、情緒、速度），不要提到任何歌手或樂團
+2. Exclude Styles：要排除的元素（例如 vocals、heavy drums、EDM）
+3. Lyrics：只放結構標籤，依時間對應分鏡，例如 [Intro] [Build] [Resolve] [Outro]，最前面加上 [Instrumental]，不要寫歌詞
+- 結尾要漸弱收尾，方便對齊片尾字卡</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Suno）</th></tr>
+          <tr><td>1</td><td>登入 suno.com →【Create】→ 切到【Custom】（自訂）</td></tr>
+          <tr><td>2</td><td>開啟【Instrumental】（純音樂）→ 依序貼上 Style of Music、Exclude Styles、Lyrics</td></tr>
+          <tr><td>3</td><td>按【Create】，一次會產生 2 首，試聽比較</td></tr>
+          <tr><td>4</td><td>Suno 產生的曲子通常超過 24 秒，剪輯時只取前段並淡出</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 課堂比較：</strong>同一份配樂規劃，Gemini 音樂和 Suno 各做一首，比較「有沒有對上分鏡轉折」「會不會搶旁白」。正式發布仍依 4-7 的授權原則選曲。</div>
+      </div><!-- u4-h END -->
+
+    </div><!-- u4 END -->
+
+
+    <!-- ======== U5 S4 數字人 ======== -->
+    <div class="content-section" id="u5">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-1)">5</span>
+        S4 數字人：虛擬講者解說
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 影片做好了，想在片頭或法規說明的段落，加一位「講者」為民眾解說重點，例如剩餘財產差額分配登記的法規段落。<br><strong class="blue">- 用 Google Flow 讓虛擬講者角色開口（畫風和影片一致），或用 HeyGen 的平台數字人說較長的講稿；完成後在 S5 用 Canva 子母畫面放進影片。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 判斷虛擬講者要放在影片的哪個位置<br>- 生成講者圖，整理講稿<br>- 用 Flow 完成一段講者說話影片<br>- 用 ChatGPT 生成去背講者圖、改寫講者旁白，交給 HeyGen 生成數字人影片</span></div>
+
+      <!-- u5-a -->
+      <div class="sub-block" id="u5-a">
+        <div class="sec-sub-title">1.呈現方式與工具選擇</div>
+        <table class="data-table">
+          <tr><th>呈現方式</th><th>畫面</th><th>適合</th><th>S5 做法</th></tr>
+          <tr><td>講者整段</td><td>講者占滿畫面</td><td>片頭開場、片尾總結</td><td>直接接在影片前後</td></tr>
+          <tr><td>子母畫面</td><td>主畫面放影片或重點卡，講者在角落小視窗或圓形框</td><td>法規說明、流程解說</td><td>放在上方軌道，縮小放角落（6-5）</td></tr>
+        </table>
+        <div class="tip-card note"><strong>為什麼不做去背？</strong>AI 影片輸出的 MP4 沒有透明背景，要去背得用影片背景移除功能；Canva 的影片背景移除是付費功能。本課程用免費版，講者一律帶著單色背景，以子母畫面呈現。</div>
+        <table class="data-table">
+          <tr><th>工具</th><th>做法</th><th>免費額度</th><th>優點</th><th>限制</th></tr>
+          <tr><td><strong>Google Flow 虛擬講者</strong>（本課程操作）</td><td>建立講者角色（講者圖＋聲音），提示詞寫入講稿</td><td>每段 8 秒扣 10 點</td><td>畫風和影片一致，影片沒有浮水印</td><td>每段約一句（20 字內）；中文偶爾不穩</td></tr>
+          <tr><td><strong>HeyGen 數字人</strong></td><td>ChatGPT 生成講者圖並改寫旁白，上傳到 HeyGen 生成</td><td>每月最多 3 支（依地區 1～3 支）、每支 1 分鐘內</td><td>一段可以講到 1 分鐘，嘴型自動對上講稿</td><td>免費版 720p、有浮水印；每月額度少，生成前要先確認講稿</td></tr>
+        </table>
+        <div class="tip-card note"><strong>只用虛構講者，不做本人分身：</strong>Flow 的 Avatars（虛擬分身）、HeyGen 的數位分身（Digital Twin），都是用本人臉孔與聲音做出「自己」的分身。公務宣導請用 Flow 的 <strong>Characters</strong>，或上傳 AI 生成的<strong>虛構</strong>講者圖到 HeyGen；不上傳同仁或民眾的照片。</div>
+      </div><!-- u5-a END -->
+
+      <!-- u5-b -->
+      <div class="sub-block" id="u5-b">
+        <div class="sec-sub-title">2.準備：講者圖與講稿</div>
+        <div class="tip-card info"><strong>為什麼用單色背景？</strong>講者會以子母畫面放在角落，背景越乾淨，小視窗看起來越整齊，也不會和主畫面搶焦點。HeyGen 的講者圖另外用 ChatGPT 生成去背版本（5-4）。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow：虛擬講者圖（單色背景，不扣點）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">生成一張虛擬講者畫面，16:9。
+人物：【親切的地政事務所服務人員，30 多歲女性，短髮，白襯衫加深藍色背心，掛識別證（證件上不要有文字）】
+畫風：3D 動畫電影風格，半寫實卡通造型，五官圓潤自然，比例接近正常人
+構圖：半身、正面看鏡頭、人物置中，頭頂與畫面上緣保留空間，雙手自然放在胸前，嘴巴輕閉
+背景：乾淨的淺灰藍色單色背景，沒有陰影、漸層、地面與任何物件
+光線：正面柔光，人物邊緣清楚
+畫面中不要出現任何文字與機關標誌</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：Flow 講者講稿｜附件：2-1 腳本（或接續 S1 的對話）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請把腳本中【37～53 秒的法規說明段落】改寫成虛擬講者講稿：
+- 由一位親切的地政服務人員對民眾說明，口語、簡短
+- 分成【3】段，每段一句、20 字內（約 5 秒唸完），給 Google Flow 使用
+- 法規名稱、條號、登記名稱與原腳本一致，不新增內容，不改變原意
+- 另外列出每段搭配的「重點字幕」（10 字內）
+用表格輸出：段落｜講稿｜重點字幕；再把講稿依序放在一個程式碼區塊，一段一行。</div>
+        </div>
+        <div class="tip-card warning">⚠️ 講稿是講者「親口說」的話，法規用語由承辦同仁逐句確認後再生成。</div>
+      </div><!-- u5-b END -->
+
+      <!-- u5-c -->
+      <div class="sub-block" id="u5-c">
+        <div class="sec-sub-title">3.Flow 虛擬講者</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>用 3-2 的方式建立講者角色：上傳 5-2 的講者圖，名稱例如 <code>Lin</code></td></tr>
+          <tr><td>2</td><td>【選取語音】→ 左側清單挑 Female、mid pitch、friendly 或 warm 的聲音 →【對話範例】貼講稿第 1 段 →【自訂風格】貼下方文字 → 試聽 2～3 個候選聲音 → 選定後按【新增至角色】</td></tr>
+          <tr><td>3</td><td>【影片】＞【Frames】，起始畫面選講者圖；模型 Veo 3.4 Lite、8 秒、數量 1</td></tr>
+          <tr><td>4</td><td>貼上下方提示詞 A → 生成（扣 10 點）</td></tr>
+          <tr><td>5</td><td>檢查：中文、口音、嘴型、背景仍是單色 → 下載，檔名「講者1」</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow：講者自訂風格</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">語氣親切、溫和、專業，像地政事務所服務人員為民眾說明，用台灣口音的中文（國語）說話，語速中等、咬字清楚，沒有兒化音與捲舌腔。Speak in natural Taiwanese Mandarin with a Taiwan accent: soft, relaxed intonation, no Beijing-style erhua.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow 提示詞 A：Frames（起始畫面＝講者圖）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">3D 動畫電影風格，完全沿用起始畫面的人物外觀與畫風，不要轉成真人實拍。
+固定鏡頭，不移動、不縮放；背景維持乾淨的單色。
+人物面向鏡頭，自然微笑、輕微點頭，手勢小。
+@【Lin】用台灣口音的中文（國語），親切專業的語氣說：「【講稿第 1 段，20 字內】」
+只說中文（國語），不要說英文；不要字幕、背景音樂與其他人物。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow 提示詞 B：Ingredients（A 的聲音不一致時改用）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">3D 動畫電影風格，不要轉成真人實拍。
+@【Lin】站在乾淨的淺灰藍色單色背景前，半身、正面看鏡頭、人物置中，固定鏡頭。
+自然微笑、輕微點頭，手勢小。
+@【Lin】用台灣口音的中文（國語）說：「【講稿第 1 段，20 字內】」
+只說中文（國語），不要說英文；不要字幕、背景音樂與其他人物。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>方式</th><th>特點</th></tr>
+          <tr><td>A Frames</td><td>畫面和講者圖一模一樣，最穩定；建議先用</td></tr>
+          <tr><td>B Ingredients</td><td>依角色重新生成畫面，聲音較能沿用角色設定；背景、構圖可能跑掉</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 每段 8 秒扣 10 點，課堂只做 1 段。講出英文時，先檢查提示詞的語言句有沒有漏；仍不行可保留畫面，在 S3 用語音工具重新配這一句（嘴型會有些許落差）。</div>
+      </div><!-- u5-c END -->
+
+      <!-- u5-d -->
+      <div class="sub-block" id="u5-d">
+        <div class="sec-sub-title">4.HeyGen 數字人</div>
+        <div class="tip-card info"><strong>HeyGen 是什麼？</strong>美國 HeyGen 公司的數字人平台：上傳一張人物圖片（照片、插畫、3D 角色都可以），貼上講稿、選聲音，就能讓圖中的人物對著鏡頭說話，嘴型自動對上講稿。一段可以講到 1 分鐘，適合用一段旁白「說明整件事情的重點」。</div>
+        <div class="flow-steps">
+          <div class="flow-step"><span>①</span><b>生成講者圖</b>ChatGPT<br>正面、微笑不露齒<br>去除背景（透明 PNG）</div>
+          <div class="flow-step"><span>②</span><b>改寫講者旁白</b>ChatGPT<br>拿掉主角口白<br>改成說明重點的旁白</div>
+          <div class="flow-step"><span>③</span><b>生成數字人影片</b>HeyGen<br>上傳講者圖、貼旁白<br>選聲音 → 生成 → 下載</div>
+        </div>
+        <div class="tip-card note"><strong>①、② 在同一個 ChatGPT 對話完成，並上傳 S1 的 Word 腳本：</strong>AI 看得到劇本，講者的形象和旁白內容才會和影片一致。</div>
+
+        <div class="content-h2">① ChatGPT：生成講者圖（去除背景）</div>
+        <table class="data-table">
+          <tr><th>講者圖要求</th><th>為什麼</th></tr>
+          <tr><td>正面、雙眼看鏡頭、頭部置中</td><td>HeyGen 依臉部五官做動畫，側臉或低頭容易變形</td></tr>
+          <tr><td><strong>嘴巴輕閉、自然微笑不露齒</strong></td><td>開口或露齒時，說話的嘴型會從「張開」開始動，看起來不自然</td></tr>
+          <tr><td>臉部沒有遮擋</td><td>瀏海不蓋眼睛、不戴反光眼鏡、手不碰臉，才不會出現破圖</td></tr>
+          <tr><td>半身、雙手放低、肩膀放鬆</td><td>手勢不在畫面中，避免說話時手部變形</td></tr>
+          <tr><td>光線均勻、高解析度</td><td>臉部陰影太重，動起來會閃爍</td></tr>
+          <tr><td>3D 動畫風格，不用真人寫實</td><td>和影片畫風一致，也不會被誤認為真實同仁</td></tr>
+          <tr><td>去除背景（透明 PNG）</td><td>到 HeyGen 可以換成任何背景；放進 Canva 時畫面乾淨</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ChatGPT：數字人講者圖｜附件：S1 Word 腳本</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">附件是宣導影片的製作腳本。我要做一位「數字人講者」，在影片中為民眾說明重點，這張圖會上傳到 HeyGen 做成會說話的虛擬人物。
+請先依腳本的主題與對象，用 2 句話提出講者的形象設定，接著直接生成「一張」講者圖：
+- 人物：【親切的地政事務所服務人員，30 多歲女性，短髮不遮眼，白襯衫加深藍色背心，掛識別證（證件上不要有文字）】
+- 畫風：3D 動畫電影風格，半寫實卡通造型，五官圓潤自然，比例接近正常人，和腳本的畫風一致
+- 構圖：半身（胸部以上）、正面、雙眼直視鏡頭、頭部置中，頭頂與畫面上緣保留空間
+- 表情：嘴巴輕閉、自然微笑不露齒，表情親切穩重
+- 姿勢：肩膀放鬆，雙手自然放在畫面外，手不碰臉
+- 臉部：沒有頭髮、眼鏡、配件遮擋，光線正面均勻柔和，臉部清晰
+- 背景：去除背景，輸出透明背景的 PNG；人物邊緣乾淨，沒有殘留的白邊
+- 比例：直式 3:4，高解析度
+- 畫面中不要出現任何文字、機關標誌與品牌商標</div>
+        </div>
+        <table class="data-table">
+          <tr><th>拿到圖片後</th><th>操作</th></tr>
+          <tr><td>露齒、開口</td><td>追問：「嘴巴改成輕閉、微笑不露齒，其他完全不變」</td></tr>
+          <tr><td>背景沒有去掉</td><td>追問：「同一張圖去除背景，輸出透明背景 PNG，人物不要變」</td></tr>
+          <tr><td>下載</td><td>下載 PNG，檔名「講者_HeyGen」；用相片檢視器打開，背景是棋盤格或單一底色都可以</td></tr>
+        </table>
+
+        <div class="content-h2">② ChatGPT：依劇本改寫講者旁白</div>
+        <div class="tip-card info"><strong>為什麼要改寫？</strong>劇本裡的主角口白是「角色在劇情中說的話」（例如：「這個房東怎麼一直催我先匯訂金？」），交給講者說會很奇怪。講者要用第三人稱<strong>說明整件事情的重點</strong>：發生了什麼、民眾要注意什麼、該怎麼做。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ChatGPT：講者旁白（接續①的對話）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請依附件腳本，為這位講者寫一段 HeyGen 用的講者旁白：
+1. 拿掉劇本中所有主角口白，不要讓講者扮演劇中角色
+2. 講者以地政服務人員的身分，對民眾說明整件事情的重點：
+   - 開場：一句問候，並用一句話點出劇中發生的情況
+   - 重點：依腳本的宣導內容，說明 3 個民眾要注意或要做的事，每點一句
+   - 結尾：一句行動呼籲，最後說「桃園市政府地政局 關心您」
+3. 總長 1 分鐘內（台灣華語每秒約 4 字，約 200～240 字）；口語、親切、句子短，使用台灣用語
+4. 只用腳本與官網內容，不新增電話、網址、罰則或數字；法規名稱、專有名詞照腳本寫法
+5. 數字與號碼寫成好唸的國字（例如「一六五」）；另外列出容易唸錯的詞，並建議同音字寫法
+輸出：
+- 先用表格列出：段落｜旁白｜字數｜預估秒數｜搭配的影片分鏡
+- 再把完整旁白放在一個程式碼區塊，可以直接貼進 HeyGen</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>有沒有殘留主角口白？有沒有自己加上數字或罰則？法規用語由承辦同仁確認。表格中的「搭配的影片分鏡」，S5 剪輯時用來決定講者子母畫面出現在哪一段。</div>
+
+        <div class="content-h2">③ HeyGen：上傳講者圖、生成數字人影片</div>
+        <table class="data-table">
+          <tr><th>項目</th><th>免費版</th><th>付費（Creator 方案起，月繳 29 美元）</th></tr>
+          <tr><td>每月影片</td><td>最多 3 支（依地區 1～3 支）</td><td>依方案點數</td></tr>
+          <tr><td>每支長度</td><td>1 分鐘內</td><td>最長 30 分鐘</td></tr>
+          <tr><td>解析度</td><td>720p</td><td>1080p 以上</td></tr>
+          <tr><td>浮水印</td><td><strong>有，無法移除</strong></td><td>沒有</td></tr>
+          <tr><td>上傳圖片建立人物</td><td>可以，名額有限</td><td>不限</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 免費版只用來練習：</strong>影片帶有 HeyGen 浮水印；部分說明指出免費版不含商業使用權（待確認）。生成時若出現 Avatar IV 等進階引擎，免費額度更少（每支只有幾秒），先選一般引擎。要對外發布，先確認授權條款與機關規定，或改用 5-3 Flow 虛擬講者。價格與額度以官網當下公告為準。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（介面為英文，按鈕名稱以畫面為準）</th></tr>
+          <tr><td>1</td><td>開啟右欄【HeyGen】，用 Google 帳號登入（不需要信用卡）</td></tr>
+          <tr><td>2</td><td>左側【Avatars】→【New Avatar】（新增虛擬人物）→ 選【Upload Photo】（上傳照片）</td></tr>
+          <tr><td>3</td><td>上傳①的「講者_HeyGen.png」→ 名稱輸入 <code>Lin</code> → 確認圖片後送出，等待建立完成</td></tr>
+          <tr><td>4</td><td>點這個人物 →【Create video】（建立影片），比例選橫式 16:9</td></tr>
+          <tr><td>5</td><td>背景：選單一底色（例如淺灰藍色），子母畫面放在角落時比較乾淨</td></tr>
+          <tr><td>6</td><td>【Script】（講稿）貼上②的完整旁白</td></tr>
+          <tr><td>7</td><td>【Voice】（聲音）：語言篩選 Chinese，優先找標示 Taiwan 或 zh-TW 的女聲，逐一試聽，選語調柔和、不捲舌的</td></tr>
+          <tr><td>8</td><td>預覽試聽整段：唸錯的字改成②建議的同音字（只用在語音，字幕仍用正確字）</td></tr>
+          <tr><td>9</td><td>按【Submit】或【Generate】生成 → 完成後下載 MP4，檔名「講者_HeyGen」；S5 依 6-5 放進影片</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 英文介面看不懂：</strong>用 4-3 的「截圖問操作」提示詞，把【Google AI Studio 文字轉語音】換成【HeyGen】、要做的事換成【上傳講者圖片，製作 1 分鐘中文講解影片】。</div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>是不是台灣口音的中文？嘴型有沒有對上？說話時臉部、牙齒有沒有變形？法規名稱有沒有唸錯？<strong>每生成一次就用掉 1 支額度</strong>，講稿與聲音先試聽確認好再生成。</div>
+      </div><!-- u5-d END -->
+    </div><!-- u5 END -->
+
+    <!-- ======== U6 S5 剪輯合成（Canva） ======== -->
+    <div class="content-section" id="u6">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-3)">6</span>
+        S5 剪輯合成：Canva 影片
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 手上有 3 段影片、一段配音、一段講者影片和一首配樂，要組合成可以發布的宣導影片。<br><strong class="blue">- 全部在 Canva 的影片設計中完成：多軌時間軸排序、切割配音、放入講者、產生字幕、加上字卡與配樂，最後下載 MP4。字卡直接在同一份設計裡加文字，不用另外下載圖片。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 在 Canva 排好影片並關掉 AI 原聲<br>- 把一整段配音切開，對齊每段畫面<br>- 用子母畫面放入數字人<br>- 產生字幕並修正錯字，加入字卡與配樂，下載 MP4</span></div>
+
+      <!-- u6-a -->
+      <div class="sub-block" id="u6-a">
+        <div class="sec-sub-title">1.Canva 影片：免費與付費</div>
+        <div class="tip-card info"><strong>Canva 影片已改成多軌時間軸：</strong>影片、音訊、文字可以放在不同軌道上疊放；<strong>上方軌道會蓋住下方軌道</strong>。所以 3 段影片放主軌道，講者和字卡放上方軌道，配音和配樂放下方的音訊軌。</div>
+        <table class="data-table">
+          <tr><th>功能</th><th>免費版</th><th>Canva Pro（付費）</th><th>本課程</th></tr>
+          <tr><td>多軌時間軸、分割、修剪、音量</td><td>✅</td><td>✅</td><td>6-3、6-4</td></tr>
+          <tr><td>自動產生字幕、修改字幕文字</td><td>✅</td><td>✅</td><td>6-6</td></tr>
+          <tr><td>文字、元素、轉場、內建免費音樂</td><td>✅（沒有皇冠圖示的項目）</td><td>✅ 另有付費素材</td><td>6-7</td></tr>
+          <tr><td>影片背景移除（去背）</td><td>❌</td><td>✅</td><td>改用子母畫面（6-5）</td></tr>
+          <tr><td>下載透明背景 PNG</td><td>❌</td><td>✅</td><td>字卡直接做在影片裡，不需要</td></tr>
+          <tr><td>一鍵調整尺寸（16:9 改 9:16）</td><td>❌</td><td>✅</td><td>直式版本另外建立設計</td></tr>
+          <tr><td>下載 MP4</td><td>✅</td><td>✅</td><td>6-7</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 皇冠圖示＝付費素材：</strong>免費帳號在設計中使用了付費的素材、音樂或效果，下載的影片就會有浮水印。加入素材前先看有沒有皇冠圖示，下載前也可以在下載視窗確認有沒有付費項目。</div>
+      </div><!-- u6-a END -->
+
+      <!-- u6-b -->
+      <div class="sub-block" id="u6-b">
+        <div class="sec-sub-title">2.Canva 開始與介面</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>開啟右欄【Canva】登入 → 首頁【建立設計】＞【影片】，選 16:9（1920 × 1080）</td></tr>
+          <tr><td>2</td><td>左上角點設計名稱，改為例如「租屋防詐宣導_v1」</td></tr>
+          <tr><td>3</td><td>左側【上傳】＞【上傳檔案】，一次選取影片1～3、配音檔、講者影片、配樂</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>介面區域</th><th>位置</th><th>做什麼</th></tr>
+          <tr><td>側邊工具列</td><td>左側</td><td>【上傳】放自己的檔案、【元素】找圖示與底框、【文字】加字卡與字幕、【音訊】找免費音樂</td></tr>
+          <tr><td>編輯器上方工具列</td><td>畫布上方</td><td>選取片段後出現：音量、速度、淡化、動畫等（項目依選取的物件而不同）</td></tr>
+          <tr><td>畫布</td><td>中間</td><td>預覽畫面，拖曳調整講者、字卡的大小與位置</td></tr>
+          <tr><td>時間軸</td><td>下方</td><td>排序、分割、多軌疊放；拖曳上緣可以把時間軸拉高，看到更多軌道</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ Canva 介面更新頻繁，按鈕名稱與位置以上課當天畫面為準；看不懂時用 4-3 的「截圖問操作」提示詞，把工具換成【Canva 影片編輯器】。</div>
+      </div><!-- u6-b END -->
+
+      <!-- u6-c -->
+      <div class="sub-block" id="u6-c">
+        <div class="sec-sub-title">3.排序、修剪、關原聲</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1 排序</td><td>依序把影片1、2、3 拖到時間軸主軌道，頭尾相接</td></tr>
+          <tr><td>2 修剪</td><td>選取片段，拖曳左右邊緣去掉不要的開頭或結尾</td></tr>
+          <tr><td>3 分割</td><td>播放頭移到要切的位置 → 選取片段，按右鍵【分割】（或按快速鍵 <strong>S</strong>）</td></tr>
+          <tr><td>4 關原聲</td><td>選取影片 → 上方工具列【音量】（喇叭圖示）拉到 0；只想保留環境音時調到 10～20%</td></tr>
+          <tr><td>5 補空隙</td><td>片段之間有空白時，把後面的片段往前拖，貼齊前一段</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 影片比配音短？</strong>選取影片 → 上方工具列【速度】調慢（例如 0.8 倍），8 秒影片就變成 10 秒。低於 0.7 倍會不自然，這時改成精簡台詞。（速度選項位置以畫面為準）</div>
+      </div><!-- u6-c END -->
+
+      <!-- u6-d -->
+      <div class="sub-block" id="u6-d">
+        <div class="sec-sub-title">4.長段旁白切割對位</div>
+        <div class="tip-card note"><strong>配音是一整段音檔，怎麼對齊每一格畫面？</strong>S3 配音稿在段落之間加了「……」，生成的音檔在段落交界會有一小段安靜，時間軸上看起來就是<strong>波形變平的地方</strong>，在那裡切開即可。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>把配音檔拖到影片下方的音訊軌，起點對齊影片開頭</td></tr>
+          <tr><td>2</td><td>放大時間軸（時間軸右下角的縮放），看得清楚聲音波形</td></tr>
+          <tr><td>3</td><td>播放聽到第 1 段結束 → 播放頭停在波形變平處 → 選取音訊，按右鍵【分割】</td></tr>
+          <tr><td>4</td><td>依序切完所有段落，配音就變成一段一段的小片段</td></tr>
+          <tr><td>5</td><td>拖曳每段配音，對齊對應的畫面開頭；配音比畫面短，前後各留約 0.5 秒</td></tr>
+          <tr><td>6</td><td>某段配音太長：先試畫面調慢速度（6-3）；仍不夠就回 S3 只重新生成那一段</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 對照腳本時間切：</strong>4-1 腳本每段都有時間（例如 00:15–00:35），把播放頭移到該時間附近再找波形變平處，就不用整段一直重聽。</div>
+        <div class="tip-card note"><strong>操作說明影片（4-1 撥用計畫書）：</strong>畫面可以用 Canva 的錄影功能（【上傳】＞【錄製自己】，可選擇錄製螢幕；名稱以畫面為準），開啟 4-2 計畫書錄下填寫畫面；也可以用 Windows 11 的【剪取工具】錄製螢幕。錄影後用【分割】切成每個步驟，再和配音對齊，重點欄位用【文字】加上框線與標示。</div>
+      </div><!-- u6-d END -->
+
+      <!-- u6-e -->
+      <div class="sub-block" id="u6-e">
+        <div class="sec-sub-title">5.數字人：子母畫面</div>
+        <div class="tip-card note"><strong>講者影片帶著背景放進來：</strong>AI 影片輸出的 MP4 沒有透明背景，Canva 免費版也不能幫影片去背，所以講者一律縮小放在角落，或放進圓形框。5-2 講者圖用單色背景，就是為了讓小視窗看起來乾淨。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>把講者影片拖到主影片<strong>上方的軌道</strong>，對齊要出現的時間</td></tr>
+          <tr><td>2</td><td>在畫布上拖曳講者的四個角縮小，移到右下角；避開主畫面的重點與字幕位置</td></tr>
+          <tr><td>3</td><td>想要圓形小視窗：左側【元素】搜尋「框架」（frame），選圓形框放到角落，再把講者影片拖進框內</td></tr>
+          <tr><td>4</td><td>講者影片的聲音保留（這是講者說話的聲音）；同一時段的旁白移開，避免兩個聲音重疊</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 主畫面換成重點卡：</strong>講者說明法規時，主軌道改放一張重點卡（例如：法定財產制／分別財產制／共同財產制），講者在角落解說。重點卡可以在 Canva 另開一頁設計，或用單元 8 的資訊圖。</div>
+      </div><!-- u6-e END -->
+
+      <!-- u6-f -->
+      <div class="sub-block" id="u6-f">
+        <div class="sec-sub-title">6.自動字幕</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>配音、講者都對齊後，左側【文字】＞【動態文字】＞【字幕】＞【產生字幕】（名稱以畫面為準）</td></tr>
+          <tr><td>2</td><td>語言選中文 → 等待辨識完成，字幕會依說話時間出現在時間軸上</td></tr>
+          <tr><td>3</td><td>逐句播放檢查，點字幕直接修改文字，<strong>對照腳本修正錯字</strong>，特別是法規、書表名稱</td></tr>
+          <tr><td>4</td><td>選取字幕 → 調整字型、大小、顏色、位置；手機觀看建議字大一點、放下方，加外框或陰影才看得清楚</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ S2、S3 為了讓 AI 唸準而換成同音字（例如「騰本」「查正」），字幕辨識出來也可能是同音字，<strong>一律改回腳本的正確用字</strong>。字幕辨識會把音訊送到雲端處理，只用於已公開的宣導內容。</div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>同音錯字（例如「登記」辨識成「登機」）、數字格式、斷句位置；一行字幕太長時，修改字幕文字時可直接精簡或分成兩句。</div>
+      </div><!-- u6-f END -->
+
+      <!-- u6-g -->
+      <div class="sub-block" id="u6-g">
+        <div class="sec-sub-title">7.字卡、配樂與輸出</div>
+        <div class="content-h2">① AI 發想字卡詞彙（接續 S1 對話）</div>
+        <div class="tip-card info"><strong>為什麼要另外做字卡？</strong>影片提示詞設定「不出現任何文字」，避免 AI 畫出錯字。機關名稱、重點提醒與片尾署名，由 AI 發想文字、在 Canva 加上，<strong>字不會錯，換活動時也只要改字卡</strong>。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：影片字卡詞彙</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">**只整理文字，不要生成任何圖片**
+依已核定的 3 分鏡腳本，因影片畫面設定為「不出現任何文字」，我要在 Canva 影片上加字卡。請以【公部門宣導文案顧問】的角色，發想字卡詞彙：
+1. 分鏡字卡：每個分鏡 1～2 組，配合該格的畫面與旁白，每組 10 字內
+2. 重點標籤：3 組短標籤（例如：先查謄本、確認屋主），每組 6 字內
+3. 片尾字卡：主標＋行動呼籲＋署名【桃園市政府地政局 關心您】＋「本影片含 AI 生成內容」
+4. 另外提供 2 組不同語氣的備選：溫暖提醒／簡潔有力
+【限制】
+- 只用腳本與官網內容，不新增電話、網址、罰則或數字；沒有的寫【待確認】
+- 不使用恐嚇或誇大用語；使用台灣用語、繁體中文
+【輸出格式】
+先用表格輸出：出現位置（分鏡1／分鏡2／分鏡3／片尾）｜詞彙｜建議字型風格｜建議顏色（附色碼）｜Canva 元素搜尋關鍵字（英文）
+再把所有詞彙依出現順序放在「同一個」程式碼區塊內，一行一組，方便貼進 Canva。</div>
+        </div>
+        <div class="content-h2">② Canva 加字卡</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>左側【文字】＞【新增文字方塊】，貼上第一組詞彙，套用建議的字型與顏色；文字自動放在影片上方的軌道</td></tr>
+          <tr><td>2</td><td>選取文字 →【效果】加上外框或陰影，疊在影片上才看得清楚；需要底框時，用下表關鍵字到【元素】搜尋</td></tr>
+          <tr><td>3</td><td>在時間軸拖曳字卡左右邊緣，和該格畫面、旁白同時出現與結束；上方工具列【動畫】加淡入，整支影片用同一種動畫</td></tr>
+          <tr><td>4</td><td>第一張字卡完成後複製（Ctrl＋C／Ctrl＋V），只改文字做下一張，風格就會一致</td></tr>
+          <tr><td>5</td><td>片尾字卡停留 2～3 秒，放署名與「本影片含 AI 生成內容」</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>字卡類型</th><th>【元素】搜尋關鍵字</th></tr>
+          <tr><td>字幕條、標題底框</td><td>lower third / name plate / subtitle bar / ribbon banner</td></tr>
+          <tr><td>提醒標示</td><td>warning icon / attention badge / check mark badge / speech bubble</td></tr>
+          <tr><td>步驟說明</td><td>step badge / numbered label / pointer arrow / highlight circle</td></tr>
+          <tr><td>主題圖示</td><td>house icon / key icon / document icon / phone icon / shield icon</td></tr>
+        </table>
+        <div class="tip-card note">空格＝或（OR），加號＝而且（AND）。例如輸入 <code>house+icon</code> 只找同時符合兩個字的元素。</div>
+        <div class="content-h2">③ 配樂</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>使用 S3 做好的配樂（4-8）：從【上傳】拖到時間軸最下方的音訊軌；或左側【音訊】搜尋 calm、warm、corporate，選<strong>沒有皇冠圖示</strong>的免費音樂</td></tr>
+          <tr><td>2</td><td>音量調到 10～20%，旁白、講者說話時聽得清楚；拖曳右邊緣裁到和影片一樣長</td></tr>
+          <tr><td>3</td><td>選取音訊 → 上方工具列【淡化】設定淡出（名稱以畫面為準）</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 對外宣導影片的音樂要確認授權：使用 Canva 內建的免費音樂，或機關已取得授權的音樂；Suno 免費版的歌曲不可對外發布（4-7）。</div>
+        <div class="content-h2">④ 輸出</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>從頭播放一次，依 6-8 發布前檢查</td></tr>
+          <tr><td>2</td><td>右上角【分享】＞【下載】→ 檔案類型選【MP4 影片】→ 選畫質（1080p，以下載視窗的選項為準）→【下載】</td></tr>
+          <tr><td>3</td><td>臉書、IG 直式版本：免費版不能一鍵調整尺寸，另外建立 9:16（1080 × 1920）影片設計，複製素材後重新排版；或改用單元 7 的直式短影音</td></tr>
+        </table>
+      </div><!-- u6-g END -->
+
+      <!-- u6-h -->
+      <div class="sub-block" id="u6-h">
+        <div class="sec-sub-title">8.發布前檢查</div>
+        <table class="data-table">
+          <tr><th>檢查項目</th><th>怎麼做</th></tr>
+          <tr><td>內容</td><td>旁白、字幕、講稿和腳本一致；法規用語、機關名稱由承辦同仁確認</td></tr>
+          <tr><td>字幕</td><td>逐句看完，沒有錯字、同音字、簡體字、大陸用語</td></tr>
+          <tr><td>畫面</td><td>沒有亂碼文字、他牌商標、看起來像真實民眾或同仁的人物</td></tr>
+          <tr><td>聲音</td><td>沒有殘留的英文原聲；旁白和講者沒有重疊；音樂不會蓋過人聲</td></tr>
+          <tr><td>授權</td><td>有浮水印或不可商用的免費版素材（HeyGen 免費版、Suno 免費版、Canva 付費素材）不對外發布</td></tr>
+          <tr><td>揭露</td><td>片尾或貼文標示「本影片含 AI 生成內容」</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ AI 產出要由承辦人確認：</strong>依行政院參考指引，AI 產出的內容不得未經確認就直接使用。影片上架前，由承辦同仁看完整支影片並簽核。</div>
+      </div><!-- u6-h END -->
+    </div><!-- u6 END -->
+
+    <!-- ======== U7 延伸：Gemini Notebook 直式短影音 ======== -->
+    <div class="content-section" id="u7">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-5)">7</span>
+        延伸：Gemini Notebook 直式短影音
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 臉書、IG 需要手機直式的短影音，但沒有時間再做角色、分鏡與剪輯。<br><strong class="blue">- 把官網宣導內容或腳本放進 Gemini Notebook（原 NotebookLM），用「影片摘要」的短片格式，直接生成約 60 秒的直式影片。關鍵在「引導提示詞」：不會寫，就先請 Gemini 幫你寫。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 分辨影片摘要和 Flow 動畫短片的用途<br>- 請 Gemini 寫出影片摘要的引導提示詞<br>- 生成一支直式短影音，檢查內容後補上署名與 AI 標示</span></div>
+
+      <!-- u7-a -->
+      <div class="sub-block" id="u7-a">
+        <div class="sec-sub-title">1.影片摘要可以做什麼</div>
+        <table class="data-table">
+          <tr><th>比較</th><th>S1～S2 Flow 動畫短片</th><th>Gemini Notebook 影片摘要</th></tr>
+          <tr><td>起點</td><td>腳本、角色、分鏡圖，一格一格生成</td><td>上傳來源（官網內容、腳本、法規說明），一次生成</td></tr>
+          <tr><td>畫面</td><td>3D 動畫角色演出劇情</td><td>AI 旁白＋插圖、圖解動畫＋字幕，像會動的懶人包</td></tr>
+          <tr><td>適合</td><td>情境短劇、要有角色的宣導</td><td>法規重點、申辦流程、「一分鐘看懂」的說明</td></tr>
+          <tr><td>控制程度</td><td>每一格都能控制</td><td>主要靠<strong>引導提示詞</strong>決定重點與語氣</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>影片摘要格式</th><th>畫面</th><th>長度</th><th>適合</th></tr>
+          <tr><td>說明（Explainer）</td><td>橫式 16:9</td><td>數分鐘，依內容而定</td><td>完整說明、教育訓練</td></tr>
+          <tr><td><strong>短片（Short）</strong></td><td><strong>直式 9:16</strong></td><td>約 60 秒，只講一個重點</td><td>臉書、IG 短影音</td></tr>
+          <tr><td>電影感（Cinematic）</td><td>橫式</td><td>1～3 分鐘</td><td>動態感較強的介紹影片</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 課前確認：</strong>短片格式推出時先開放給 Google AI Pro、Ultra 付費方案，免費帳號是否可用、每日可生成幾支，請用自己的帳號實測。沒有短片格式時，改用「說明」格式做橫式影片，或用 S1～S5 的流程自己做直式版本。生成可能需要數分鐘到 30 分鐘以上，可以先做其他事。</div>
+      </div><!-- u7-a END -->
+
+      <!-- u7-b -->
+      <div class="sub-block" id="u7-b">
+        <div class="sec-sub-title">2.準備來源</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>開啟右欄【Gemini Notebook】→【新增筆記本】，名稱例如「租屋防詐短影音」</td></tr>
+          <tr><td>2</td><td>【新增來源】：貼上 2-1 提示詞中的官網宣導內容（選【複製的文字】），或上傳 S1 的 Word 腳本</td></tr>
+          <tr><td>3</td><td>一支短片只講一個重點：來源不要放太多，和這個重點無關的來源取消勾選</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 來源只放官網或已公開的宣導內容；民眾案例、姓名、地號、電話一律不上傳（🔴 紅燈）。</div>
+      </div><!-- u7-b END -->
+
+      <!-- u7-c -->
+      <div class="sub-block" id="u7-c">
+        <div class="sec-sub-title">3.請 AI 寫引導提示詞</div>
+        <div class="tip-card info"><strong>引導提示詞是什麼？</strong>影片摘要的自訂畫面中有一個提示詞輸入框，告訴 AI「這支影片要講什麼、給誰看、用什麼語氣」。沒有寫，AI 會自己挑重點，常常太廣、太學術。不知道怎麼寫時，先在 Gemini 一般對話（或 Gemini Notebook 的對話框）請 AI 幫你寫。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：幫我寫影片摘要的引導提示詞</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我要用 Gemini Notebook 的「影片摘要」短片格式（直式、約 60 秒），把下方宣導內容做成給民眾看的短影音。
+請幫我寫一段可以直接貼進「自訂影片摘要」提示詞欄位的引導提示詞，條件：
+- 對象：【一般民眾，手機觀看，不熟悉地政用語】
+- 只講一個重點：【租屋前先確認出租人就是屋主】
+- 結構：開頭 5 秒用一個生活情境或問句抓住注意力 → 3 個重點，每個重點一句話 → 結尾一句行動呼籲
+- 語氣：親切、口語、台灣用語，不恐嚇、不誇大
+- 只使用來源中的內容，不新增電話、網址、罰則或數字；專有名詞照來源寫法（例如：建物登記謄本、地籍異動即時通）
+- 畫面：簡潔明亮的插畫風格，字幕使用繁體中文
+- 提示詞本身用繁體中文，300 字以內
+另外再給我 2 個不同切入角度的版本（例如：問答式、錯誤示範對比），三個版本各放在一個程式碼區塊。
+
+【宣導內容】
+（貼上 2-1 的官網宣導內容，或 Word 腳本的重點）</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 範例：引導提示詞（可直接貼到影片摘要）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">這是一支給一般民眾在手機上觀看的租屋防詐短影音，只講一個重點：租屋前先確認出租人就是屋主。
+開頭用一個情境抓住注意力：「網路上看到又便宜又漂亮的房子，房東卻說人在外地不能帶看？」
+接著說明 3 個重點，每個重點一句話：還沒看屋、簽約前不要先匯訂金；簽約時請出租人出示身分證件，和建物登記謄本上的所有權人比對；有人代理出租，要確認有屋主的授權書。
+結尾提醒：遇到可疑情況，撥打一六五反詐騙諮詢專線查證。
+語氣親切、口語，使用台灣用語，不要恐嚇或誇大；只使用來源中的內容，不要新增任何電話、網址、罰則或數字。
+畫面使用簡潔明亮的插畫風格，字幕使用繁體中文。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>AI 寫的提示詞有沒有偷偷加上來源沒有的數字或說法？專有名詞有沒有被改寫？只講一個重點了嗎？三個重點加開頭、結尾，60 秒說得完嗎？</div>
+      </div><!-- u7-c END -->
+
+      <!-- u7-d -->
+      <div class="sub-block" id="u7-d">
+        <div class="sec-sub-title">4.生成直式短影音</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（名稱以畫面為準）</th></tr>
+          <tr><td>1</td><td>右側【工作室】（Studio）點【影片摘要】旁的鉛筆圖示，開啟自訂設定</td></tr>
+          <tr><td>2</td><td>格式選【短片】（Short）；語言選中文（台灣）或繁體中文；選一種視覺風格</td></tr>
+          <tr><td>3</td><td>在提示詞欄位貼上 7-3 的引導提示詞</td></tr>
+          <tr><td>4</td><td>有【檢視製作人備註】（Review producer notes）選項時開啟：生成前會先列出影片要講的內容，可以先修改，再正式生成</td></tr>
+          <tr><td>5</td><td>按【生成】，完成後在工作室點開播放</td></tr>
+          <tr><td>6</td><td>滿意後點【下載】，檔名改為「租屋防詐_直式短影音」</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 也可以從對話開始：</strong>在 Gemini Notebook 的對話框輸入「請根據來源，製作一支約 60 秒的直式短片影片摘要，重點是【租屋前先確認屋主】」，AI 會回覆可以點選的設定卡片，依卡片調整後再生成。</div>
+      </div><!-- u7-d END -->
+
+      <!-- u7-e -->
+      <div class="sub-block" id="u7-e">
+        <div class="sec-sub-title">5.檢查、修改與後製</div>
+        <table class="data-table">
+          <tr><th>檢查項目</th><th>看什麼</th><th>不對時怎麼改</th></tr>
+          <tr><td>重點</td><td>是不是只講一個重點？有沒有離題</td><td>引導提示詞加「只講○○，其他內容不要提」，重新生成</td></tr>
+          <tr><td>內容正確</td><td>有沒有來源沒有的數字、罰則、電話</td><td>取消無關來源；提示詞加「只使用來源中的內容」</td></tr>
+          <tr><td>用字</td><td>字幕有沒有簡體字、大陸用語、專有名詞錯字</td><td>提示詞列出要照寫的專有名詞；仍有錯就到 Canva 用字卡蓋掉，或不發布</td></tr>
+          <tr><td>發音</td><td>專有名詞、數字有沒有唸錯</td><td>提示詞中把號碼寫成國字（例如「一六五」）</td></tr>
+        </table>
+        <div class="content-h2">放進 Canva 補上署名</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Canva）</th></tr>
+          <tr><td>1</td><td>【建立設計】＞【影片】，尺寸選直式 9:16（1080 × 1920）</td></tr>
+          <tr><td>2</td><td>上傳下載的短影音，拖到時間軸</td></tr>
+          <tr><td>3</td><td>最後加一張 2～3 秒的片尾字卡：署名【桃園市政府地政局 關心您】＋「本影片含 AI 生成內容」</td></tr>
+          <tr><td>4</td><td>依 6-8 發布前檢查後，下載 MP4</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 影片摘要的畫面、旁白都是 AI 生成，法規用語要由承辦同仁看完整支影片確認後才可發布。</div>
+      </div><!-- u7-e END -->
+    </div><!-- u7 END -->
+
+    <!-- ======== U8 延伸：資訊圖與宣導海報 ======== -->
+    <div class="content-section" id="u8">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-4)">8</span>
+        延伸：資訊圖與宣導海報
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 影片上架的同時，官網與粉絲專頁也需要同主題的資訊圖、海報與社群貼文。<br><strong class="blue">- 沿用同一份腳本的重點與同一個角色：AI 萃取文字，資訊圖用「Prompt 生成器」挑選視覺風格，海報主視覺不放字、正式文字在 Canva 排版。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 從影片腳本萃取資訊圖與海報文字<br>- 用 Prompt 生成器組合視覺風格，生成一張資訊圖<br>- 生成海報主視覺，在 Canva 完成海報、社群圖卡與貼文</span></div>
+
+      <!-- u8-a -->
+      <div class="sub-block" id="u8-a">
+        <div class="sec-sub-title">1.圖文設計三元素</div>
+        <div class="tip-card info">現在的 AI 生圖不只是畫圖，是「圖像＋文字＋排版＝完整設計稿」。提示詞要寫清楚三件事：<strong>文字內容</strong>（講什麼）、<strong>視覺風格</strong>（長什麼樣）、<strong>版面配置</strong>（怎麼排）。</div>
+        <table class="data-table">
+          <tr><th>元素</th><th>撰寫重點</th></tr>
+          <tr><td>文字內容</td><td>逐字寫出主標題、副標題、重點資訊、行動呼籲（CTA），避免 AI 自己編字</td></tr>
+          <tr><td>視覺風格</td><td>指定畫風、色系、氛圍，例如：剪紙層疊風、大地色系；可用 8-3 的 Prompt 生成器挑選</td></tr>
+          <tr><td>版面配置</td><td>指定文字位置與圖文比例，例如：便當盒排版、由上而下流程、上方留白放標題</td></tr>
+        </table>
+        <div class="tip-card note"><strong>CTA（Call To Action，行動呼籲）：</strong>看完之後，要民眾做什麼？例如「租屋前先查謄本」「有疑問撥打 165 查證」。</div>
+        <table class="data-table">
+          <tr><th>類型</th><th>特點</th><th>宣導用途</th><th>做法</th></tr>
+          <tr><td>資訊圖（Infographic）</td><td>強調資訊傳達，圖示、流程、結構清楚</td><td>防詐三步驟懶人包、申辦流程、法規重點</td><td>AI 連文字一起生成（8-3），<strong>逐字檢查</strong></td></tr>
+          <tr><td>宣導海報（Poster）</td><td>強調吸睛，角色、情境、行動呼籲</td><td>活動海報、公布欄、社群主視覺</td><td>主視覺不放字（8-4），文字在 Canva 排版（8-5）</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ AI 圖上的字一定要檢查：</strong>繁體中文、數字、機關名稱、專有名詞有沒有錯字或簡體字；四周有沒有被裁切。正式張貼的海報，機關名稱與署名一律在 Canva 打字，不交給 AI 畫。</div>
+      </div><!-- u8-a END -->
+
+      <!-- u8-b -->
+      <div class="sub-block" id="u8-b">
+        <div class="sec-sub-title">2.從腳本萃取文字</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：資訊圖與海報文字（接續 S1 對話，或上傳 Word 腳本）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">**只整理文字，不要生成任何圖片**
+請依這支宣導影片的腳本，整理配套資訊圖、海報與社群圖卡的文字：
+1. 主標題（12 字內）、副標題（20 字內）
+2. 3 個重點（每點 20 字內，資訊圖用；每點再給一個 6 字內的小標）
+3. 行動呼籲（例如：租屋前先查謄本）
+4. 署名：【桃園市政府地政局 關心您】
+5. 另外提供 3 組不同語氣的主標題：溫暖提醒／問句吸睛／簡潔有力
+- 只用腳本與官網內容，不新增電話、網址、罰則或數字；沒有的寫【待確認】
+- 繁體中文、台灣用語，不使用恐嚇或誇大用語
+最後把所有文字依序放在一個程式碼區塊，一行一組，方便貼進 8-3 的提示詞與 Canva。</div>
+        </div>
+      </div><!-- u8-b END -->
+
+      <!-- u8-c -->
+      <div class="sub-block" id="u8-c">
+        <div class="sec-sub-title">3.資訊圖：Prompt 生成器</div>
+        <div class="tip-card info"><strong>為什麼分兩段貼？</strong>資訊圖提示詞 = 「內容」＋「視覺風格」。內容每次不同，用下方提示詞填入；視覺風格用右欄【資訊圖 Prompt 生成器】點選組合，不用自己想形容詞，同一個風格也能重複用在不同主題。</div>
+        <div class="content-h2">① 用 Prompt 生成器產生視覺風格</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（資訊圖 Prompt 生成器）</th></tr>
+          <tr><td>1</td><td>開啟右欄【資訊圖 Prompt 生成器】，左上方對象標籤點【公部門宣導】，只顯示適合公部門的風格</td></tr>
+          <tr><td>2</td><td>左側<strong>【1 選擇視覺風格】</strong>點一個風格，畫面會顯示範例圖（點圖可放大）</td></tr>
+          <tr><td>3</td><td><strong>【2 風格細項條件】</strong>勾選需要的細項，例如格子結構、配色方案</td></tr>
+          <tr><td>4</td><td><strong>【3 視覺風格 Prompt】</strong>選輸出比例；【輸出加強】建議勾選「文字精簡」與「大字易讀」</td></tr>
+          <tr><td>5</td><td>按【複製指令】</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>建議風格（公部門宣導）</th><th>適合的宣導內容</th></tr>
+          <tr><td>便當盒排版</td><td>一張圖放 3～6 個重點，例如防詐三步驟、申辦應備文件</td></tr>
+          <tr><td>四格漫畫情境風</td><td>用生活情境說明錯誤做法與正確做法，接近影片的劇情</td></tr>
+          <tr><td>剪紙層疊風、日系清新風格</td><td>溫和親切的社區宣導、樂齡對象</td></tr>
+          <tr><td>極簡向量插畫風格</td><td>流程、制度說明，什麼主題都不容易出錯</td></tr>
+          <tr><td>實景照片＋圖解標註</td><td>書表填寫位置、現場說明</td></tr>
+        </table>
+        <div class="content-h2">② 內容提示詞＋貼上視覺風格</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 資訊圖內容（先貼這段，再接著貼生成器複製的視覺風格）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成一張【直式 3:4／方形 1:1／橫向 16:9】宣導資訊圖，已包含完整排版與視覺設計。
+
+**主視覺／構圖內容描述**：
+畫面分成【3】個圓角區塊，依序呈現【「先看屋再付款」「證件比對謄本」「代理要有授權書」】，每個區塊放一個簡單圖示（房屋、證件與文件、簽名文件）。畫面一側由【一位親切的租屋族年輕女性】看向區塊，引導視線。
+
+**版面配置**：
+採用【便當盒排版／由上而下流程】，標題在最上方，行動呼籲在最下方。
+
+**文字設計細節**（文字一字不差，不要增加其他文字）：
+- 主標題：【租屋前，先確認房東是屋主】
+- 副標題：【三個步驟，避開假房東】
+- 重點資訊：
+  1. 【先看屋再付款：還沒看屋、簽約前，不先匯訂金】
+  2. 【證件比對謄本：請出租人出示證件，和謄本所有權人比對】
+  3. 【代理要有授權書：他人代理出租，確認有屋主授權】
+- 行動呼籲：【有疑問，撥打 165 查證】
+- 署名：【桃園市政府地政局 關心您】
+
+**限制**：身分證件只呈現背面或模糊的側面，不畫出照片、姓名與證號；不出現機關標誌與品牌商標。
+
+（↓ 接著貼上 Prompt 生成器複製的「視覺風格」指令）</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>每個字和提示詞一樣嗎？有沒有多出 AI 自己加的字或數字？「165」「謄本」有沒有寫錯？錯一兩個字時追問：「把主標題的『○』改成『○』，其他完全不變」；錯太多就用 8-4、8-5 的做法，文字改在 Canva 打。</div>
+        <div class="tip-card info"><strong>💡 Gemini、ChatGPT 都可以用：</strong>同一段提示詞貼到 Gemini（Nano Banana）與 ChatGPT 各生成一張，比較中文字的正確率與版面。</div>
+      </div><!-- u8-c END -->
+
+      <!-- u8-d -->
+      <div class="sub-block" id="u8-d">
+        <div class="sec-sub-title">4.海報主視覺</div>
+        <div class="tip-card info"><strong>為什麼主視覺不放字？</strong>AI 畫的中文容易有錯字，機關名稱錯了就不能用。主視覺只畫角色與情境，並<strong>預留文字空白區</strong>，文字在 Canva 加上，字不會錯，日後也能修改。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow：海報主視覺（用 @角色 維持和影片一致）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">3D 動畫電影風格，直式 3:4，光線明亮、色調溫暖。
+@【Mei】【海報情境，例如：拿著手機與房屋謄本仔細比對，表情專注後露出安心微笑】，人物放在畫面下方 2/3。
+畫面上方 1/3 保留乾淨的淺色空白區，之後放標題文字。
+背景是簡潔的住宅社區街景，柔和淺景深。
+畫面中不要出現任何文字、機關標誌、品牌商標與真實人物；文件只呈現模糊的版面。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ChatGPT：海報主視覺（上傳角色設計圖）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成「一張」直式 3:4 的宣導海報主視覺，主角依附件的角色設計圖，臉、髮型、服裝完全相同：
+- 情境：【拿著手機與房屋謄本仔細比對，表情專注後露出安心微笑】，人物放在畫面下方 2/3
+- 畫面上方 1/3 保留乾淨的淺色空白區，之後放標題文字
+- 3D 動畫電影風格，光線明亮、色調溫暖，背景是簡潔的住宅社區街景
+- 畫面中不要出現任何文字、機關標誌、品牌商標與真實人物</div>
+        </div>
+        <div class="tip-card note"><strong>社群圖卡：</strong>同一段提示詞把比例改成 1:1（臉書貼文）或 4:5（IG 貼文），空白區改為「上方 1/4」。</div>
+      </div><!-- u8-d END -->
+
+      <!-- u8-e -->
+      <div class="sub-block" id="u8-e">
+        <div class="sec-sub-title">5.Canva 排版與社群貼文</div>
+        <div class="content-h2">① Canva 排版</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Canva【建立設計】：海報選 A4 直式或自訂尺寸；臉書貼文 1080 × 1080；IG 貼文 1080 × 1350</td></tr>
+          <tr><td>2</td><td>上傳主視覺，拉滿版面；文字放在預留的空白區</td></tr>
+          <tr><td>3</td><td>貼上 8-2 的文字：主標最大、副標次之、3 個重點搭配圖示（關鍵字見下表）</td></tr>
+          <tr><td>4</td><td>顏色從主視覺取色，全份只用 2～3 個顏色；署名放在最下方</td></tr>
+          <tr><td>5</td><td>【調整尺寸】為付費功能；免費版用【複製設計】再改尺寸與排版，做出不同版本</td></tr>
+          <tr><td>6</td><td>【分享】＞【下載】：海報 PDF（列印）或 PNG（官網、社群）</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>類型</th><th>【元素】搜尋關鍵字</th></tr>
+          <tr><td>宣導圖示</td><td>house icon / key icon / document icon / id card icon / phone icon / shield icon</td></tr>
+          <tr><td>提醒與步驟</td><td>warning badge / check mark badge / step badge / numbered label / arrow</td></tr>
+          <tr><td>標題底框</td><td>ribbon banner / label / rounded rectangle / speech bubble</td></tr>
+          <tr><td>裝飾線條</td><td>divider line / wave line / dotted line / sparkle</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>常用快速鍵</th><th>Windows</th><th>常用快速鍵</th><th>Windows</th></tr>
+          <tr><td>群組／取消群組</td><td>Ctrl＋G／Ctrl＋Shift＋G</td><td>上移一層／下移一層</td><td>Ctrl＋]／Ctrl＋[</td></tr>
+          <tr><td>移動 1px／10px</td><td>方向鍵／Shift＋方向鍵</td><td>新增頁面</td><td>Ctrl＋Enter</td></tr>
+          <tr><td>復原／重做</td><td>Ctrl＋Z／Ctrl＋Shift＋Z</td><td>回到 100%</td><td>Ctrl＋0</td></tr>
+        </table>
+        <div class="content-h2">② 社群貼文文案</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：臉書貼文文案（接續 S1 對話）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請以【公部門社群小編】的角色，依這支宣導影片的腳本，為官方臉書粉絲專頁撰寫貼文文案，搭配影片與海報一起發布。
+請提供 3 則貼文，分別用以下角度切入：
+1. 「情境提問」——用民眾租屋時會遇到的情境開頭
+2. 「重點整理」——條列 3 個步驟，方便快速閱讀
+3. 「溫馨提醒」——親切口吻，提醒屋主也能保護自己的房子
+每則貼文：150 字以內，含 2～3 個 emoji，段落清楚；結尾加上「本影片含 AI 生成內容」與 3 個主題標籤（hashtag）
+- 只用腳本與官網內容，不新增電話、網址、罰則或數字；不使用恐嚇或誇大用語</div>
+        </div>
+        <div class="tip-card warning">⚠️ 發布前檢查：文字與腳本、官網一致；標示「本圖含 AI 生成內容」；海報、資訊圖與影片使用同一角色、同一組顏色，宣導素材才有一致的識別感。</div>
+      </div><!-- u8-e END -->
+    </div><!-- u8 END -->
+
+
+  </div><!-- /content-area -->
+
+  <!-- ===== 右欄：工具列 ===== -->
+  <div class="tool-panel">
+    <div class="tool-section">
+      <div class="tool-section-title">課程範例下載</div>
+      <a class="tool-btn p1-btn" href="https://drive.google.com/drive/folders/1RuTffovuG4dvd6K2Eqaa8GflxBfC034Q" target="_blank">
+        <span class="tool-name">課程範例下載</span>
+      </a>
+      <a class="tool-btn" href="https://land.tycg.gov.tw/cp.aspx?n=22305" target="_blank">
+        <span class="tool-name">本局官網防詐專區</span>
+        <span class="tool-arrow">↗</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">S1～S2 腳本與影片</div>
+      <a class="tool-btn" href="https://gemini.google.com" target="_blank">
+        <span class="tool-name">Gemini</span>
+      </a>
+      <a class="tool-btn" href="https://flow.google.com/" target="_blank">
+        <span class="tool-name">Google Flow</span>
+      </a>
+      <a class="tool-btn" href="https://chatgpt.com" target="_blank">
+        <span class="tool-name">ChatGPT</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">S3 後製配音</div>
+      <a class="tool-btn" href="https://aistudio.google.com/generate-speech?model=gemini-3.8-flash-tts" target="_blank">
+        <span class="tool-name">Google AI Studio（旁白）</span>
+      </a>
+      <a class="tool-btn" href="https://myedit.online" target="_blank">
+        <span class="tool-name">MyEdit</span>
+      </a>
+      <a class="tool-btn" href="https://tts.yating.tw/" target="_blank">
+        <span class="tool-name">雅婷文字轉語音</span>
+      </a>
+      <a class="tool-btn" href="https://ttsmaker.com/" target="_blank">
+        <span class="tool-name">TTSMaker（備用）</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">S3 背景音樂</div>
+      <a class="tool-btn" href="https://gemini.google.com" target="_blank">
+        <span class="tool-name">Gemini 音樂（Lyria 3）</span>
+      </a>
+      <a class="tool-btn" href="https://suno.com" target="_blank">
+        <span class="tool-name">Suno</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">S4 數字人</div>
+      <a class="tool-btn" href="https://www.heygen.com" target="_blank">
+        <span class="tool-name">HeyGen</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">S5 剪輯合成</div>
+      <a class="tool-btn" href="https://www.canva.com" target="_blank">
+        <span class="tool-name">Canva</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">延伸：短影音、資訊圖</div>
+      <a class="tool-btn" href="https://notebooklm.google.com" target="_blank">
+        <span class="tool-name">Gemini Notebook</span>
+      </a>
+      <a class="tool-btn" href="https://zoego99.github.io/vizgo/index2.html" target="_blank">
+        <span class="tool-name">資訊圖 Prompt 生成器</span>
+        <span class="tool-arrow">↗</span>
+      </a>
+    </div>
+  </div><!-- /tool-panel -->
+
+</div><!-- /app-layout -->
+
+<script src="js/p2.js"></script>
+<script>
+  // 進頁面預設顯示第一個單元（避免因未觸發點擊事件導致中間內容區空白）
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      if (typeof showSection === 'function') { showSection('u1'); }
+      document.querySelectorAll('.sidebar .sec-group.open').forEach(function (g) { g.classList.remove('open'); });
+    } catch (e) { /* 若頁面 JS 尚未載入完成則忽略 */ }
+  });
+</script>
+</body>
+</html>
