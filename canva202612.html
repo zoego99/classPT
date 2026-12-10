@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 與 Canva 結合的產品型錄設計實務班｜2027 羊年新春</title>
+<link rel="icon" href="./logo2.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/p2.css">
+<style>
+  /* ===== 本頁：流程圖卡片（沿用 tycg3 樣式） ===== */
+  .flow-steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+  .flow-step{flex:1 1 150px;border:1px solid #d0d7de;border-radius:8px;padding:10px 12px;background:#fafbfc;font-size:14.5px;line-height:1.6;}
+  .flow-step b{display:block;color:#1f3a5f;font-size:15.5px;margin-bottom:2px;}
+  .flow-step span{color:#8a6200;font-weight:700;}
+  .flow-step.ext{background:#fffdf5;border-style:dashed;}
+  .nowrap{white-space:nowrap;}
+  /* ===== 本頁：Memo 回覆建議卡 ===== */
+  .memo-card{border:1px solid #f0dc9a;border-left:4px solid #e0b13a;background:#fffdf5;border-radius:8px;padding:12px 16px;margin:10px 0 20px;font-size:14.5px;line-height:1.75;color:#3a3a3a;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+  .memo-card .memo-title{margin:0 0 6px;font-weight:bold;font-size:15.5px;color:#8a6200;}
+  .memo-card ul{margin:0;padding-left:20px;}
+  .memo-card li{margin-bottom:4px;}
+  .memo-card b{color:#1f3a5f;}
+  .memo-card pre{background:#2b2b2b;color:#e8e8e8;border-radius:6px;padding:7px 12px;white-space:pre-wrap;font-family:Consolas,'Microsoft JhengHei',monospace;font-size:13.5px;line-height:1.6;margin:5px 0 2px;}
+  /* ===== 本頁：Skill 快速用法（有 Skill 時用這個，沒有就用下方提示詞） ===== */
+  .skill-card{border:1px solid #b9d7f0;border-left:4px solid #2f80c4;background:#f4f9fd;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14.5px;line-height:1.7;}
+  .skill-card b{color:#1f5f99;}
+  .skill-card code{background:#e3eef8;padding:1px 5px;border-radius:4px;}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo"><img src="./logo.svg" alt="" class="logo"></div>
+    <div class="nav-text">
+      <span class="nav-title">AI 與 Canva 結合的產品型錄設計實務班｜2027 羊年新春</span>
+      <span class="nav-sub">心怡｜zoego99@gmail.com</span>
+    </div>
+  </a>
+</nav>
+
+<!-- ===== 三欄版面 ===== -->
+<div class="app-layout">
+
+  <!-- ===== 左欄：導覽 ===== -->
+  <div class="sidebar">
+    <div class="sidebar-header">課程單元</div>
+    <div class="sidebar-scroll">
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u1" onclick="showSection('u1')">
+          <span class="sec-num" style="background:var(--sec-1)">1</span>
+          開始前：<br>流程、免費版與 Skill
+        </button>
+        <button class="sec-sub-btn" id="btn-u1-a" onclick="showSub('u1','u1-a')">1.課程流程與作品</button>
+        <button class="sec-sub-btn" id="btn-u1-b" onclick="showSub('u1','u1-b')">2.AI 一句話就有海報，還要 Canva？</button>
+        <button class="sec-sub-btn" id="btn-u1-c" onclick="showSub('u1','u1-c')">3.Canva 免費版：能做與不能做</button>
+        <button class="sec-sub-btn" id="btn-u1-d" onclick="showSub('u1','u1-d')">4.工具、額度與點數</button>
+        <button class="sec-sub-btn" id="btn-u1-e" onclick="showSub('u1','u1-e')">5.情境、素材包與燈號</button>
+        <button class="sec-sub-btn" id="btn-u1-f" onclick="showSub('u1','u1-f')">6.品牌資料卡與 Skill 是什麼</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u2" onclick="showSection('u2')">
+          <span class="sec-num" style="background:var(--sec-3)">2</span>
+          S1 素材準備：<br>全部在 Gemini 完成
+        </button>
+        <button class="sec-sub-btn" id="btn-u2-a" onclick="showSub('u2','u2-a')">1.上傳課程 Skill</button>
+        <button class="sec-sub-btn" id="btn-u2-b" onclick="showSub('u2','u2-b')">2.品牌發想：<br>名稱、故事、資料卡</button>
+        <button class="sec-sub-btn" id="btn-u2-c" onclick="showSub('u2','u2-c')">3.LOGO＋設計理念</button>
+        <button class="sec-sub-btn" id="btn-u2-d" onclick="showSub('u2','u2-d')">4.問：吉祥物方向</button>
+        <button class="sec-sub-btn" id="btn-u2-e" onclick="showSub('u2','u2-e')">5.定：角色設定集</button>
+        <button class="sec-sub-btn" id="btn-u2-f" onclick="showSub('u2','u2-f')">6.定稿圖：<br>2×2 姿勢組圖＋去背</button>
+        <button class="sec-sub-btn" id="btn-u2-g" onclick="showSub('u2','u2-g')">7.新對話：產品照＋去背</button>
+        <button class="sec-sub-btn" id="btn-u2-h" onclick="showSub('u2','u2-h')">8.社群文案</button>
+        <button class="sec-sub-btn" id="btn-u2-i" onclick="showSub('u2','u2-i')">9.情境圖、同色底、海報主視覺</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u3" onclick="showSection('u3')">
+          <span class="sec-num" style="background:var(--sec-4)">3</span>
+          S2 Canva 範本入門：<br>賀年貼文
+        </button>
+        <button class="sec-sub-btn" id="btn-u3-a" onclick="showSub('u3','u3-a')">1.建立設計、介面與社群尺寸</button>
+        <button class="sec-sub-btn" id="btn-u3-b" onclick="showSub('u3','u3-b')">2.品牌工具組：紅金配色</button>
+        <button class="sec-sub-btn" id="btn-u3-c" onclick="showSub('u3','u3-c')">3.從範本開始：賀年貼文</button>
+        <button class="sec-sub-btn" id="btn-u3-d" onclick="showSub('u3','u3-d')">4.Canva AI 魔法文案（示範）</button>
+        <button class="sec-sub-btn" id="btn-u3-e" onclick="showSub('u3','u3-e')">5.下載、改尺寸、GIF 與發布</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u4" onclick="showSection('u4')">
+          <span class="sec-num" style="background:var(--sec-5)">4</span>
+          S3 A4 新春禮盒海報：<br>元素、文案、範本排版
+        </button>
+        <button class="sec-sub-btn" id="btn-u4-a" onclick="showSub('u4','u4-a')">1.快速鍵</button>
+        <button class="sec-sub-btn" id="btn-u4-b" onclick="showSub('u4','u4-b')">2.元素搜尋關鍵字</button>
+        <button class="sec-sub-btn" id="btn-u4-c" onclick="showSub('u4','u4-c')">3.常用元素操作：<br>框架、形狀、疊圖</button>
+        <button class="sec-sub-btn" id="btn-u4-d" onclick="showSub('u4','u4-d')">4.先寫海報文案</button>
+        <button class="sec-sub-btn" id="btn-u4-e" onclick="showSub('u4','u4-e')">5.從範本開始：<br>A4 新春禮盒海報</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u5" onclick="showSection('u5')">
+          <span class="sec-num" style="background:var(--sec-1)">5</span>
+          S4 新春禮盒型錄：<br>多頁設計與輸出
+        </button>
+        <button class="sec-sub-btn" id="btn-u5-a" onclick="showSub('u5','u5-a')">1.型錄規劃與文案</button>
+        <button class="sec-sub-btn" id="btn-u5-b" onclick="showSub('u5','u5-b')">2.建立型錄與封面</button>
+        <button class="sec-sub-btn" id="btn-u5-c" onclick="showSub('u5','u5-c')">3.產品內頁母版與複製頁面</button>
+        <button class="sec-sub-btn" id="btn-u5-d" onclick="showSub('u5','u5-d')">4.規格表與 QR Code</button>
+        <button class="sec-sub-btn" id="btn-u5-e" onclick="showSub('u5','u5-e')">5.選購指南：AI 資訊圖</button>
+        <button class="sec-sub-btn" id="btn-u5-f" onclick="showSub('u5','u5-f')">6.輸出：列印、電子型錄、簡報</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u6" onclick="showSection('u6')">
+          <span class="sec-num" style="background:var(--sec-3)">6</span>
+          S5 Google Flow：<br>角色、片頭與拜年短片
+        </button>
+        <button class="sec-sub-btn" id="btn-u6-a" onclick="showSub('u6','u6-a')">1.Flow 建立角色：AI 整理角色資料</button>
+        <button class="sec-sub-btn" id="btn-u6-b" onclick="showSub('u6','u6-b')">2.試做：Yoyo 拜年片頭</button>
+        <button class="sec-sub-btn" id="btn-u6-c" onclick="showSub('u6','u6-c')">3.3 分鏡拜年腳本</button>
+        <button class="sec-sub-btn" id="btn-u6-d" onclick="showSub('u6','u6-d')">4.Flow 提示詞與分鏡圖</button>
+        <button class="sec-sub-btn" id="btn-u6-e" onclick="showSub('u6','u6-e')">5.影片：動作與表情</button>
+        <button class="sec-sub-btn" id="btn-u6-f" onclick="showSub('u6','u6-f')">6.常見問題與修改</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u7" onclick="showSection('u7')">
+          <span class="sec-num" style="background:var(--sec-5)">7</span>
+          S6 Canva 影片：<br>組合、旁白、字幕與輸出
+        </button>
+        <button class="sec-sub-btn" id="btn-u7-a" onclick="showSub('u7','u7-a')">1.Canva 影片：免費版功能</button>
+        <button class="sec-sub-btn" id="btn-u7-b" onclick="showSub('u7','u7-b')">2.排序、修剪與音量</button>
+        <button class="sec-sub-btn" id="btn-u7-c" onclick="showSub('u7','u7-c')">3.Gemini TTS：整支影片旁白</button>
+        <button class="sec-sub-btn" id="btn-u7-d" onclick="showSub('u7','u7-d')">4.字幕、字卡與文字動畫</button>
+        <button class="sec-sub-btn" id="btn-u7-e" onclick="showSub('u7','u7-e')">5.配樂、輸出與直式版本</button>
+        <button class="sec-sub-btn" id="btn-u7-f" onclick="showSub('u7','u7-f')">6.發布前檢查</button>
+      </div>
+
+      <div class="sec-group">
+        <button class="sec-group-btn" id="btn-u8" onclick="showSection('u8')">
+          <span class="sec-num" style="background:var(--sec-4)">8</span>
+          延伸：<br>Affinity 去背與直式短影音
+        </button>
+        <button class="sec-sub-btn" id="btn-u8-a" onclick="showSub('u8','u8-a')">1.Affinity：保留原圖的去背</button>
+        <button class="sec-sub-btn" id="btn-u8-b" onclick="showSub('u8','u8-b')">2.Gemini Notebook 直式短影音</button>
+      </div>
+
+    </div>
+  </div><!-- /sidebar -->
+
+  <!-- ===== 中欄：主內容 ===== -->
+  <div class="content-area" id="contentArea">
+
+    <!-- ======== U1 開始前 ======== -->
+    <div class="content-section" id="u1">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-1)">1</span>
+        開始前：流程、免費版與 Skill
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 過年前，店家要準備一整套新春素材：賀年貼文、春節海報、禮盒型錄、拜年影片。<br><strong class="pp">- 本課程用同一家店、同一隻羊年吉祥物，從角色定稿一路做到型錄與影片。AI 負責產生素材與文案，Canva 負責組裝、修改、量產與輸出。全程使用免費版。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 知道課程要完成哪些作品、用哪些工具<br>- 說得出「AI 直接出圖」和「Canva 編輯」各自適合做什麼<br>- 知道 Canva 免費版的限制與替代做法<br>- 知道品牌資料卡與 Skill 的用途，完成素材包準備</span></div>
+
+      <!-- u1-a -->
+      <div class="sub-block" id="u1-a">
+        <div class="sec-sub-title">1.課程流程與作品</div>
+        <div class="content-h2">先備齊素材，再進 Canva</div>
+        <div class="flow-steps">
+          <div class="flow-step"><span>S1</span><b>素材準備</b>Gemini＋課程 Skill<br>品牌發想、LOGO、吉祥物<br>產品照、情境圖、社群文案</div>
+          <div class="flow-step"><span>S2</span><b>Canva 範本入門</b>社群尺寸、品牌色<br>從範本做賀年貼文<br>改尺寸、下載 GIF</div>
+          <div class="flow-step"><span>S3</span><b>A4 新春禮盒海報</b>快速鍵、元素搜尋、疊圖<br>先寫文案<br>從海報範本排版</div>
+          <div class="flow-step"><span>S4</span><b>新春禮盒型錄</b>多頁設計、內頁母版<br>規格表、資訊圖<br>列印 PDF、電子型錄</div>
+        </div>
+        <div class="content-h2">影音：S5～S6</div>
+        <div class="flow-steps">
+          <div class="flow-step ext"><span>S5</span><b>Google Flow</b>建立角色、試做片頭<br>3 段拜年短片<br>吉祥物用動作與表情演出</div>
+          <div class="flow-step ext"><span>S6</span><b>Canva 影片</b>Canva 影片＋Gemini TTS<br>整支旁白、字幕<br>字卡動畫、配樂、輸出</div>
+        </div>
+        <table class="data-table">
+          <tr><th>原則</th><th>為什麼</th></tr>
+          <tr><td><strong>素材先備齊</strong></td><td>S1 在 Gemini 把 LOGO、吉祥物、產品照、文案都準備好，進 Canva 後專心學排版，不用邊做邊找素材。</td></tr>
+          <tr><td><strong>同一隻吉祥物串到底</strong></td><td>貼文、海報、型錄、影片都出現同一隻羊，整套素材看起來是同一個品牌。</td></tr>
+          <tr><td><strong>AI 圖片不放正式文字</strong></td><td>- AI 畫的中文容易有錯字、簡體字。<br><span class="pp">- 店名、價格、日期一律在 Canva 打字，明年換生肖時只改文字和角色。</span></td></tr>
+          <tr><td><strong>先看皇冠圖示</strong></td><td>有皇冠的範本、素材、音樂是付費內容，免費帳號下載會有浮水印。</td></tr>
+        </table>
+        <div class="content-h2">單元與作品</div>
+        <table class="data-table">
+          <tr><th>序號</th><th>單元</th><th>完成作品</th></tr>
+          <tr><td>1</td><td>開始前</td><td>了解流程、免費版限制</td></tr>
+          <tr><td>2</td><td>S1 素材準備</td><td>品牌名稱與故事、資料卡、LOGO、吉祥物去背素材、產品去背圖、情境圖、海報主視覺、社群文案</td></tr>
+          <tr><td>3</td><td>S2 Canva 範本入門</td><td>1:1 賀年貼文＋4:5 版本、動態 GIF</td></tr>
+          <tr><td>4</td><td>S3 A4 新春禮盒海報</td><td>A4 新春禮盒海報（列印 PDF）</td></tr>
+          <tr><td>5</td><td>S4 新春禮盒型錄</td><td>6 頁 A4 型錄（列印 PDF＋電子型錄連結）</td></tr>
+          <tr><td>6</td><td>S5 Google Flow</td><td>Flow 角色、拜年片頭、3 段拜年短片</td></tr>
+          <tr><td>7</td><td>S6 Canva 影片</td><td>16:9 拜年影片、9:16 直式版本</td></tr>
+          <tr><td>8</td><td>延伸</td><td>Affinity 去背、直式短影音（課後自學）</td></tr>
+        </table>
+      </div><!-- u1-a END -->
+
+      <!-- u1-b -->
+      <div class="sub-block" id="u1-b">
+        <div class="sec-sub-title">2.AI 一句話就有海報，還要 Canva？</div>
+        <div class="tip-card info"><strong>AI 直接生成的海報是一張「圖」，Canva 做的是一份「可以改的設計」。</strong>兩者不是二選一：AI 負責產生素材與點子，Canva 負責把素材組起來、改得動、做得多、印得出來。</div>
+        <table class="data-table">
+          <tr><th>工作需求</th><th>AI 一句話出圖</th><th>Canva</th></tr>
+          <tr><td>價格從 680 改成 650</td><td>要整張重新生成，其他地方可能跟著變</td><td>點兩下文字，改完就好</td></tr>
+          <tr><td>中文字正確</td><td>常有錯字、簡體字、多出來的字</td><td>自己打字，一定正確</td></tr>
+          <tr><td>同一套風格做 10 張</td><td>每次生成風格都不太一樣</td><td>複製頁面，只換內容</td></tr>
+          <tr><td>1:1、4:5、A4、16:9 多種尺寸</td><td>每個尺寸都要重新生成</td><td>複製元素到新尺寸重排</td></tr>
+          <tr><td>多頁型錄、影片剪輯</td><td>做不到，或很難控制</td><td>多頁、時間軸、字幕都能做</td></tr>
+          <tr><td>交給同事接手修改</td><td>只有一張圖，改不了</td><td>分享編輯連結，一起改</td></tr>
+          <tr><td>沒有想法、需要靈感</td><td>✅ 很快給出多種方向</td><td>要自己找範本</td></tr>
+          <tr><td>產生插圖、角色、情境照</td><td>✅ 最擅長</td><td>免費素材有限</td></tr>
+        </table>
+        <div class="content-h2">課堂小挑戰：改一個價格</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>在 Gemini 輸入：「幫我做一張福羊茶舖新春禮盒海報，洋洋得意烏龍禮盒 NT$680」</td></tr>
+          <tr><td>2</td><td>接著輸入：「價格改成 NT$650，其他完全不要變」</td></tr>
+          <tr><td>3</td><td>比較兩張圖：吉祥物、排版、其他文字有沒有跟著變？價格有沒有寫對？</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 結論：</strong>一次性、不會再改的圖，AI 直接出圖就夠了；要正確、要改版、要做成一整套，就交給 Canva。這門課學的就是「AI 出素材 → Canva 組裝」的合作方式。</div>
+      </div><!-- u1-b END -->
+
+      <!-- u1-c -->
+      <div class="sub-block" id="u1-c">
+        <div class="sec-sub-title">3.Canva 免費版：能做與不能做</div>
+        <table class="data-table">
+          <tr><th>功能</th><th>免費版</th><th>本課程的做法</th></tr>
+          <tr><td>範本、文字、元素、照片、上傳自己的圖片</td><td>✅（沒有皇冠圖示的項目）</td><td>S2～S4 主練習</td></tr>
+          <tr><td>多頁設計、表格、QR 碼、分享連結</td><td>✅</td><td>S4 型錄</td></tr>
+          <tr><td>品牌工具組</td><td>✅ 1 組，最多 3 個顏色</td><td>只能設顏色：設定「紅、金、米白」（3-2）</td></tr>
+          <tr><td>影片多軌時間軸、自動字幕</td><td>✅</td><td>S6</td></tr>
+          <tr><td>下載 PNG、JPG、PDF、MP4、PPTX</td><td>✅</td><td>各單元輸出</td></tr>
+          <tr><td>Canva AI（魔法文案、生成圖片等）</td><td>⚠️ 每月有次數上限</td><td>只示範 1 次；文案改用 Gemini</td></tr>
+          <tr><td>背景移除（去背）</td><td>❌</td><td>同色底（2-9）、講師的去背切圖工具（2-7）；真實照片用 Affinity（8-1）</td></tr>
+          <tr><td>大量建立（用表格一次產生多頁）</td><td>❌</td><td>做好一頁母版，【複製頁面】逐頁替換（5-3）</td></tr>
+          <tr><td>一鍵調整尺寸</td><td>❌</td><td>複製元素到新尺寸，手動重排（3-5）</td></tr>
+          <tr><td>下載透明背景 PNG、印刷用 CMYK</td><td>❌</td><td>去背交給其他工具；列印用 PDF 標準色彩</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 皇冠圖示＝付費內容：</strong>搜尋範本或元素時，先在篩選條件選【免費】；下載前，下載視窗會提醒設計中有沒有付費項目。功能與名稱以上課當天的 Canva 畫面為準。</div>
+      </div><!-- u1-c END -->
+
+      <!-- u1-d -->
+      <div class="sub-block" id="u1-d">
+        <div class="sec-sub-title">4.工具、額度與點數</div>
+        <table class="data-table">
+          <tr><th>工具</th><th>用途</th><th>帳號</th><th>免費額度</th></tr>
+          <tr><td>Canva</td><td>貼文、海報、型錄、影片剪輯</td><td>用 Google 帳號登入</td><td>基本功能可以；AI 每月約 20 次</td></tr>
+          <tr><td>Gemini</td><td>S1 所有素材：資料卡、LOGO、吉祥物、產品照、情境圖、文案（Skill）</td><td>Google 帳號</td><td>有每日上限</td></tr>
+          <tr><td>Google Flow</td><td>S5 才使用：角色、片頭、分鏡圖、影片</td><td>Google 帳號（須滿 18 歲）</td><td>圖片不扣點；影片每日 50 點</td></tr>
+          <tr><td>去背切圖工具</td><td>LOGO、吉祥物、產品去背與切圖（純色背景）</td><td>免登入</td><td>可以（講師自製網頁）</td></tr>
+          <tr><td>ChatGPT</td><td>產品組圖（2-7）；LOGO、吉祥物組圖的備案（2-3、2-6）；去背比較示範（講師）、資訊圖比較</td><td>OpenAI 帳號</td><td>每日生圖數量有限</td></tr>
+          <tr><td>Google AI Studio</td><td>Gemini TTS 整支影片旁白</td><td>Google 帳號</td><td>可以</td></tr>
+          <tr><td>資訊圖 Prompt 生成器</td><td>資訊圖視覺風格提示詞</td><td>免登入</td><td>可以（講師自製網頁）</td></tr>
+          <tr><td>Affinity（延伸）</td><td>保留原圖的去背</td><td>Canva 帳號登入</td><td>修圖、去背、匯出免費</td></tr>
+        </table>
+        <div class="content-h2">Canva AI 額度怎麼用</div>
+        <div class="tip-card note">魔法文案、Canva AI 生成圖片等功能共用每月額度，免費版約 20 次，每月重設；任務越複雜扣得越多。<strong>課堂上每人只用 1～2 次</strong>，大量的文案與圖片改在 Gemini 完成。Gemini 每日也有生圖上限，S1 不滿意時先修改提示詞，不要一直重新生成。</div>
+        <div class="content-h2">S5 的 Flow 影片點數分配（每天 50 點，隔天重置）</div>
+        <table class="data-table">
+          <tr><th>用途</th><th>模型</th><th>點數</th></tr>
+          <tr><td>試做片頭 1 段（6-2）</td><td>Veo 3.4 Lite</td><td>10 點</td></tr>
+          <tr><td>拜年短片 3 段（3 × 8 秒＝24 秒）</td><td>Veo 3.4 Lite</td><td>30 點</td></tr>
+          <tr><td>重做 1 次</td><td>Veo 3.4 Lite</td><td>10 點</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 模型版本與點數以畫面為準，生成前看一下按鈕旁顯示的點數。尖峰時段可能無法生成影片（仍可生成圖片），先做圖片，晚一點再生成影片。</div>
+      </div><!-- u1-d END -->
+
+      <!-- u1-e -->
+      <div class="sub-block" id="u1-e">
+        <div class="sec-sub-title">5.情境、素材包與燈號</div>
+        <div class="tip-card info"><strong>課堂情境：虛構店家「福羊茶舖」</strong>的 2027 丁未羊年新春宣傳。店家與產品都是課堂模擬，全班先用這個範例跟著做。<strong>本課程主題固定為新春</strong>，品牌與產品可以換成自己的，在 2-2 建立自己的品牌資料卡，後面流程都一樣；其他節日的應用，課後依同樣流程調整。</div>
+        <table class="data-table">
+          <tr><th>課堂模擬資料</th><th>內容</th></tr>
+          <tr><td>店家</td><td>福羊茶舖，台灣茶葉專賣，主打送禮</td></tr>
+          <tr><td>新春禮盒</td><td>「洋洋得意」烏龍禮盒 NT$680／「三羊開泰」綜合茶禮 NT$1,280／「喜氣洋洋」花茶隨手禮 NT$350</td></tr>
+          <tr><td>春節營業</td><td>除夕～初三公休，初四起正常營業</td></tr>
+          <tr><td>品牌色</td><td>喜慶紅 #C8102E、金色 #D4A017、米白 #FFF6E5</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>素材包檔案</th><th>內容</th><th>用在哪裡</th></tr>
+          <tr><td>1-1-Canva課程Skill組合包.zip</td><td>4 個課程 Skill（2-1）</td><td>S1 上傳到 Gemini</td></tr>
+          <tr><td>1-2-福羊茶舖_品牌資料卡.txt</td><td>範例資料卡（與 2-2 頁面相同，備用）</td><td>貼在每段提示詞最後</td></tr>
+          <tr><td>1-2b-品牌資料卡_空白範本.txt</td><td>空白資料卡（與 2-2 頁面相同，備用）</td><td>同上</td></tr>
+          <tr><td>1-3-福羊茶舖_LOGO.png</td><td>範例 LOGO 圖形，沒有文字（2-3 生成不理想時使用）</td><td>貼文、海報、型錄、產品照</td></tr>
+          <tr><td>2-7-產品組圖.png</td><td>範例產品組圖 2×2，透明背景（2-7 生成不理想時使用）</td><td>切成 4 張去背圖：情境圖、型錄</td></tr>
+          <tr><td>講師備用素材</td><td>吉祥物組圖、情境圖、分鏡圖、3 段影片、旁白音檔</td><td>生成失敗或額度用完時接手</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 燈號：</strong>
+          <ul>
+            <li>吉祥物用原創角色；<strong>不使用卡通、動畫、遊戲角色或其他品牌的吉祥物</strong>，也不要在提示詞寫「像○○一樣」。</li>
+            <li>不使用藝人、網紅或朋友的照片當角色；吉祥物一律用原創的虛構角色。</li>
+            <li>客戶名單、訂單資料不上傳到 AI 工具（🔴 紅燈）。</li>
+            <li>對外發布的圖片與影片，標示「本內容含 AI 生成」。</li>
+          </ul>
+        </div>
+      </div><!-- u1-e END -->
+
+      <!-- u1-f -->
+      <div class="sub-block" id="u1-f">
+        <div class="sec-sub-title">6.品牌資料卡與 Skill 是什麼</div>
+        <table class="data-table">
+          <tr><th>名稱</th><th>是什麼</th><th>什麼時候用</th></tr>
+          <tr><td><strong>品牌資料卡</strong></td><td>品牌的「身分證」：品牌名稱、標語、品牌故事、產品、價格、品牌色。每段提示詞最後都貼上它，AI 就不會亂編</td><td>S1 第二步建立（2-2），之後每段提示詞都用</td></tr>
+          <tr><td><strong>Skill</strong></td><td>把常用的提示詞和規則存進 Gemini，輸入 <code>@</code> 就能叫出來，不用每次貼長提示詞</td><td>S1 第一步上傳（2-1），之後品牌發想、LOGO、產品照、文案都會用到</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 操作補充：</strong>【】內為可修改範例；以「/」分隔的項目請保留一個，沒有想法就採用第一項。重要成果只需保存 01-品牌資料卡.txt、02-吉祥物設定集.md、03-影片分鏡腳本.md，新對話只上傳當次需要的資料。</div>
+      </div><!-- u1-f END -->
+    </div><!-- u1 END -->
+
+
+    <!-- ======== U2 S1 素材準備 ======== -->
+    <div class="content-section" id="u2">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-3)">2</span>
+        S1 素材準備：全部在 Gemini 完成
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 開始做設計前，先把會用到的素材全部備齊。順序和真實的品牌建立一樣：<strong>品牌名稱與故事 → LOGO → 吉祥物</strong>，再做產品照、文案、情境圖。<br><strong class="blue">- 全部在 Gemini 完成：先上傳課程 Skill，再發想品牌、建立品牌資料卡，依序產出各種素材；需要透明背景的圖用去背工具處理。S2 開始進 Canva 時，素材已經齊全。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 上傳課程 Skill，完成品牌名稱、標語、品牌故事與品牌資料卡<br>- 完成 LOGO 與設計理念、吉祥物 2×2 組圖與 4 張去背素材<br>- 完成產品照與去背圖、Facebook 貼文與圖卡文字，知道 FB／IG／LINE 的差別<br>- 完成情境圖、同色底、海報主視覺</span></div>
+
+      <!-- u2-a -->
+      <div class="sub-block" id="u2-a">
+        <div class="sec-sub-title">1.上傳課程 Skill</div>
+        <div class="tip-card info"><strong>為什麼先裝 Skill？</strong>接下來的品牌發想、LOGO、產品照、文案，每次都要貼一長串規則。Skill 把這些規則存起來，之後只要輸入 <code>@Skill 名稱</code>，再貼資料卡、補一句這次要做什麼就好。吉祥物（2-4～2-6）比較需要來回討論，用一般對話完成。</div>
+        
+        <table class="data-table">
+          <tr><th>Skill</th><th>做什麼</th><th>課程中用在</th></tr>
+          <tr><td><code>canva-1-brand</code></td><td>品牌發想（名稱、標語、品牌故事）、品牌資料卡、LOGO＋設計理念</td><td>2-2、2-3</td></tr>
+          <tr><td><code>canva-2-product</code></td><td>A1 產品組圖（2×2）、A2 單張產品照：寫 ChatGPT 透明背景提示詞／B 主題情境圖／C 同色底產品圖</td><td>2-7、2-9</td></tr>
+          <tr><td><code>canva-3-copy</code></td><td>祝福語、貼文、海報文字、型錄文案、影片字卡</td><td>2-8、4-4、5-1、7-4</td></tr>
+          <tr><td><code>canva-4-infographic</code></td><td>選購指南等資訊圖（底部留白給 Canva）</td><td>5-5</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Gemini，名稱以畫面為準）</th></tr>
+          <tr><td>1</td><td>下載「1-1-Canva課程Skill組合包.zip」→ 按右鍵【解壓縮全部】，裡面有 4 個 zip 檔</td></tr>
+          <tr><td>2</td><td>開啟 Gemini → 左下角【設定與說明】＞【Skills】→【上傳】→ 依序上傳 4 個 zip<br><strong>不要上傳組合包本身</strong>，只上傳裡面的 4 個 zip</td></tr>
+          <tr><td>3</td><td>開新對話 → 輸入 <code>@</code>，清單中出現 4 個 canva Skill 就完成</td></tr>
+        </table>
+        <div class="skill-card"><b>🔹 叫用方式</b>：<code>@canva-3-copy</code> → 貼上品牌資料卡 → 換行補一句「幫我寫……」→ 送出。沒有貼資料卡時，Skill 會先問「用範例，還是你自己的品牌」。<br><b>🔹 本頁的藍色卡片＝Skill 快速用法</b>；Skill 叫不出來時，改用卡片下方的完整提示詞，並在最後貼上品牌資料卡，結果相同。</div>
+        <div class="tip-card warning">⚠️ 輸入 <code>@</code> 沒有出現 Skill 清單時，改輸入 <code>/</code> 試試看，以當時介面為準。</div>
+        <div class="content-h2">哪些步驟開新對話？要提供什麼？</div>
+        <div class="tip-card info"><strong>原則：一個主題一個對話。</strong>同一個主題留在同一個對話，AI 記得前面的內容，不用重新附圖、貼資料；換主題才開新對話，避免圖片和規則堆太多，回覆變慢，或把上一個 Skill 的規則混進來。<br><strong>怎麼知道做到哪裡？</strong>Skill 每次回覆的最後一行會顯示「📍 進度：第幾步／共幾步｜下一步」；出現「✅ 已完成」，就照它寫的下一步繼續。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>對話</th><th>怎麼開始</th><th>要提供什麼</th><th>改用 Canva AI？</th></tr>
+          <tr><td>2-2 品牌發想</td><td><strong>新對話</strong>：對話 ① 品牌</td><td><code>@canva-1-brand</code></td><td>不用（回覆 A 用課程範例；回覆 B 自己發想）</td><td>✅ 可以（Canva AI 對話）；沒有 Skill，每次要貼長提示詞</td></tr>
+          <tr><td>2-3 LOGO</td><td>接續對話 ①</td><td>回覆「設計 LOGO」</td><td>不用</td><td>⚠️ 可以生圖，扣付費級額度；畫字一樣會出錯</td></tr>
+          <tr><td>2-4～2-6 吉祥物</td><td>接續對話 ①</td><td>不用 Skill，貼講義的提示詞</td><td>不用（AI 已經知道品牌故事和 LOGO）</td><td>⚠️ 設定集可以；組圖的角色一致性較弱【推測】，免費版不能去背</td></tr>
+          <tr><td>2-7 產品組圖</td><td><strong>新對話</strong>：對話 ② 產品（Gemini 寫提示詞）→ ChatGPT 生圖</td><td><code>@canva-2-product 模式 A1</code></td><td>Gemini：貼上「01-品牌資料卡.txt」的內容；ChatGPT：附上「2-3-LOGO」圖</td><td>⚠️ 可以生圖；免費版不能下載透明背景 PNG</td></tr>
+          <tr><td>2-8 社群文案</td><td><strong>新對話</strong>：對話 ③ 文案</td><td><code>@canva-3-copy</code></td><td>貼上「01-品牌資料卡.txt」的內容</td><td>✅ 可以（魔法文案、Canva AI）</td></tr>
+          <tr><td>2-9 情境圖、同色底</td><td>接續對話 ②</td><td>回覆「模式 B」或「模式 C」</td><td>附上一張 2-7 切好的產品圖</td><td>⚠️ 可以生圖，每張扣額度</td></tr>
+          <tr><td>2-9 海報主視覺</td><td>接續對話 ①</td><td>不用 Skill，貼講義的提示詞</td><td>附上「定稿_Yoyo組圖」＋「1-拜年.png」</td><td>⚠️ 可以生圖，每張扣額度</td></tr>
+          <tr><td>4-4 海報文案、5-1 型錄文案</td><td>接續對話 ③</td><td>直接說要寫什麼</td><td>不用</td><td>✅ 可以</td></tr>
+          <tr><td>5-5 選購指南</td><td><strong>新對話</strong>：對話 ④ 資訊圖</td><td><code>@canva-4-infographic</code></td><td>貼上品牌資料卡＋資訊圖 Prompt 生成器的視覺風格；可附吉祥物組圖</td><td>⚠️ 可以生成，扣付費級額度</td></tr>
+          <tr><td>6-1、6-3、6-4 影片腳本與 Flow 提示詞</td><td>接續對話 ①</td><td>不用 Skill，貼講義的提示詞</td><td>不用</td><td>✅ 文字可以；影片仍在 Flow 生成</td></tr>
+          <tr><td>7-3 旁白、7-4 字卡</td><td>7-3 接續對話 ①；7-4 接續對話 ③</td><td>7-3 貼講義提示詞；7-4 直接說要寫字卡</td><td>7-4 貼上「03-影片分鏡腳本.md」的內容</td><td>7-4 ✅ 可以；7-3 用 Canva 內建 AI 語音【以畫面為準】</td></tr>
+        </table>
+        <div class="tip-card info"><strong>為什麼不全部用 Canva AI？</strong>Canva 免費版每月最多 200 次標準 AI 工具，或 20 次付費級 AI 工具（生圖屬於付費級）；付費版約為免費版的 20 倍。生成失敗、不滿意重做也都會扣額度。S1 一個人就要生 10 張以上的圖，免費版很快用完，所以課堂用 Gemini、ChatGPT 準備素材，Canva AI 由講師用付費版示範 1～2 次。額度以帳號的用量頁面為準。</div>
+        <div class="tip-card note"><strong>📍 對話不見或變得太慢時：</strong>開新對話，依要做的事提供檔案，就能接著做，不用從頭來：<br>- 品牌相關：貼上「01-品牌資料卡.txt」的內容＋附上「2-3-LOGO」圖<br>- 吉祥物、影片：再加上「02-吉祥物設定集.md」（做影片時再加「03-影片分鏡腳本.md」）<br>- 產品相關：再附上切好的產品圖<br>這也是 S1 要保存這幾個檔案的原因。</div>
+      </div><!-- u2-a END -->
+
+      <!-- u2-b -->
+      <div class="sub-block" id="u2-b">
+        <div class="sec-sub-title">2.品牌發想：名稱、故事、資料卡</div>
+        <div class="tip-card info"><strong>品牌資料卡是什麼？</strong>把品牌名稱、標語、品牌故事、產品、價格、品牌色整理成一張卡，之後每段提示詞最後都貼上它，AI 就不會亂編。<br><strong>為什麼從品牌開始？</strong>真實的品牌是先有名稱和故事，才有 LOGO，再有吉祥物。品牌故事決定 LOGO 和吉祥物的個性，也會直接用在型錄封底、社群貼文和影片旁白。<strong>本課程主題固定為 2027 新春</strong>，品牌和產品可以換成自己的。</div>
+        <div class="flow-steps">
+          <div class="flow-step"><span>①</span><b>產業與產品</b>賣什麼、賣給誰<br>品牌個性選 3 個</div>
+          <div class="flow-step"><span>②</span><b>名稱＋標語</b>AI 提出 3 組<br>選一組或修改</div>
+          <div class="flow-step"><span>③</span><b>品牌故事</b>起源 → 堅持 → 願景<br>150 字內</div>
+          <div class="flow-step"><span>④</span><b>品牌資料卡</b>整理成一張卡<br>存成 01-品牌資料卡.txt</div>
+        </div>
+        <div class="content-h2">做法：執行 @canva-1-brand（全班都用這個方法）</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Gemini）</th></tr>
+          <tr><td>1</td><td>開新對話，輸入 <code>@canva-1-brand</code> → 送出</td></tr>
+          <tr><td>2</td><td>AI 問「要用哪一種方式開始？」<br>- 回覆 <strong>A</strong>：使用課程範例「福羊茶舖」，AI 直接給出範例資料卡 → 跳到步驟 6<br>- 回覆 <strong>B</strong>：從零發想自己的品牌 → 繼續步驟 3</td></tr>
+          <tr><td>3</td><td>AI 一次問 6 個問題 → 逐題回答，或回覆「照建議」</td></tr>
+          <tr><td>4</td><td>AI 提出 3 組「品牌名稱＋標語」→ 回覆要哪一組（例如「選第 2 組」）</td></tr>
+          <tr><td>5</td><td>AI 寫出品牌故事、建議品牌色，並整理成品牌資料卡</td></tr>
+          <tr><td>6</td><td>複製資料卡 → 開啟記事本貼上 → 另存為「01-品牌資料卡.txt」（編碼 UTF-8）<br><strong>這個對話先不要關</strong>，2-3 接著做 LOGO</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>品牌名稱好念、好記嗎？【】內是 AI 建議的模擬內容，要不要改？品牌故事有沒有得獎、認證這類需要證明的內容？有就刪掉。之後每段提示詞最後的【品牌資料】，都貼這張卡。</div>
+        <div class="content-h2">備用：Skill 叫不出來時（擇一）</div>
+        <table class="data-table">
+          <tr><th>情況</th><th>改用</th></tr>
+          <tr><td>跟著課程範例</td><td>複製下方「範例資料卡」直接存檔，效果和步驟 2 回覆 A 相同</td></tr>
+          <tr><td>想從零發想</td><td>複製下方「品牌發想提示詞」貼到 Gemini，效果和步驟 2 回覆 B 相同</td></tr>
+          <tr><td>已經有自己的品牌</td><td>複製下方「空白資料卡」，自己把【】填上</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📄 範例資料卡（這是「結果」，直接複製存檔，不用貼給 AI）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">【品牌資料卡】
+品牌名稱：【福羊茶舖】
+品牌標語：【一杯好茶，福氣洋洋】
+產業與定位：【台灣茶葉專賣，主打送禮】
+品牌個性：【溫暖親切、在地傳承、精緻用心】
+品牌故事：【福羊茶舖從巷口的一間小茶行開始，最初只想讓街坊鄰居喝到一杯安心的台灣茶。我們親自挑茶、慢慢焙火，把每一盒茶都當成要送給家人的禮物來包裝。希望每逢佳節，福羊的茶都能替你把心意和祝福，好好送到重要的人手上。】
+主題活動：2027 丁未羊年新春
+產品：
+1. 【洋洋得意 烏龍禮盒】｜【NT$680】｜【深焙烏龍，香氣溫潤】｜【長輩送禮】
+2. 【三羊開泰 綜合茶禮】｜【NT$1,280】｜【三款台灣茶一次品嚐】｜【客戶、公司送禮】
+3. 【喜氣洋洋 花茶隨手禮】｜【NT$350】｜【輕巧好提，花香清爽】｜【拜年伴手禮】
+營業或活動資訊：【除夕～初三公休，初四起正常營業】
+主要客群：【老顧客與送禮族群】
+品牌色：主色【#C8102E 喜慶紅】、強調色【#D4A017 金色】、輔色【#FFF6E5 米白】
+語氣：【喜慶、溫暖、親切，可用「羊」「洋」諧音】
+LOGO：（2-3 完成後補上）
+吉祥物：【羊羊 Yoyo】（2-5 完成後補上外觀）</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 品牌發想提示詞（Skill 叫不出來時，貼到 Gemini）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我要建立一個新品牌，準備 2027 新春宣傳素材。請分階段進行，每個階段結束都停下來等我回覆：
+1. 一次問我以下問題，每題附建議答案：產業與產品；主打產品 1～3 項（名稱、價格、特色、適合誰）；主要客群；品牌個性選 3 個（專業可靠/溫暖親切/年輕潮流/健康天然/精緻用心/在地傳承/創新突破/幽默俏皮）；想讓顧客記住的一件事；春節營業資訊。
+2. 提出 3 組「品牌名稱（2～6 字）＋標語（12 字內）」，附名稱由來，標出推薦。
+3. 寫 150 字內的品牌故事（起源 → 堅持 → 願景），建議 3 個品牌色並附色碼。
+4. 用下方格式輸出品牌資料卡，整張放在一個程式碼區塊。
+我沒想法或回覆「照建議」的內容，由你提供模擬建議（產品名稱、價格、營業資訊、創立年份等），放在【】內讓我決定是否修改；不要寫得獎紀錄、認證。
+
+品牌資料卡
+品牌名稱：
+品牌標語：
+產業與定位：
+品牌個性：
+品牌故事：
+主題活動：2027 丁未羊年新春
+產品：
+1. 名稱｜價格｜特色｜適合對象
+2. 名稱｜價格｜特色｜適合對象
+3. 名稱｜價格｜特色｜適合對象
+營業或活動資訊：
+主要客群：
+品牌色：主色#、強調色#、輔色#
+語氣：
+LOGO：（2-3 完成後補上）
+吉祥物：（2-5 完成後補上）</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📄 空白資料卡（已有品牌時自己填寫）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">【品牌資料卡】
+品牌名稱：【】
+品牌標語：【】
+產業與定位：【】
+品牌個性：【3 個詞】
+品牌故事：【150 字內：起源 → 堅持 → 願景】
+主題活動：2027 丁未羊年新春
+產品：
+1. 【名稱】｜【價格】｜【特色】｜【適合對象】
+2. 【名稱】｜【價格】｜【特色】｜【適合對象】
+3. 【名稱】｜【價格】｜【特色】｜【適合對象】
+營業或活動資訊：【】
+主要客群：【】
+品牌色：主色【#】、強調色【#】、輔色【#】
+語氣：【】
+LOGO：（2-3 完成後補上）
+吉祥物：（2-5 完成後補上）</div>
+        </div>
+        <div class="tip-card warning">⚠️ <strong>【】＝AI 建議的模擬內容</strong>：課堂練習可以直接使用或修改。用在真實品牌時，價格、營業時間、規格這些顧客會照著做的資訊，一定要換成正確資料。</div>
+      </div><!-- u2-b END -->
+
+      <!-- u2-c -->
+      <div class="sub-block" id="u2-c">
+        <div class="sec-sub-title">3.LOGO＋設計理念</div>
+        <div class="tip-card info"><strong>LOGO 只做圖形，不放字：</strong>AI 畫的中文容易寫錯（例如「舖」變成「鋪」）。LOGO 只生成圖形，品牌名稱在 S2 用 Canva 字型打上，和圖形組成「LOGO 組合」（3-3）。<br><strong>圖形主角選「角色」：</strong>LOGO 的角色就是吉祥物的原型，2-4 直接把它做成立體吉祥物，LOGO 和吉祥物自然是同一個角色。不管什麼品牌都適用：茶舖可以是小羊，麵包店可以是擬人化的麵包。</div>
+        <div class="flow-steps">
+          <div class="flow-step"><span>①</span><b>選擇題</b>風格、圖形主角、畫風<br>沒想法回覆「你幫我決定」</div>
+          <div class="flow-step"><span>②</span><b>LOGO 圖形</b>沒有文字、3D 角色<br>LOGO 角色＝吉祥物原型</div>
+          <div class="flow-step"><span>③</span><b>設計理念</b>建議字型風格<br>角色原型 3 點</div>
+        </div>
+        <div class="tip-card note"><strong>📍 沒想法就回覆「你幫我決定」：</strong>AI 會採用推薦組合「可愛療癒＋角色＋3D 立體公仔」，畫面最吸睛，也和 2-4 的立體吉祥物最搭。課堂是模擬品牌，先不用考慮印刷；用在真實品牌時，再請 AI 加做一張扁平版給名片、印章使用。</div>
+        <div class="skill-card"><b>🔹 Skill 快速用法</b>：在 2-2 的對話接著回覆「設計 LOGO」；新對話則輸入 <code>@canva-1-brand</code> → 貼上品牌資料卡 → 補一句「直接設計 LOGO」。AI 先出選擇題，回覆「1A、2A、3A」或「你幫我決定」。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：LOGO＋設計理念（沒有 Skill 時）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依品牌資料設計一個只有圖形的 LOGO，生成一張圖。
+- 風格：【可愛療癒/溫暖親切/東方典雅/俏皮活潑/簡約現代】；畫風：【3D 立體公仔，毛絨或黏土質感、柔和光影/立體燙金浮雕/手繪水彩/扁平向量】
+- 圖形主角：【角色：從品牌名稱、主題或產品挑一個角色，畫成 Q 版頭像或半身，可以拿著代表產品/產品或原料符號】
+- 畫面要吸睛，不用考慮印刷限制
+- 完全不出現文字、字母、數字、印章字或書法字
+- 一個完整、輪廓清楚的圖形，縮小到名片大小也看得出是什麼；有明確風格，不用回紋框或傳統圓章
+- 1:1，純白色背景，圖形置中，四周保留空間；使用品牌色，角色身上不用綠色
+- 不模仿任何現有品牌、卡通或動漫角色
+生成後寫設計理念約 150 字：圖形意涵、色彩意涵（附色碼）、如何呼應品牌個性、品牌名稱建議用哪一類字型。圖形是角色時，再寫「角色原型」3 點：角色是什麼、臉型與五官特徵、配色與辨識重點。最後用一句話摘要 LOGO，讓我貼回資料卡的「LOGO：」。
+
+# 品牌資料
+【貼上你的品牌資料卡（2-2 建立；課堂範例：1-2-福羊茶舖_品牌資料卡.txt）】</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>檢查：有沒有出現文字或亂碼？縮小看還認得出來嗎？有就追問「完全不要文字，只要圖形」</td></tr>
+          <tr><td>2</td><td>下載，檔名「2-3-LOGO_品牌名稱」；把 AI 給的一句話摘要貼到資料卡的「LOGO：」一行</td></tr>
+          <tr><td>3</td><td>設計理念存成「2-3-LOGO設計理念.txt」：<strong>建議字型</strong>在 3-2 挑 Canva 字型時用；<strong>角色原型</strong>在 2-4 設計吉祥物時用</td></tr>
+          <tr><td>4</td><td>開啟右欄【去背切圖工具】→ 上傳 LOGO →【格數】選【1 格・單張】，工具會自動偵測白色背景並去除 → 按【⬇ 單張】下載透明 PNG</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 ChatGPT 備案（不滿意 Gemini 的結果時）：</strong>Skill 生成 LOGO 前，會先給一段「LOGO 生圖提示詞」。複製這段，貼到 ChatGPT 生成，兩張比較後選一張。<br>- ChatGPT 免費版的生圖次數很少（官方沒有公布次數），一次貼完整提示詞，不要反覆小修改。<br>- 不管選哪一張，下載後後面的步驟都一樣：上傳到 Gemini 當參考圖，Gemini 就會照著畫。</div>
+        <div class="tip-card warning">⚠️ LOGO 裡有白色部分（例如白色羊毛）時，去背工具可能會連同白色一起刪掉。預覽切到【深色】檢查；被刪掉時，保持不勾選【挖空內部背景】，或保留白底版本，放在淺色背景上使用。</div>
+      </div><!-- u2-c END -->
+
+      <!-- u2-d -->
+      <div class="sub-block" id="u2-d">
+        <div class="sec-sub-title">4.問：吉祥物方向</div>
+        <div class="tip-card info"><strong>吉祥物＝把 LOGO 的角色做成立體角色：</strong>外觀、配色照 LOGO，個性來自品牌故事。LOGO 不是角色（產品符號）時，依品牌故事設計，配色延續 LOGO。<strong>接續 2-3 的對話（對話 ① 品牌）</strong>：AI 已經知道品牌故事和 LOGO，直接貼下方提示詞，不用重新附圖或貼資料卡。2-4～2-6 都在這個對話完成，之後 6-1、6-3、6-4 也接這個對話。<br>不小心關掉對話時：開新對話，附上 2-3 的 LOGO，把【角色原型】換成 2-3 設計理念的「角色原型」3 點，最後貼上品牌資料卡。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 問：GPS＋吉祥物方向＋AI 反問（接續 LOGO 的對話）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">先不要生成圖片。
+以剛才設計的 LOGO 角色為原型，設計品牌吉祥物，2027 新春開始使用。
+角色原型：【沿用剛才設計理念的角色原型】
+# GPS
+G 目標：讓品牌客群看到吉祥物就想到品牌；外觀與配色延續 LOGO，個性延續品牌故事。
+P 背景：用於【社群貼文、門市海報、產品型錄及拜年短片】，觀眾多在手機觀看。
+S 成果：和 LOGO 一看就是同一個角色、可重複應用的立體吉祥物；影片中只以動作與表情演出，不說話。
+# 請協助
+1. 依品牌個性與品牌故事，說明角色應傳達的 3 個核心感受。
+2. 提出 3 種設計方向：都保留 LOGO 角色的臉型、五官與配色，差別在立體畫風、服裝配件及個性，標示推薦方向與原因。
+3. 最多提出 3 個問題，涵蓋畫風、造型配件及角色特色，每題提供選項與推薦答案。
+原創角色，外觀簡潔，適合後續生圖與生影。
+我可以逐題回答，也可以回覆「全部採用建議」。完成後停下來等我確認。
+
+# 品牌資料
+【接續同一個對話時刪掉這兩行；新對話才貼上品牌資料卡】</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>
+          <ul>
+            <li>3 個方向有沒有提到某個卡通、遊戲或品牌角色？有就請 AI 換掉。</li>
+            <li>外觀是不是夠簡單？配件太多，後面每張圖都很難畫得一樣。</li>
+            <li>最後有沒有停下來？還是直接生成圖片？</li>
+          </ul>
+        </div>
+        <div class="memo-card">
+          <p class="memo-title">📝 Memo｜回覆建議（通用版）</p>
+          <ul>
+            <li><b>直接貼這段</b>：採用 AI 最推薦的方向，同時固定後面每一步都要遵守的條件。
+              <pre>吉祥物方向及問題答案全部採用你最推薦的建議。
+- 視覺風格：【沿用 LOGO 的 3D 立體風格/溫暖明亮的 3D 動畫電影風格/3D 黏土公仔風格】
+- 外觀與配色延續 LOGO 角色；固定服裝與配件合計最多 2 個，使用品牌色，避免綠色。
+- 原創角色，不參考既有角色。
+請用 3 句話確認方向，先不要生成圖片，等我下一個指令。</pre></li>
+            <li><b>想選其他方向時</b>：把第一句改成「吉祥物方向採用第【2】個」，其他不變。</li>
+          </ul>
+        </div>
+      </div><!-- u2-d END -->
+
+      <!-- u2-e -->
+      <div class="sub-block" id="u2-e">
+        <div class="sec-sub-title">5.定：角色設定集</div>
+        <div class="tip-card note"><strong>為什麼先寫設定集？</strong>設定集是所有作品共用的「角色說明書」。外觀寫得越具體，每張圖畫出來越像同一個角色。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 定：吉祥物設定集</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依剛才確認的方向整理「吉祥物設定集」，先不要生成圖片。
+1. 名稱：中文暱稱由 AI 建議，英文名稱預設【Yoyo】，供 Google Flow 使用。
+2. 固定外觀：沿用 LOGO 角色原型，寫出體型比例、顏色、五官及角或耳朵等辨識特徵。
+3. 固定服裝及配件：合計最多 2 個，寫出顏色與位置；避免綠色（之後用綠幕去背）。
+4. 個性：3 個形容詞、2 個招牌動作。
+5. 可替換道具：最多 3 種，例如封口紅包袋、素面燈籠、禮盒；不屬於固定配件，不放文字（不用春聯，AI 容易寫錯字）。
+6. 視覺風格：沿用已確認的畫風、材質、色調及光線。
+7. 旁白：【親切溫暖的成年女性/活潑親切的成年男性】，自然台灣華語、語速適中；角色本身不說話。
+先用表格呈現，再將完整設定集以 Markdown 格式放入單一程式碼區塊，供另存 02-吉祥物設定集.md。完成後停下來等我確認。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>外觀描述夠具體嗎（例如「繫著紅色針織圍巾、圍巾尾端有金色流蘇」比「戴圍巾」好畫）？配件有沒有綠色？（2-6 用綠幕去背，角色身上不能有綠色）</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>存檔：02-吉祥物設定集.md（Windows 11）</th></tr>
+          <tr><td>1</td><td>確認設定集沒問題後，按 Markdown 程式碼區塊右上角的【複製】圖示</td></tr>
+          <tr><td>2</td><td>按【開始】搜尋「記事本」並開啟 → Ctrl＋V 貼上</td></tr>
+          <tr><td>3</td><td>【檔案】＞【另存新檔】：<br>- 存檔類型選【所有檔案 (*.*)】（選「文字文件」會變成 .md.txt）<br>- 檔案名稱輸入 <code>02-吉祥物設定集.md</code><br>- 編碼選【UTF-8】→【存檔】</td></tr>
+          <tr><td>4</td><td>檔案總管確認副檔名是 .md；看不到副檔名時，【檢視】＞【顯示】＞勾選【副檔名】</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 這個檔案用在哪裡？</strong>對話不見時，開新對話上傳這個檔案就能接著做；S5 建立 Flow 角色、寫影片腳本也會用到。課堂範例的英文名稱統一使用 Yoyo。</div>
+      </div><!-- u2-e END -->
+
+      <!-- u2-f -->
+      <div class="sub-block" id="u2-f">
+        <div class="sec-sub-title">6.定稿圖：2×2 姿勢組圖＋去背</div>
+        <div class="tip-card info"><strong>為什麼做成 2×2 組圖？</strong>一次生成同一隻 Yoyo 的 4 個姿勢，有助於維持外觀一致性，仍需檢查。這張圖有兩個用途：用去背工具切成 4 張透明 PNG，當 Canva 素材；整張圖當外觀參考，2-9 海報主視覺與 S5 建立 Flow 角色都會用到。</div>
+        <table class="data-table">
+          <tr><th>產出</th><th>用在哪裡</th></tr>
+          <tr><td>定稿_Yoyo組圖（整張）</td><td>2-9 海報主視覺（搭配單張「1-拜年.png」）、6-1 建立 Flow 角色時的參考圖</td></tr>
+          <tr><td>1-拜年.png～4-比讚.png（切好的 4 張）</td><td>貼文、海報、型錄封面、影片片頭片尾</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：Yoyo 2×2 姿勢組圖（接續設定集的對話）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">設定集確認。請依設定集生成一張 2×2 角色姿勢組圖。
+- 比例：【正方形 1:1/直式 2:3】，2 列 × 2 欄，四格等大。
+- 每格一隻完整全身角色，置中，四周留約 10%～15% 空白，不跨格、不重疊。
+- 依左上、右上、左下、右下：拱手拜年微笑、揮手打招呼、雙手捧紅色金紋禮盒（無文字）、眨眼比讚。
+- 四格沿用設定集的體型、顏色、角或耳朵、五官、固定服裝、配件、畫風及光線；只改姿勢、表情及指定道具。
+- 純綠色 #00FF00 背景，無漸層、格線、邊框、地面陰影、背景物件；避免綠色反光污染角色邊緣。
+- 不出現文字、標籤、對話框與標誌。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（下載後用去背切圖工具切圖）</th></tr>
+          <tr><td>1</td><td>4 格都滿意後下載，檔名「定稿_Yoyo組圖」；不滿意時一次只改一個地方：「右下角的圍巾要和其他 3 格相同，其他不變」</td></tr>
+          <tr><td>2</td><td>開啟右欄【去背切圖工具】→ 上傳組圖 →【格數】選【4 格・2×2】</td></tr>
+          <tr><td>3</td><td>工具會自動對位、去除綠色背景；切線切到角色時，拖曳格線上的圓點調整</td></tr>
+          <tr><td>4</td><td>【結果預覽】切到【深色】檢查邊緣；【命名】每格名稱一行一個：拜年、揮手、捧禮盒、比讚</td></tr>
+          <tr><td>5</td><td>ZIP 檔名改「Yoyo素材」→【⬇ 下載 ZIP】→ 解壓縮，得到 1-拜年.png～4-比讚.png</td></tr>
+        </table>
+        <div class="content-h2">另一種做法：ChatGPT 直接生成透明背景組圖</div>
+        <div class="tip-card info"><strong>為什麼可以改用 ChatGPT？</strong>ChatGPT 能直接輸出透明背景的 PNG，不用綠幕，角色邊緣就不會有綠色反光。ChatGPT 不知道 Gemini 對話裡的內容，所以要另外提供 LOGO 和設定集。免費版生圖次數很少，一次貼完整提示詞。</div>
+        <table class="data-table">
+          <tr><th>要提供給 ChatGPT</th><th>怎麼給</th></tr>
+          <tr><td>2-3 的 LOGO 圖</td><td>開新對話 → 點【＋】附上圖片（外觀參考）</td></tr>
+          <tr><td>02-吉祥物設定集.md</td><td>用記事本開啟 → 全選複製 → 貼在提示詞最後（直接貼文字，不上傳檔案，省下免費版的上傳次數）</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ChatGPT：透明背景 2×2 姿勢組圖｜附件：LOGO</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成「一張」圖片，輸出透明背景的 PNG。
+依附件 LOGO 的角色與下方設定集，生成 2×2 角色姿勢組圖。
+- 直式 2:3（約 1024×1536），2 列 × 2 欄，四格等大。
+- 每格一隻完整全身角色，置中，四周留約 10%～15% 空白，不跨格、不重疊。
+- 依左上、右上、左下、右下：拱手拜年微笑、揮手打招呼、雙手捧紅色金紋禮盒（無文字）、眨眼比讚。
+- 四格是同一個角色：沿用設定集的體型、顏色、五官、固定服裝、配件、畫風及光線；只改姿勢、表情及指定道具。
+- 透明背景：不要白底、格線、邊框、地面陰影或任何背景物件。
+- 不出現文字、標籤、對話框與標誌。
+
+# 吉祥物設定集
+【貼上 02-吉祥物設定集.md 的內容】</div>
+        </div>
+        <div class="tip-card note"><strong>📍 確認是不是真的透明：</strong>有時 ChatGPT 會「畫」出灰白格子當背景，看起來像透明，其實不是。上傳到去背切圖工具，下方標籤顯示「透明背景・免去背」才是真的透明；顯示「非透明背景」時，追問「背景改成真正的透明，不要畫格子」。切圖步驟和上面相同，工具會自動略過去背。</div>
+        <div class="content-h2">備案 3：Google Flow 生成綠幕組圖（Gemini、ChatGPT 額度都用完時）</div>
+        <div class="tip-card info"><strong>為什麼要改寫提示詞？</strong>Flow 生成圖片不扣點，但和 Gemini 有幾個不同：<br>- <strong>只能附圖片或影片</strong>：設定集（.md）、資料卡（.txt）這類檔案不能上傳，內容要寫進提示詞裡。<br>- <strong>看不到 Gemini 的對話</strong>：角色外觀要寫清楚，並附上 LOGO 當參考圖。<br>- <strong>還沒建立 Flow 角色</strong>：6-1 之前不能用 @Yoyo，改寫成「角色外觀依參考圖」。<br>- <strong>比例在介面選</strong>：寫在提示詞裡可能沒有作用；也不能輸出透明背景，維持綠幕。<br>不用自己改，請 Gemini 依這些限制改寫就好。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：改寫成 Flow 用的組圖提示詞（接續對話 ① 品牌）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我要改用 Google Flow 生成吉祥物 2×2 姿勢組圖，請把剛才的組圖提示詞改寫成 Flow 用的版本：
+- Flow 只能附圖片，看不到這個對話，也不能上傳 .md、.txt 檔；請把設定集的外觀、顏色、五官、固定服裝與配件濃縮成 3～4 句，直接寫進提示詞。
+- 還沒建立 Flow 角色，改寫成「角色外觀依參考圖」，我會附上 LOGO。
+- 比例由介面設定，提示詞不寫比例；保留 2×2 四格等大、四個姿勢、純綠色 #00FF00 背景。
+- 盡量用正向描述（寫要什麼），否定句只保留「畫面中沒有任何文字」。
+- 提示詞控制在 200 字內，放在單一程式碼區塊。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Google Flow）</th></tr>
+          <tr><td>1</td><td>開啟右欄【Google Flow】→【新專案】→ 切到【圖片】，比例選直式（有 2:3 就選 2:3，沒有就選 3:4 或 9:16）</td></tr>
+          <tr><td>2</td><td>點輸入框的【＋】附上 2-3 的 LOGO</td></tr>
+          <tr><td>3</td><td>貼上 Gemini 改寫好的提示詞 → 生成（圖片不扣點）</td></tr>
+          <tr><td>4</td><td>下載後用去背切圖工具，【格數】選【4 格・2×2】切圖，步驟和上面相同</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 換工具的通用問法：</strong>任何提示詞要換到另一個工具，都可以請 AI「依新工具的限制改寫」：說清楚新工具能附什麼檔、看不看得到前面的對話、比例在哪裡設定。Flow 介面更新頻繁，按鈕名稱以上課當天畫面為準。</div>
+        <div class="tip-card warning"><strong>⚠️ 為什麼用綠幕，不用米白背景？</strong>Yoyo 是米白色的羊，背景也是米白的話，去背工具會把羊身一起刪掉。背景顏色要和角色顏色差越多越好，所以用綠色，羊身上也不能有綠色。</div>
+        <div class="tip-card warning"><strong>⚠️ 下載的圖片變成 .jfif？</strong>.jfif 就是 JPG。檔案總管【檢視】＞【顯示】＞勾選【副檔名】→ 按右鍵【重新命名】，把 <code>.jfif</code> 改成 <code>.jpg</code>。</div>
+      </div><!-- u2-f END -->
+
+      <!-- u2-g -->
+      <div class="sub-block" id="u2-g">
+        <div class="sec-sub-title">7.產品照＋去背</div>
+        <div class="tip-card info"><strong>課堂範例：</strong>沒有實際商品，先用 ChatGPT 生成透明背景的模擬產品組圖，再用去背切圖工具一次切成 4 張。生成不理想時，直接使用素材包的「2-7-產品組圖」。回到自己的工作時，換成真實的產品照。</div>
+        <table class="data-table">
+          <tr><th>處理方式</th><th>產品會不會被改到</th><th>適合</th></tr>
+          <tr><td>同色底（2-9）</td><td>AI 重新生成，包裝細節可能改變</td><td>社群貼文、氣氛圖</td></tr>
+          <tr><td>新春情境圖（2-9）</td><td>AI 重新生成，包裝細節可能改變</td><td>海報、型錄、社群主視覺</td></tr>
+          <tr><td>去背切圖工具（本步驟）</td><td><strong>不會</strong>，只刪除背景</td><td>純色背景的產品照、吉祥物</td></tr>
+          <tr><td>ChatGPT 去背（講師示範）</td><td>AI 重新生成，文字、商標可能改變</td><td>AI 生成的示意圖</td></tr>
+          <tr><td>Affinity 去背（8-1）</td><td><strong>不會</strong>，保留原始照片</td><td>背景複雜的真實照片</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 產品圖的底線：</strong>AI 改過的產品圖，<strong>包裝外觀、顏色、文字、容量一定要和實際商品相同</strong>。顧客收到的東西和圖片不一樣，就是不實廣告。每張圖都要和原始產品照並排比對。</div>
+        <div class="content-h2">① 生成產品組圖（2×2，ChatGPT 透明背景）</div>
+        <div class="tip-card info"><strong>為什麼做成組圖？</strong>和 2-6 吉祥物一樣：一次生成 4 格，<strong>包裝風格、角度、燈光一致</strong>，型錄排起來像同一個系列，也省下生圖次數。<br><strong>為什麼交給 ChatGPT？</strong>ChatGPT 能直接輸出透明背景，產品邊緣不會有綠色反光。Skill 只負責寫提示詞，生圖在 ChatGPT 做。<br>產品不到 3 項時，用同一產品的不同包裝（盒裝、罐裝、提袋）或不同口味補滿 4 格。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Gemini 開新對話（對話 ② 產品）→ 貼上品牌資料卡 → 輸入 <code>@canva-2-product 模式 A1：幫我寫產品組圖提示詞</code></td></tr>
+          <tr><td>2</td><td>複製 AI 給的「ChatGPT 生圖提示詞（透明背景）」</td></tr>
+          <tr><td>3</td><td>開 ChatGPT 新對話 → 點【＋】附上 2-3 的 LOGO → 貼上提示詞送出</td></tr>
+          <tr><td>4</td><td>下載 PNG，檔名「2-7-產品組圖」</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ChatGPT：產品組圖（範例：福羊茶舖；沒有 Skill 時改【】內容）｜附件：LOGO</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">請生成「一張」圖片，輸出透明背景的 PNG。
+這是 2×2 產品組圖，四格各放一項產品，之後會切成 4 張；不是海報或廣告，畫面中沒有任何文字。
+- 正方形 1:1（約 1024×1024），2 列 × 2 欄，四格等大；每格一項產品置中，四周留約 15% 空白，不跨格、不重疊。
+- 四格產品大小相近，45 度俯拍，柔和棚燈，真實商品攝影質感，看起來是同一個系列。
+- 品牌色：【喜慶紅 #C8102E、金色 #D4A017、米白 #FFF6E5】；【燙金、壓紋、新春梅花與祥雲花紋】，有送禮質感。
+- 包裝燙印附件 LOGO 圖形，完全照附件；包裝上沒有任何文字、品名或標籤字，產品名稱只是說明，不要出現在畫面上。
+- 左上：【洋洋得意 烏龍禮盒，閉合的長方形禮盒，紅底搭配米白壓紋、金色燙金梅花祥雲】。
+- 右上：【三羊開泰 綜合茶禮，閉合的大型方形禮盒，米白與紅色雙色、金色燙金紋樣】。
+- 左下：【喜氣洋洋 花茶隨手禮，輕巧手提袋，紅色搭配米白、金色新春花紋】。
+- 右下：【洋洋得意 烏龍禮盒打開盒蓋，露出整齊排列的金色與米白色茶罐】。
+- 背景完全透明：沒有白底、格線、邊框、地面陰影、倒影，也沒有任何道具、茶葉或花瓣。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>每格是不是只有一項產品？有沒有跨格？包裝上有沒有冒出文字？背景是不是真的透明（上傳去背切圖工具後，標籤顯示「透明背景・免去背」）？ChatGPT 畫出灰白格子時，追問「背景改成真正的透明，不要畫格子」。<br><strong>要放大列印的主打商品</strong>（例如型錄封面）：改用 <code>@canva-2-product 模式 A2：第 1 項產品</code> 寫單張提示詞，畫質比較清楚。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 備案：Gemini 綠幕產品組圖（ChatGPT 額度用完時）｜附件：LOGO</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依品牌資料生成一張 2×2 產品組圖，四格各放一項產品，之後會切成 4 張。這是課堂模擬商品照，不是海報或廣告，畫面中不要任何文字。
+- 正方形 1:1，2 列 × 2 欄，四格等大；每格一項產品，置中，四周留約 15% 空白，不跨格、不重疊。
+- 左上【產品 1】、右上【產品 2】、左下【產品 3】、右下【產品 1 打開盒蓋、露出內容物】。
+- 四項產品大小相近，45 度俯拍，同樣的柔和棚燈，看起來是同一個系列。
+- 包裝：品牌色，【燙金、壓紋、梅花祥雲花紋】，有送禮質感；不同產品用不同盒型或袋型，容易分辨。
+- 盒面燙印附件 LOGO 圖形，完全照原圖；包裝上不加任何文字，產品上不用綠色。
+- 純綠色 #00FF00 背景，沒有漸層、格線、邊框、陰影、桌面或其他道具。
+
+# 品牌資料
+【貼上你的品牌資料卡（2-2 建立；課堂範例：1-2-福羊茶舖_品牌資料卡.txt）】</div>
+        </div>
+        <div class="content-h2">② 去背切圖工具（學員操作）</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（去背切圖工具）</th></tr>
+          <tr><td>1</td><td>開啟右欄【去背切圖工具】→ 點上傳區選擇產品組圖（也可以拖曳，或複製圖片後按 Ctrl＋V 貼上）</td></tr>
+          <tr><td>2</td><td>【格數】選【4 格・2×2】→ 工具自動對位；透明背景的圖直接切開，綠幕的圖會自動去除綠色背景；切線切到產品時，拖曳格線上的圓點調整</td></tr>
+          <tr><td>3</td><td>【結果預覽】切到【深色】，檢查邊緣有沒有綠邊或缺角；有綠邊：【去背強度】往右調，產品邊緣被吃掉：往左調</td></tr>
+          <tr><td>4</td><td>【命名】：檔名前綴填「2-7-」，每格名稱一行一個，例如：烏龍禮盒、綜合茶禮、花茶隨手禮、開盒展示</td></tr>
+          <tr><td>5</td><td>ZIP 檔名改「產品去背」→【⬇ 下載 ZIP】→ 解壓縮，得到 2-7-1-烏龍禮盒.png～2-7-4-開盒展示.png</td></tr>
+          <tr><td>6</td><td>上傳一張到 Canva，放在紅色背景上確認效果</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ 這個工具的限制：</strong>它是把「和背景相同顏色」的像素刪掉，所以背景必須是乾淨的單一顏色。背景有陰影、漸層、桌面，或產品顏色和背景太接近時，會刪不乾淨或缺一塊，這時改用 Affinity（8-1）。</div>
+<div class="content-h2">③ ChatGPT 去背（講師示範比較）</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 ChatGPT：產品去背｜附件：任一張綠幕產品照</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">編輯附件圖片，只移除產品以外的背景，輸出透明背景 PNG。
+- 保留產品完整外型、比例、顏色、圖案、包裝文字及邊緣細節。
+- 不重新設計、描繪或美化商品，不新增任何背景、文字或裝飾。
+- 避免綠邊及背景陰影，四周保留透明空間，不裁切商品。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>比較</th><th>去背切圖工具</th><th>ChatGPT 去背</th></tr>
+          <tr><td>盒面 LOGO 圖形</td><td>和原圖完全相同</td><td>可能變形、細節被改掉</td></tr>
+          <tr><td>額度</td><td>不用額度</td><td>每日生圖數量有限</td></tr>
+          <tr><td>背景要求</td><td>必須是純色背景</td><td>什麼背景都可以</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>⚠️ ChatGPT 去背是「重新畫一張」：</strong>它不是剪下原圖，而是依原圖重新生成，盒面的 LOGO、花紋細節最容易被改掉。把兩張結果並排放大比對 LOGO，就看得出差別。</div>
+        <div class="tip-card note"><strong>📍 操作補充：</strong>生成式 AI 去背不保證原始像素或包裝文字完全不變。正式商品優先使用純色去背工具或 Affinity，ChatGPT 作比較示範。</div>
+            </div><!-- u2-g END -->
+
+      <!-- u2-h -->
+      <div class="sub-block" id="u2-h">
+        <div class="sec-sub-title">8.社群文案</div>
+        <div class="tip-card info"><strong>- 通則：先寫一則核心文案，再依平台微調。</strong><br><b class="red">- 課堂用 Facebook 粉絲專頁練習</b><br>- 同一個新春情境貼到其他平台時，注意下表的差別。<br>- 圖卡上的主標、副標也在這一步一起產出，S2 做貼文時直接貼進 Canva。</div>
+        <table class="data-table">
+          <tr><th>平台</th><th>文字長度</th><th>連結與標籤</th><th>圖片</th><th>注意</th></tr>
+          <tr><td class="nowrap">Facebook 粉絲專頁</td><td>- 可以較長<br><b class="pp">- 開頭 2 行要抓住注意力</b></td><td>- 網址可以點<br>- hashtag 1～3 個</td><td>1:1 或 4:5</td><td><b class="pp">重點寫在前面</b>，後面會被「查看更多」收起來</td></tr>
+          <tr><td>Instagram</td><td class="pp">第一行要短，圖片才是主角</td><td>- 貼文裡的網址不能點，改寫「連結在個人檔案」<br>- hashtag 3～5 個放文末</td><td>4:5 直式在手機上占的畫面最大</td><td>圖卡上的字要大，<br>手機縮圖也看得清楚</td></tr>
+          <tr><td>LINE 官方帳號</td><td>越短越好，2～3 行</td><td>不用 hashtag；放一個行動連結（例如訂購）</td><td>1:1 圖片或圖文訊息</td><td>訊息直接推播到手機，發送次數不要太頻繁</td></tr>
+        </table>
+        <div class="skill-card"><b>🔹 Skill 快速用法</b>（開新對話＝對話 ③ 文案，先貼品牌資料卡）：<br><code>@canva-3-copy 寫一則 Facebook 粉絲專頁的新春禮盒貼文，並提供 6 組吉祥話、3 組配對主副標的圖卡文案，推薦一組</code></div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：羊年吉祥話＋貼文文案（沒有 Skill 時）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">只整理文字，不生成圖片。
+以【品牌社群小編】角度撰寫賀年圖卡文字及 Facebook 貼文：
+1. 羊年吉祥話 6 組：四字吉祥話 3 組、8～12 字白話祝福 3 組。
+2. 圖卡文案 3 組：溫馨祝福、活潑俏皮、質感送禮。每組包含主標（8 字內）、副標（16 字內）、吉祥話，推薦一組。
+3. Facebook 粉絲專頁貼文 1 則，120 字內：溫馨拜年並帶出禮盒；含 2～3 個 emoji、1～3 個主題標籤及「本圖含 AI 生成內容」。
+繁體中文、台灣用語、諧音自然。事實（價格、日期、規格）依品牌資料；缺少的提供模擬建議並放在【】內。
+推薦的圖卡文字放在單一程式碼區塊。
+
+# 品牌資料
+【貼上你的品牌資料卡（2-2 建立；課堂範例：1-2-福羊茶舖_品牌資料卡.txt）】</div>
+        </div>
+        <div class="skill-card"><b>🔹 換平台</b>：在同一個對話追問「把這則改成 LINE 官方帳號推播版，3 行內，保留一個訂購連結的位置」或「改成 Instagram 版，第一行 15 字內，網址改成『連結在個人檔案』」。</div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>有沒有簡體字或大陸用語？有沒有 AI 自己加上的折扣、贈品或日期？價格和資料卡一樣嗎？推薦的圖卡文字存成「2-8-社群文案.txt」，S2 使用。</div>
+      </div><!-- u2-h END -->
+
+      <!-- u2-i -->
+      <div class="sub-block" id="u2-i">
+        <div class="sec-sub-title">9.情境圖、同色底、海報主視覺</div>
+        <div class="tip-card note"><strong>📍 生圖額度用完時：</strong>這一步可以先跳過，直接進單元 3；<strong>進單元 4 之前一定要補做</strong>（4-5 海報、5-3 型錄都會用到）。額度還是不夠時，參考 2-6 備案 3，請 Gemini 改寫成 Flow 提示詞，Flow 生成圖片不扣點。</div>
+        <div class="tip-card info"><strong>這一步做什麼？</strong>把產品照和吉祥物變成可以直接排版的背景圖：產品情境圖、米白同色底產品圖（型錄用），以及 A4 海報主視覺。<strong>圖片都不放字</strong>，文字在 S2～S4 用 Canva 加上。</div>
+        <div class="content-h2">① 產品情境圖與同色底</div>
+        <div class="skill-card"><b>🔹 Skill 快速用法</b>（接續 2-7 的對話 ②，附上一張 2-7 切好的產品圖）：<br><code>@canva-2-product 模式 B：新春情境圖，橫式 16:9，左側留白放文字</code><br><code>@canva-2-product 模式 C：同色底產品圖，1:1</code></div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：新春情境圖｜附件：2-7 切好的產品圖（沒有 Skill 時）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依附件產品照生成【新春送禮/質感茶席/溫馨團聚】產品情境圖。
+- 橫式 16:9，產品完整呈現在右半部，左半部留乾淨淺色空間供 Canva 加字。
+- 場景：【木質茶桌、茶杯、梅花及紅包袋】，少量點綴，背景簡潔、柔和淺景深。
+- 專業商業產品攝影，紅、金、米白色，光影自然一致。
+- 盡可能保留附件商品外型、比例、顏色、包裝圖案及文字，不重新設計或改變數量。
+- 不新增文字、商標、人物及無關物件。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：米白同色底產品圖｜附件：2-7 切好的產品圖（沒有 Skill 時）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依附件產品照生成電商及型錄商品圖。
+- 正方形 1:1，產品置中完整呈現，四周留約 15% 空白。
+- 純色背景：【米白 #FFF6E5/白色 #FFFFFF】，無漸層、紋理或裝飾，只有輕微接觸陰影。
+- 棚拍視角與均勻光線；若另附同系列參考圖，沿用其商品呈現比例、視角及背景。
+- 盡可能保留產品外型、比例、顏色、圖案及文字，不重新設計，不新增文字。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>拿到圖片後</th><th>操作</th></tr>
+          <tr><td>和原圖並排比對</td><td>盒子的形狀、顏色、圖案、文字一樣嗎？</td></tr>
+          <tr><td>產品被改掉</td><td>追問：「產品要和附件完全相同，包含盒面圖案與文字，只換背景」</td></tr>
+          <tr><td>下載</td><td>檔名「2-9-1-情境圖_洋洋得意」「2-9-2-米白底_洋洋得意」</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 同色底的用法：</strong>Canva 設計的背景也設成米白 #FFF6E5，產品圖放上去就看不出邊界，效果像去過背。型錄內頁（5-3）會用到。</div>
+        <div class="tip-card note"><strong>📍 操作補充：</strong>同色底生成結果不一定精確符合色碼；第二、三款商品可附第一張商品圖作構圖參考。</div>
+        <div class="content-h2">② A4 海報主視覺（回到對話 ① 品牌；附件：定稿_Yoyo組圖＋1-拜年.png）</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：A4 海報主視覺｜附件：定稿_Yoyo組圖、1-拜年.png</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依附件的吉祥物，生成 A4 直式新春海報主視覺背景。
+- 附件只參考吉祥物外觀：組圖看整體樣子，單張看細節；不要沿用組圖的格線、綠色背景及原本的姿勢。
+- 吉祥物的外觀、配件及畫風和附件一致。
+- 直式 3:4，四周保留安全裁切空間。
+- 上方約 50% 為乾淨米白留白區，供 Canva 加標題及公告。
+- 左下方吉祥物開心伸手介紹，右下方保留空木質展示桌，供 Canva 放產品圖。
+- 紅、金、米白品牌色；少量祥雲、梅花、金色裝飾集中邊緣，文字區保持乾淨。
+- 不出現春聯、福字或任何書法字；不生成文字、數字、商標、產品及真實人物。</div>
+        </div>
+        <div class="tip-card info"><strong>為什麼附兩張圖？</strong>組圖裡每格的羊比較小，只附組圖時，AI 可能照抄 2×2 格線或綠色背景；多附一張單張大圖，臉和配件的細節會比較穩定。</div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>吉祥物和組圖是同一隻嗎？有沒有出現格線或綠色？上方空白區夠不夠放 4～5 行字？右下方桌面有沒有空出來？下載後檔名「2-9-3-海報主視覺」，4-5 排版時使用。</div>
+      </div><!-- u2-i END -->
+    </div><!-- u2 END -->
+
+
+    <!-- ======== U3 S2 Canva 範本入門 ======== -->
+    <div class="content-section" id="u3">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-4)">3</span>
+        S2 Canva 範本入門：賀年貼文
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 小年夜前要在 IG、臉書發一張賀年圖卡，同時預告新春禮盒。<br><strong class="blue">- 先認識介面與社群尺寸、設定品牌色，再從免費範本開始，把 S1 的吉祥物、LOGO、文案換進去，最後改尺寸、下載 PNG 與動態 GIF。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 知道常見社群尺寸，建立正確尺寸的設計<br>- 設定品牌色（免費版只能設顏色）<br>- 用範本完成 1:1 賀年貼文<br>- 手動做出 4:5 版本，下載 PNG 與動態 GIF</span></div>
+
+      <!-- u3-a -->
+      <div class="sub-block" id="u3-a">
+        <div class="sec-sub-title">1.建立設計、介面與社群尺寸</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>開啟右欄【Canva】登入 → 首頁【建立設計】＞【Instagram 貼文（正方形）】，或【自訂尺寸】1080 × 1080 像素</td></tr>
+          <tr><td>2</td><td>左上角點設計名稱，改為「3-1-賀年貼文_1x1」</td></tr>
+          <tr><td>3</td><td>左側【上傳】＞【上傳檔案】，一次放入 S1 的 LOGO（2-3）、Yoyo 去背素材（2-6）、產品去背圖（2-7）</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>介面區域</th><th>位置</th><th>做什麼</th></tr>
+          <tr><td>側邊工具列</td><td>左側</td><td>【設計】範本、【元素】、【文字】、【品牌】、【上傳】、【應用程式】</td></tr>
+          <tr><td>編輯器上方工具列</td><td>畫布上方</td><td>選取物件後出現：字型、顏色、效果、動畫、位置等</td></tr>
+          <tr><td>畫布</td><td>中間</td><td>拖曳調整大小、位置；出現粉紅色參考線表示對齊</td></tr>
+          <tr><td>頁面縮圖</td><td>下方</td><td>新增、複製、刪除頁面</td></tr>
+        </table>
+        <div class="content-h2">常見社群圖片尺寸</div>
+        <table class="data-table">
+          <tr><th>用途</th><th>尺寸（像素）</th><th>比例</th><th>Canva 建立方式</th></tr>
+          <tr><td>FB、IG 正方形貼文</td><td>1080 × 1080</td><td>1:1</td><td>搜尋「Instagram 貼文」</td></tr>
+          <tr><td>FB、IG 直式貼文</td><td>1080 × 1350</td><td>4:5</td><td>自訂尺寸</td></tr>
+          <tr><td>FB、IG 限時動態、Reels</td><td>1080 × 1920</td><td>9:16</td><td>搜尋「Instagram 限時動態」</td></tr>
+          <tr><td>FB 橫式、連結貼文</td><td>1080 × 566</td><td>約 1.91:1</td><td>自訂尺寸</td></tr>
+          <tr><td>FB 粉絲專頁封面</td><td>851 × 315</td><td>—</td><td>搜尋「Facebook 封面」；重要內容放中間，手機會裁切左右</td></tr>
+          <tr><td>LINE 官方帳號圖文訊息</td><td>1040 × 1040</td><td>1:1</td><td>自訂尺寸【以 LINE 官方帳號後台說明為準】</td></tr>
+        </table>
+        <div class="tip-card warning"><strong>- ⚠️ 免費版不能一鍵改尺寸：</strong>Canva 的【調整尺寸】是付費功能。<strong>建立設計前先決定好尺寸</strong><br>- 要做其他尺寸時，用 3-5 的「全選複製 → 貼到新尺寸 → 重排」。各平台尺寸會調整，發布前以平台當下的說明為準。</div>
+      </div><!-- u3-a END -->
+
+      <!-- u3-b -->
+      <div class="sub-block" id="u3-b">
+        <div class="sec-sub-title">2.品牌工具組：紅金配色</div>
+        <div class="content-img80">
+          <img src="https://filedn.com/lzai0pPTnpfyPiXAjMDqr4V/hackmd_AI/canva01.jpg" alt="">
+        </div>
+        <div class="tip-card note"><strong>- 為什麼先設定品牌色？</strong>整套素材都用同樣 3 個顏色，看起來才像同一個品牌。<br><strong>- 免費版的品牌工具組只能設定顏色</strong>（1 組、3 個顏色），剛好練習「主色＋強調色＋輔色」；字型與 LOGO 記在品牌資料卡裡，自己固定使用。</div>
+        <table class="data-table">
+          <tr><th>角色</th><th>顏色</th><th>用在</th></tr>
+          <tr><td>主色</td><td>喜慶紅 #C8102E</td><td>大面積底色、主標題</td></tr>
+          <tr><td>強調色</td><td>金色 #D4A017</td><td>重點文字、框線、裝飾</td></tr>
+          <tr><td>輔色</td><td>米白 #FFF6E5</td><td>文字底色、留白區</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>首頁左側【品牌】（或【品牌工具組】）→ 建立品牌工具組，名稱「福羊茶舖」</td></tr>
+          <tr><td>2</td><td>【顏色】新增 3 個色碼</td></tr>
+          <tr><td>3</td><td>回到設計，選取文字或色塊 → 顏色面板上方就會出現品牌色</td></tr>
+          <tr><td>4</td><td>參考 2-3 設計理念的「建議字型風格」和下方字型建議，挑好標題、內文字型後，把字型名稱寫進品牌資料卡的「LOGO」下一行，之後每份設計都用同樣的字型</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 字型怎麼挑：</strong>標題用粗黑體或書法感字型，內文用清楚的黑體；整份設計最多 2 種字型。輸入「福」「羊」測試，有缺字就換字型。</div>
+              <table class="data-table">
+          <tr><th>品牌工具組功能</th><th>免費版</th><th>付費版（講師示範）</th></tr>
+          <tr><td>品牌色</td><td>✅ 1 組、3 個顏色</td><td>✅ 多組、多個顏色</td></tr>
+          <tr><td>品牌字型（標題、內文）</td><td>❌ 記在資料卡，手動套用</td><td>✅ 一鍵套用</td></tr>
+          <tr><td>LOGO</td><td>❌ 從【上傳】拖入</td><td>✅ 存在品牌工具組</td></tr>
+          <tr><td>品牌範本、素材</td><td>❌ 用【建立複本】當自己的版型</td><td>✅</td></tr>
+        </table>
+        <div class="content-h2">講師示範：付費版品牌工具組（學員看示範，不用操作）</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Canva Pro，名稱以畫面為準）</th></tr>
+          <tr><td>1</td><td>首頁左側【品牌】→ 品牌工具組下拉選單 →【建立新的品牌工具組】→ 名稱「福羊茶舖」→【建立】</td></tr>
+          <tr><td>2</td><td>【標誌】→ 上傳 2-3 的 LOGO（透明 PNG）；可以多放一個 Canva 做好的「LOGO 組合」，分別給淺色、深色背景用</td></tr>
+          <tr><td>3</td><td>【顏色】→ 新增色盤，輸入 3 個色碼並加上標籤（主色、強調色、輔色）；可以再建一組節慶色盤</td></tr>
+          <tr><td>4</td><td>【字型】→ 設定標題、副標題、內文的字型（2-3 設計理念建議的風格）；需要時可以上傳自己的字型檔</td></tr>
+          <tr><td>5</td><td>【照片】或【圖像】→ 上傳 Yoyo 4 張去背素材、產品去背圖，全班設計都能直接從【品牌】拖用</td></tr>
+          <tr><td>6</td><td>【品牌語氣】（選填）→ 貼上品牌資料卡的「品牌個性」「語氣」，之後 Canva AI 寫文案會參考</td></tr>
+          <tr><td>7</td><td>回到設計：左側【品牌】直接拖入 LOGO、素材；文字套用品牌字型；顏色面板上方出現所有品牌色</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 示範重點：</strong>讓學員看到升級後「LOGO、字型、素材都存在同一個地方，每份設計一鍵取用」。付費版還能從網站或 PDF 自動建立品牌工具組。課堂練習一律用上面的免費版做法：顏色存在品牌工具組，LOGO 從【上傳】拖入，字型照品牌資料卡手動套用。</div>
+      </div><!-- u3-b END -->
+
+      <!-- u3-c -->
+      <div class="sub-block" id="u3-c">
+        <div class="sec-sub-title">3.從範本開始：賀年貼文</div>
+        <div class="tip-card info"><strong>為什麼從範本開始？</strong>範本已經排好版面、字型和配色，初學者只要「換內容」就有一張像樣的作品。先學會換圖、換字，S3 再學找元素、加元素。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th><th>學到的功能</th></tr>
+          <tr><td>1</td><td>左側【設計】搜尋「新年」「春節」「賀年」→ 篩選【免費】→ 點範本套用</td><td>範本搜尋、篩選</td></tr>
+          <tr><td>2</td><td>刪掉範本中的圖片，從【上傳】拖入 Yoyo；拖進範本的照片框時，圖片會自動裁切到框內</td><td>換圖、框架</td></tr>
+          <tr><td>3</td><td>貼上 2-8 的圖卡主標、副標：點兩下文字直接修改，套用品牌色與資料卡記下的字型</td><td>文字、品牌色</td></tr>
+          <tr><td>4</td><td>做「LOGO 組合」：把 LOGO 圖形拖到角落 → 旁邊用【文字】打上品牌名稱，套用 2-3 建議的字型和品牌色 → 全選兩者按右鍵【群組】，縮小到不搶主標。之後其他設計直接複製這個群組（Ctrl＋C、Ctrl＋V）</td><td>LOGO 組合、群組</td></tr>
+          <tr><td>5</td><td>範本裡用不到的元素：選取後按 Delete；整頁換色：點背景 → 選品牌色</td><td>刪除、背景色</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>字有沒有被圖片擋住？LOGO、吉祥物、主標三者有沒有互相搶？手機縮圖看得清楚嗎？</div>
+      </div><!-- u3-c END -->
+
+      <!-- u3-d -->
+      <div class="sub-block" id="u3-d">
+        <div class="sec-sub-title">4.Canva AI 魔法文案（示範）</div>
+        <div class="tip-card info"><strong>分工：</strong>大量文案在 S1 用 Gemini 寫好；Canva 魔法文案的好處是在設計裡直接改寫一小段，<strong>會扣每月 AI 額度，示範 1 次就好</strong>。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（名稱與位置以畫面為準）</th></tr>
+          <tr><td>1</td><td>選取圖卡上的副標題文字方塊</td></tr>
+          <tr><td>2</td><td>點文字旁出現的【魔法文案】圖示，或上方工具列的【Canva AI】</td></tr>
+          <tr><td>3</td><td>選【改寫】或輸入：「改成更俏皮的羊年祝福，16 字內，繁體中文」</td></tr>
+          <tr><td>4</td><td>和 2-8 Gemini 寫的版本比較，挑一個用；不滿意就直接手動修改</td></tr>
+        </table>
+      </div><!-- u3-d END -->
+
+      <!-- u3-e -->
+      <div class="sub-block" id="u3-e">
+        <div class="sec-sub-title">5.下載、改尺寸與發布</div>
+        <div class="content-h2">① 手動改尺寸（免費版做法）</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>首頁【建立設計】＞【自訂尺寸】1080 × 1350，名稱「3-2-賀年貼文_4x5」</td></tr>
+          <tr><td>2</td><td>回到 1:1 設計，Ctrl＋A 全選 → Ctrl＋C 複製 → 到 4:5 設計 Ctrl＋V 貼上</td></tr>
+          <tr><td>3</td><td>背景拉滿版面，標題往上、吉祥物往下，利用多出來的高度重新排版</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 這招會一直用到：</strong>一鍵【調整尺寸】是付費功能。學會「全選複製 → 貼到新尺寸 → 重排」，型錄轉簡報、影片轉直式都用同一招。</div>
+        <div class="content-h2">② 下載與發布</div>
+        <table class="data-table">
+          <tr><th>用途</th><th>檔案類型</th><th>操作</th></tr>
+          <tr><td>IG、臉書、LINE</td><td>PNG（文字清楚）或 JPG（檔案較小）</td><td>右上角【分享】＞【下載】→ 選檔案類型 →【下載】</td></tr>
+          <tr><td>請朋友看看</td><td>分享連結（只能檢視）</td><td>【分享】→ 存取權限選【任何擁有連結的人】＋【可檢視】→ 複製連結</td></tr>
+        </table>
+        <div class="content-h2">③ 動態賀年 GIF</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>在 1:1 賀年圖卡選取 Yoyo → 上方【動畫】選【彈跳】或【搖擺】；標題選【打字機】等文字動畫（選沒有皇冠的）</td></tr>
+          <tr><td>2</td><td>點頁面空白處 →【動畫】可設定整頁出場效果；右上角【播放】預覽</td></tr>
+          <tr><td>3</td><td>【分享】＞【下載】→ 檔案類型選【GIF】→【下載】；傳到 LINE、臉書留言都會動</td></tr>
+        </table>
+        <div class="tip-card note"><strong>GIF 從哪裡來比較好？</strong>Canva 的 GIF 是「讓自己的設計動起來」：文字、價格都正確，也能隨時修改。Flow 的 GIF（6-2）是 AI 影片轉成的動圖，畫面生動但解析度較低、沒有文字。Gemini、ChatGPT 也能用程式把幾張圖組成簡單動圖，但效果有限，本課程不使用。</div>
+        <div class="tip-card warning">⚠️ 發布前檢查：吉祥話沒有錯字、價格與品項正確；貼文加上「本圖含 AI 生成內容」；下載時確認沒有付費素材造成浮水印。</div>
+      </div><!-- u3-e END -->
+    </div><!-- u3 END -->
+
+
+    <!-- ======== U4 S3 A4 新春禮盒海報 ======== -->
+    <div class="content-section" id="u4">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-5)">4</span>
+        S3 A4 新春禮盒海報：元素 → 文案 → 範本排版
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 門市櫃台與玻璃門要貼一張 A4 新春禮盒海報，介紹 3 款禮盒，並附上春節營業時間與訂購 QR Code。<br><strong class="blue">- 先學快速鍵、元素搜尋與常用操作，再用 AI 寫好海報文案，最後從免費海報範本開始，換上 S1 的海報主視覺、產品去背圖與文案，下載列印用 PDF。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 會用常用快速鍵、元素搜尋關鍵字<br>- 會用框架、形狀、疊圖、陰影、圖層、QR 碼<br>- 完成 A4 海報文案（主副標、禮盒介紹、營業時間、行動呼籲）<br>- 從範本完成 A4 新春禮盒海報，下載列印用 PDF</span></div>
+
+      <!-- u4-a -->
+      <div class="sub-block" id="u4-a">
+        <div class="sec-sub-title">1.快速鍵</div>
+        <div class="content-h2">▶️ 物件操作</div>
+        <table class="data-table">
+          <tr><th>功能</th><th>Windows</th><th>Mac</th><th>功能</th><th>Windows</th><th>Mac</th></tr>
+          <tr><td>複製物件</td><td>Ctrl＋C</td><td>Cmd＋C</td><td>上一層</td><td>Ctrl＋]</td><td>Cmd＋]</td></tr>
+          <tr><td>貼上物件</td><td>Ctrl＋V</td><td>Cmd＋V</td><td>下一層</td><td>Ctrl＋[</td><td>Cmd＋[</td></tr>
+          <tr><td>原地複製</td><td>Ctrl＋D</td><td>Cmd＋D</td><td>最上層</td><td>Ctrl＋Shift＋]</td><td>Cmd＋Shift＋]</td></tr>
+          <tr><td>群組</td><td>Ctrl＋G</td><td>Cmd＋G</td><td>最底層</td><td>Ctrl＋Shift＋[</td><td>Cmd＋Shift＋[</td></tr>
+          <tr><td>取消群組</td><td>Ctrl＋Shift＋G</td><td>Cmd＋Shift＋G</td><td>複製樣式／貼上樣式</td><td>Ctrl＋Alt＋C／V</td><td>Cmd＋Option＋C／V</td></tr>
+        </table>
+        <div class="content-h2">▶️ 對齊與移動</div>
+        <table class="data-table">
+          <tr><th>功能</th><th>Windows／Mac</th></tr>
+          <tr><td>精準移動 1px</td><td>方向鍵 ←↑↓→</td></tr>
+          <tr><td>快速移動 10px</td><td>Shift＋方向鍵</td></tr>
+        </table>
+        <div class="content-h2">▶️ 編輯／頁面</div>
+        <table class="data-table">
+          <tr><th>功能</th><th>Windows</th><th>Mac</th><th>功能</th><th>Windows</th><th>Mac</th></tr>
+          <tr><td>新增頁面</td><td>Ctrl＋Enter</td><td>Cmd＋Enter</td><td>回到 100%</td><td>Ctrl＋0</td><td>Cmd＋0</td></tr>
+          <tr><td>放大畫布</td><td>Ctrl＋＋</td><td>Cmd＋＋</td><td>復原</td><td>Ctrl＋Z</td><td>Cmd＋Z</td></tr>
+          <tr><td>縮小畫布</td><td>Ctrl＋－</td><td>Cmd＋－</td><td>重做</td><td>Ctrl＋Shift＋Z</td><td>Cmd＋Shift＋Z</td></tr>
+        </table>
+      </div><!-- u4-a END -->
+
+      <!-- u4-b -->
+      <div class="sub-block" id="u4-b">
+        <div class="sec-sub-title">2.元素搜尋關鍵字</div>
+        <div class="tip-card note"><strong>搜尋技巧：</strong>中文、英文都可以搜，英文結果通常比較多。空格（space）＝ OR（或）；＋（加號）＝ AND（而且），例如 <code>lantern+gold</code>。篩選【免費】，避開皇冠圖示。</div>
+        <table class="data-table">
+          <tr><th>類型</th><th>關鍵字</th></tr>
+          <tr><td>新春裝飾</td><td>lantern / plum blossom / gold coin / chinese cloud / firework / red envelope</td></tr>
+          <tr><td>標題底框</td><td>ribbon banner / chinese frame / scroll / red label / gold frame</td></tr>
+          <tr><td>價格、促銷標籤</td><td>sale badge / price tag / sticker label / new badge / starburst</td></tr>
+          <tr><td>賣點圖示</td><td>check mark badge / step badge / numbered label / gift icon / tea icon</td></tr>
+          <tr><td>裝飾線條與小物件</td><td>divider line / sparkle / arrow hand drawn / wave line / gradient swoosh</td></tr>
+          <tr><td>照片框</td><td>frame / circle frame / rounded frame / arch frame</td></tr>
+          <tr><td>動態元素（GIF、影片用）</td><td>sparkle animation / confetti / firework animation</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 找到喜歡的風格時：</strong>點元素右下角的【⋯】＞【查看更多類似內容】或【查看系列】（名稱以畫面為準），同一套風格的元素放在一起，整張海報看起來比較統一。</div>
+      </div><!-- u4-b END -->
+
+      <!-- u4-c -->
+      <div class="sub-block" id="u4-c">
+        <div class="sec-sub-title">3.常用元素操作：框架、形狀、疊圖</div>
+        <table class="data-table">
+          <tr><th>功能</th><th>操作</th><th>用在</th></tr>
+          <tr><td>框架</td><td>【元素】搜尋「框架」（frame）→ 選圓形或圓角框 → 把照片拖進框內，照片會自動裁切</td><td>海報、型錄產品照統一形狀</td></tr>
+          <tr><td>形狀</td><td>【元素】＞【形狀】→ 圓角矩形當文字底框、細線當分隔線；顏色改品牌色</td><td>價格標籤、營業時間框</td></tr>
+          <tr><td>疊圖</td><td>把去背產品圖放在情境圖或主視覺的桌面上 → 調整大小與位置，讓產品「站」在桌面上</td><td>海報、型錄</td></tr>
+          <tr><td>陰影</td><td>選取產品圖 →【編輯】或【效果】找【陰影】，加一點柔和陰影，產品才不會像飄在空中（名稱以畫面為準）</td><td>疊圖更自然</td></tr>
+          <tr><td>文字效果</td><td>選取文字 →【效果】＞ 外框或陰影；或在文字後面墊一個米白圓角矩形</td><td>文字在圖片上看得清楚</td></tr>
+          <tr><td>對齊、群組、圖層</td><td>選取多個物件 → 上方【位置】＞ 對齊；Ctrl＋G 群組；被擋住時右鍵【圖層】調整上下順序</td><td>版面整齊</td></tr>
+          <tr><td>透明度</td><td>選取物件 → 上方【透明度】圖示，調淡裝飾元素，不搶主角</td><td>背景裝飾</td></tr>
+          <tr><td>QR 碼</td><td>【應用程式】搜尋「QR 碼」→ 貼上網址 →【產生 QR 碼】；至少 2 × 2 公分，底下墊白色方塊</td><td>海報、型錄、片尾</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 這些操作在 4-5 套範本時邊做邊練：</strong>不用另外開空白設計練習，直接在海報範本上換圖、加元素。</div>
+      </div><!-- u4-c END -->
+
+      <!-- u4-d -->
+      <div class="sub-block" id="u4-d">
+        <div class="sec-sub-title">4.先寫海報文案</div>
+        <div class="tip-card info"><strong>為什麼排版前先寫文案？</strong>學會元素操作後，先確定海報上要放哪些字、哪一句最重要，才知道要找什麼範本、加哪些元素、文字要排幾層。</div>
+        <table class="data-table">
+          <tr><th>海報文字層級</th><th>內容</th><th>字級</th></tr>
+          <tr><td>1 主標</td><td>新春禮盒的主題，6 字內</td><td>最大</td></tr>
+          <tr><td>2 副標</td><td>一句吉祥話或送禮理由，12 字內</td><td>大</td></tr>
+          <tr><td>3 禮盒介紹</td><td>3 款禮盒：品名、價格、一句推薦語</td><td>中</td></tr>
+          <tr><td>4 春節營業時間</td><td>公休日與恢復營業日</td><td>中，用色塊框起來</td></tr>
+          <tr><td>5 行動呼籲＋店名</td><td>掃碼訂購、店名</td><td>小</td></tr>
+        </table>
+        <div class="skill-card"><b>🔹 Skill 快速用法</b>（接續對話 ③ 文案；新對話才要先貼品牌資料卡）：<br><code>@canva-3-copy 撰寫 A4 新春禮盒海報文字：主副標 3 組並推薦一組、3 款禮盒介紹、春節營業時間、行動呼籲</code></div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：A4 新春禮盒海報文案（沒有 Skill 時）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">只整理文字，不生成圖片。撰寫 A4 新春禮盒海報文案。
+1. 主標（6 字內）與副標（12 字內）配對 3 組，推薦一組。
+2. 三款禮盒：完整名稱、價格及 12 字內推薦語。
+3. 春節營業時間：公休日與恢復營業日，一句話。
+4. 行動呼籲：一句適合搭配 QR Code 的文字，不虛構訂購方式。
+5. 店名署名。
+事實（價格、日期、規格）依品牌資料；缺少的提供模擬建議並放在【】內。
+推薦組合及完整文案依版面順序放入單一程式碼區塊。
+
+# 品牌資料
+【貼上你的品牌資料卡（2-2 建立；課堂範例：1-2-福羊茶舖_品牌資料卡.txt）】</div>
+        </div>
+        <div class="tip-card note"><strong>📍 存檔：</strong>推薦的文案存成「4-4-海報文案.txt」，4-5 排版時一段一段貼進範本。</div>
+      </div><!-- u4-d END -->
+
+      <!-- u4-e -->
+      <div class="sub-block" id="u4-e">
+        <div class="sec-sub-title">5.從範本開始：A4 新春禮盒海報</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th><th>學到的功能</th></tr>
+          <tr><td>1</td><td>首頁搜尋「新年 海報」「春節 海報」「Chinese New Year poster」→ 篩選【免費】→ 選一個<strong>直式</strong>海報範本，點【自訂此範本】；版面裡要有大標題區、3 個以上的圖文區塊</td><td>範本搜尋、篩選</td></tr>
+          <tr><td>2</td><td>左上角點設計名稱，改為「4-5-新春禮盒海報」；上方【檔案】＞【設定】＞ 勾選【顯示尺規和參考線】與【顯示列印出血】（名稱以畫面為準）</td><td>尺規、出血</td></tr>
+          <tr><td>3</td><td>從尺規拖出參考線，標出上下左右各 1.5 公分的安全範圍，文字不要超出</td><td>參考線</td></tr>
+          <tr><td>4</td><td>換背景：上傳 2-9 的海報主視覺，拖到頁面上按右鍵【將圖片設為背景】；或拖進範本原本的照片框</td><td>背景、框架</td></tr>
+          <tr><td>5</td><td>換文字：依 4-4 的文字層級，把主標、副標、禮盒介紹、營業時間一段段貼進範本文字框，套用品牌色與字型</td><td>文字層級</td></tr>
+          <tr><td>6</td><td>換產品：從【上傳】拖入 2-7 去背產品圖，放在主視覺的展示桌或範本的圖片區，加陰影（4-3）</td><td>疊圖、陰影</td></tr>
+          <tr><td>7</td><td>加元素：用 4-2 的關鍵字加價格標籤、營業時間底框；範本用不到的元素按 Delete</td><td>元素搜尋</td></tr>
+          <tr><td>8</td><td>右下角加 QR Code 與「掃碼訂購」，貼上 3-3 做好的 LOGO 組合</td><td>應用程式、群組</td></tr>
+          <tr><td>9</td><td>【分享】＞【下載】＞【PDF 列印】→ 勾選【裁切標記和出血】→【下載】</td><td>列印輸出</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ <strong>範本不是 A4 時：</strong>免費版不能一鍵改尺寸。先建一個 21 × 29.7 公分的空白設計，再到範本 Ctrl＋A 全選 → Ctrl＋C → 貼到 A4 設計重排（和 3-5 同一招）。只是要放社群、不列印時，直接用範本的尺寸就好。</div>
+        <div class="tip-card warning">⚠️ 看到「讓 Canva 為你印製」（A3、A2、A1 等選項）是 Canva 付費印刷服務，不用點，關掉即可。免費版不能輸出 CMYK 印刷色彩；自己用印表機列印沒問題，送印刷廠前先問能不能接受 RGB 的 PDF，紅色印出來可能比螢幕暗。</div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>站在 2 公尺外看得到主標嗎？禮盒價格清楚嗎？營業時間有沒有框起來？產品和桌面的比例、陰影自然嗎？</div>
+      </div><!-- u4-e END -->
+    </div><!-- u4 END -->
+
+
+    <!-- ======== U5 S4 新春禮盒型錄 ======== -->
+    <div class="content-section" id="u5">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-1)">5</span>
+        S4 新春禮盒型錄：多頁設計與輸出
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 門市要放一本新春禮盒型錄給顧客翻閱，LINE 上也要能傳給老客人看。<br><strong class="blue">- AI 寫每頁文案、生成選購指南資訊圖；Canva 用一頁「產品內頁母版」複製出每個產品頁，加上規格表與 QR Code，輸出列印 PDF 與電子型錄連結。前面做好的吉祥物、情境圖、去背產品圖都用得上。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 用 AI 產出 6 頁型錄的文案<br>- 完成封面、3 頁產品頁、選購指南、封底，版型一致<br>- 會用複製頁面、複製樣式、表格、QR 碼<br>- 輸出列印 PDF、電子型錄分享連結，並轉成簡報版</span></div>
+
+      <!-- u5-a -->
+      <div class="sub-block" id="u5-a">
+        <div class="sec-sub-title">1.型錄規劃與文案</div>
+        <table class="data-table">
+          <tr><th>頁次</th><th>內容</th><th>素材</th></tr>
+          <tr><td>P1 封面</td><td>型錄名稱、品牌標語、店名</td><td>Yoyo 去背素材（2-6）、LOGO（2-3）</td></tr>
+          <tr><td>P2～P4 產品頁</td><td>每頁一款禮盒：主標、3 個賣點、規格表、價格、QR Code</td><td>情境圖或同色底產品圖（2-9）</td></tr>
+          <tr><td>P5 選購指南</td><td>3 款禮盒怎麼挑</td><td>AI 資訊圖（5-5）</td></tr>
+          <tr><td>P6 封底</td><td>品牌故事精簡版、春節營業時間、訂購方式、店名</td><td>LOGO（2-3）、去背產品圖（2-7）、QR Code</td></tr>
+        </table>
+        <div class="skill-card"><b>🔹 Skill 快速用法</b>：<code>@canva-3-copy 撰寫 6 頁新春禮盒型錄，產品頁欄位一致，每頁獨立程式碼區塊，缺少的規格提供模擬建議並加【】</code>（接續對話 ③ 文案；新對話才要先貼品牌資料卡）</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：型錄文案（沒有 Skill 時）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">只整理文字，不生成圖片。以【品牌行銷及型錄編輯】角度規劃 6 頁 A4 新春禮盒型錄。
+- P1 封面：型錄名稱（10 字內）3 組，推薦一組；標語用品牌資料的「品牌標語」。
+- P2～P4 每款禮盒一頁：完整品名、價格、主標（12 字內）、推薦語（20 字內）、3 個特色或送禮情境（每點 16 字內）、適合送誰、規格（品名、內容物、價格、保存期限）。三頁欄位順序一致。
+- P5 選購指南：標題、三款禮盒的推薦對象與理由。
+- P6 封底：品牌故事精簡版（80 字內，依品牌資料改寫，不新增事實）、營業公告、行動呼籲、訂購資訊、店名。
+事實（價格、日期、規格）依品牌資料；缺少的提供模擬建議並放在【】內。
+按頁次分成 6 個獨立程式碼區塊，供 Canva 使用。
+
+# 品牌資料
+【貼上你的品牌資料卡（2-2 建立；課堂範例：1-2-福羊茶舖_品牌資料卡.txt）】</div>
+        </div>
+        <div class="tip-card warning">⚠️ 型錄的規格是顧客會照著買的資訊：AI 放在【】內的建議值，課堂練習可以直接用；用在真實品牌時，要換成真實資料才能印。</div>
+      </div><!-- u5-a END -->
+
+      <!-- u5-b -->
+      <div class="sub-block" id="u5-b">
+        <div class="sec-sub-title">2.建立型錄與封面</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>【建立設計】＞【自訂尺寸】21 × 29.7 公分，名稱「5-1-新春禮盒型錄」</td></tr>
+          <tr><td>2</td><td>也可以從範本開始：左側【設計】搜尋「型錄」「目錄」「catalog」→ 篩選【免費】→ 只挑同一套範本的頁面</td></tr>
+          <tr><td>3</td><td>封面：背景設為喜慶紅 → 放 Yoyo 去背素材與 LOGO → 型錄名稱用金色大字 → 底部放店名</td></tr>
+          <tr><td>4</td><td>下方頁面縮圖按【＋】新增 5 頁，先空著，等內頁母版完成再複製</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 封面的吉祥物：</strong>直接用 2-6 切好的 Yoyo 透明 PNG（例如「1-拜年.png」），放在紅色背景上不會有底色。</div>
+      </div><!-- u5-b END -->
+
+      <!-- u5-c -->
+      <div class="sub-block" id="u5-c">
+        <div class="sec-sub-title">3.產品內頁母版與複製頁面</div>
+        <div class="tip-card note"><strong>為什麼要做母版？</strong>Canva 的【大量建立】（用表格一次產生多頁）是付費功能。免費版的做法是：<strong>先把一頁產品頁做到完美，再複製出其他頁，只換圖片和文字</strong>。標題位置、字級、顏色全部一致，翻起來才像一本型錄。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（P2 母版）</th></tr>
+          <tr><td>1</td><td>背景設為米白 #FFF6E5；從尺規拖出參考線，上下左右留 1.5 公分</td></tr>
+          <tr><td>2</td><td>上半部：放「2-9-2-米白底」產品圖或情境圖，用【元素】＞【框架】統一圖片形狀</td></tr>
+          <tr><td>3</td><td>下半部：主標（紅色大字）→ 3 個賣點（前面加金色圖示，【元素】搜尋 check badge）→ 適合送誰</td></tr>
+          <tr><td>4</td><td>右下角：價格用金底紅字的圓角色塊突顯</td></tr>
+          <tr><td>5</td><td>頁尾：細金線＋店名＋頁碼（自己打字，例如「02」）</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（複製出 P3、P4）</th></tr>
+          <tr><td>1</td><td>P2 縮圖按右鍵【複製頁面】兩次，刪掉原本空著的頁面</td></tr>
+          <tr><td>2</td><td>P3：把新的產品圖拖到舊圖上，自動替換並保留框架大小</td></tr>
+          <tr><td>3</td><td>點兩下文字，貼上 5-1 的文案；頁碼改成「03」</td></tr>
+          <tr><td>4</td><td>文字樣式跑掉時：選取正確的文字 → 上方【⋯】＞【複製樣式】（油漆刷圖示）→ 點要套用的文字</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 複製樣式快速鍵：</strong>Ctrl＋Alt＋C 複製樣式、Ctrl＋Alt＋V 貼上樣式。換完 3 頁後，用下方縮圖檢視，比對標題、價格是不是都在同一個位置。</div>
+      </div><!-- u5-c END -->
+
+      <!-- u5-d -->
+      <div class="sub-block" id="u5-d">
+        <div class="sec-sub-title">4.規格表與 QR Code</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（規格表）</th></tr>
+          <tr><td>1</td><td>P2 →【元素】搜尋「表格」→ 加入 4 列 2 欄</td></tr>
+          <tr><td>2</td><td>左欄：品名／內容物／價格／保存期限；右欄貼上 5-1 的規格</td></tr>
+          <tr><td>3</td><td>左欄底色改米白、文字粗體；框線改金色細線（選取表格 → 上方工具列調整，名稱以畫面為準）</td></tr>
+          <tr><td>4</td><td>做好後再複製頁面，P3、P4 只改表格內容；已經複製好的頁面，可以把表格複製貼上過去</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（每頁一個 QR Code）</th></tr>
+          <tr><td>1</td><td>和 4-3 相同：【應用程式】搜尋「QR 碼」→ 貼上該產品的商品網址（課堂練習可用店家粉專網址）→【產生 QR 碼】</td></tr>
+          <tr><td>2</td><td>QR Code 至少 2 × 2 公分，旁邊寫「掃碼看詳情」</td></tr>
+          <tr><td>3</td><td>用手機相機掃描，確認可以開啟正確網址</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ QR Code 放在深色或花紋背景上可能掃不到，底下墊白色方塊；改網址時要刪掉舊的 QR Code 重新產生。</div>
+      </div><!-- u5-d END -->
+
+      <!-- u5-e -->
+      <div class="sub-block" id="u5-e">
+        <div class="sec-sub-title">5.選購指南：AI 資訊圖</div>
+        <div class="tip-card info"><strong>資訊圖為什麼交給 AI？</strong>資訊圖有很多圖示、區塊和箭頭，自己拼要很久。AI 可以連文字、排版一起生成，<strong>人只負責檢查文字、在 Canva 修正與署名</strong>。</div>
+        <div class="content-h2">① 用 Prompt 生成器挑視覺風格</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（資訊圖 Prompt 生成器）</th></tr>
+          <tr><td>1</td><td>開啟右欄【資訊圖 Prompt 生成器】</td></tr>
+          <tr><td>2</td><td>【1 選擇視覺風格】點一個風格看範例圖（建議：便當盒排版、剪紙層疊風、極簡向量插畫風格）</td></tr>
+          <tr><td>3</td><td>【2 風格細項條件】勾選需要的細項 →【3 視覺風格 Prompt】比例選 3:4；【輸出加強】勾選「文字精簡」與「大字易讀」→【複製指令】</td></tr>
+        </table>
+        <div class="content-h2">② 生成資訊圖</div>
+        <div class="skill-card"><b>🔹 Skill 快速用法</b>（開新對話＝對話 ④ 資訊圖）：<code>@canva-4-infographic</code> → 貼上品牌資料卡 → 補一句「做選購指南」→ 再接著貼上 Prompt 生成器複製的視覺風格</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini 或 ChatGPT：選購指南（沒有 Skill 時，先貼這段再接著貼視覺風格）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">生成一張【直式 3:4】新春禮盒選購指南資訊圖。
+# 文字（保留文字及數字，不任意改寫）
+新春送禮怎麼挑？
+福羊茶舖 3 款羊年禮盒
+洋洋得意 烏龍禮盒｜NT$680｜長輩送禮首選
+三羊開泰 綜合茶禮｜NT$1,280｜客戶、公司送禮
+喜氣洋洋 花茶隨手禮｜NT$350｜拜年伴手禮
+初四起正常營業
+# 版面
+自行選擇適合三款商品比較的架構，品名、價格、對象清楚對應，搭配圖示或情境插畫。下方留約 15% 空白給 Canva 放店名及 QR Code。紅、金、米白為主；不新增文字、商標或真實人物。
+若有吉祥物參考圖或設定集，沿用其外觀；沒有參考時使用茶葉、禮盒等圖示即可。
+# 視覺風格
+【溫暖明亮的立體插畫/日系清新插畫/扁平向量插畫】。如貼上資訊圖提示詞產生器的風格指令，以該指令取代此行，但保留上述文字、品牌色與底部留白。</div>
+        </div>
+        <div class="content-h2">③ 放進型錄 P5 修正</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>下載資訊圖 → 上傳 Canva → 拖到 P5，拉滿頁面（3:4 放在 A4 上，上下用米白色補齊）</td></tr>
+          <tr><td>2</td><td><strong>逐字對照提示詞檢查</strong>：品名、價格、「初四」有沒有錯字、簡體字或多出來的字</td></tr>
+          <tr><td>3</td><td>有錯字：【元素】＞ 形狀，畫一個和底色相同的色塊蓋住 → 上面用【文字】打正確的字</td></tr>
+          <tr><td>4</td><td>最下方空白橫條：放店名、QR Code 與「本頁含 AI 生成內容」</td></tr>
+        </table>
+        <div class="tip-card note"><strong>錯字多到修不完？</strong>錯 1～2 處用色塊蓋；錯太多就追問「只把區塊 2 的價格改成 NT$1,280，其他完全不變」；還是不行，請 AI 生成「不含文字、只有區塊與圖示」的版本，文字全部在 Canva 打。</div>
+      </div><!-- u5-e END -->
+
+      <!-- u5-f -->
+      <div class="sub-block" id="u5-f">
+        <div class="sec-sub-title">6.輸出：列印、電子型錄、簡報</div>
+        <table class="data-table">
+          <tr><th>用途</th><th>操作</th><th>注意</th></tr>
+          <tr><td>門市列印</td><td>【分享】＞【下載】＞【PDF 列印】→ 勾選【裁切標記和出血】</td><td>雙面列印時，封面、封底要在對的位置</td></tr>
+          <tr><td>LINE、Email 傳給客人</td><td>【分享】＞【下載】＞【PDF 標準】</td><td>檔案較小，手機開得快</td></tr>
+          <tr><td>電子型錄連結</td><td>【分享】→ 存取權限選【任何擁有連結的人】＋【可檢視】→ 複製連結</td><td>對方不用登入也能翻頁看；之後改了型錄，連結會自動更新</td></tr>
+          <tr><td>單頁貼到社群</td><td>【下載】＞【PNG】→ 選取要下載的頁面（例如 P2～P4）</td><td>每頁一張圖，可以發成多圖貼文</td></tr>
+        </table>
+        <div class="content-h2">轉成 16:9 簡報（手動）</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>【建立設計】＞【簡報（16:9）】，名稱「5-2-新春禮盒簡報」</td></tr>
+          <tr><td>2</td><td>到型錄每一頁 Ctrl＋A 全選 → Ctrl＋C → 貼到簡報對應的頁面 → 圖片放左、文字放右，重新排成橫式</td></tr>
+          <tr><td>3</td><td>【簡報】右上角可以直接播放；需要 PowerPoint 時，【分享】＞【下載】＞【Microsoft PowerPoint】，匯出後開啟檢查字型與排版</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 分享連結選【任何擁有連結的人】時，拿到連結的人都看得到；還沒定稿的型錄先不要公開分享。</div>
+      </div><!-- u5-f END -->
+    </div><!-- u5 END -->
+
+
+    <!-- ======== U6 S5 Google Flow ======== -->
+    <div class="content-section" id="u6">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-3)">6</span>
+        S5 Google Flow：角色、片頭與拜年短片
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 除夕前想在社群發一支含 24 秒分鏡素材、全片約 31 秒的拜年短片。<br><strong class="blue">- 先在 Flow 建立吉祥物角色、試做片頭，再由 Gemini 寫 3 分鏡腳本 → Flow 畫分鏡圖 → 生成影片。Yoyo 只用動作與表情演出、不說話，旁白在 S6 用 Gemini TTS 統一配音。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 在 Google Flow 建立吉祥物角色（外觀＋聲音）<br>- 試做一段 8 秒拜年片頭<br>- 完成 3 分鏡拜年腳本與 Flow 提示詞<br>- 生成 3 張分鏡圖、3 段 8 秒影片，依序命名：影片1～3</span></div>
+
+      <!-- u6-a -->
+      <div class="sub-block" id="u6-a">
+        <div class="sec-sub-title">1.Flow 建立角色：AI 整理角色資料</div>
+        <div class="tip-card info"><strong>為什麼要建立角色？</strong>分鏡圖、影片都會用到吉祥物，也可以用來重做海報主視覺（6-2 延伸）。建立角色後，提示詞輸入 <code>@角色名</code> 就會參考同一組外觀，有助於維持一致性，但仍須逐格檢查。<strong>建立角色要填的資料，不用自己想</strong>：請 AI 依設定集整理，做自己主題的同學也適用。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：Flow 角色資料＋片頭提示詞（接續對話 ① 品牌，或上傳 02-吉祥物設定集.md）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">只整理文字，不生成圖片或影片。依吉祥物設定集，整理 Google Flow 建立角色及試做片頭所需的資料：
+1. 角色資訊：一段話，包含身分、外觀、個性及招牌動作，供 Flow【角色資訊】欄位使用。
+2. 聲音設定：性別（Female 或 Male）＋音高（high／mid／low pitch）＋2 個特質關鍵字（從 soft、bright、breezy、easy-going、smooth、friendly、firm、informative、gravelly、upbeat、warm、youthful 中選）；對話範例一句（20 字內，符合角色個性的新年祝福）；自訂風格一句（語氣與說話方式，結尾加「用台灣口音的中文說話。Speak in natural Taiwanese Mandarin with a Taiwan accent.」）。
+3. 片頭生圖提示詞：16:9 起始畫面，使用 @英文名稱，角色在右半部面向鏡頭準備拜年，背景依品牌主題，左半部留白放字；不出現春聯、門聯、福字或任何書法字，燈籠為素面；不生成文字、商標及真實人物。
+4. 片頭生影提示詞：沿用起始圖片；8 秒內一個拜年動作、一種鏡頭運動及環境音；角色不說話，無人聲、旁白、對話、字幕及背景音樂。
+每項各放一個獨立程式碼區塊。
+
+# 品牌資料
+【貼上你的品牌資料卡（2-2 建立；課堂範例：1-2-福羊茶舖_品牌資料卡.txt）】</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Google Flow）</th></tr>
+          <tr><td>1</td><td>開啟右欄【Google Flow】→【新專案】，名稱「福羊茶舖_新春」（自己的主題就用自己的品牌名稱）</td></tr>
+          <tr><td>2</td><td>左側【Characters（角色）】＞ 新增角色 →【上傳】「定稿_Yoyo組圖」（可再加切好的「1-拜年.png」）</td></tr>
+          <tr><td>3</td><td>點【未命名的角色】旁的鉛筆圖示，名稱輸入設定集的英文名稱（課堂範例 <code>Yoyo</code>）</td></tr>
+          <tr><td>4</td><td>【角色資訊（選填）】貼上 AI 整理的第 1 項</td></tr>
+          <tr><td>5</td><td>【選取語音】：依第 2 項的關鍵字在左側清單找 2～3 個候選聲音 →【對話範例】、【自訂風格】貼上 → 每個候選都按【試聽】同一句 → 選定後按【新增至角色】</td></tr>
+          <tr><td>6</td><td>在輸入框輸入 <code>@</code>，確認清單中出現角色；第 3、4 項的片頭提示詞留到 6-2 使用</td></tr>
+        </table>
+        <div class="tip-card note"><strong>Yoyo 不說話，為什麼還要設定聲音？</strong>
+          <ul>
+            <li><strong>聲音是角色的一部分</strong>：試聽時可以檢查聲音和角色個性合不合，角色設定才完整。</li>
+            <li><strong>之後可以直接沿用</strong>：以後要做角色開口的影片（例如產品介紹、吉祥物拜年），不用重新建立角色。</li>
+            <li><strong>Veo 的語音限制</strong>：同一段影片有多個角色時，只有 1 個角色可以設定語音，其他角色不能有語音。品牌吉祥物先設好聲音，就是固定的發言角色。</li>
+          </ul>
+        </div>
+        <div class="tip-card warning">⚠️ 設定聲音後，影片中的角色可能會開口說話。本課程的生影提示詞都寫明「角色不說話」；如果還是開口，畫面滿意就保留，到 Canva 把影片音量調到 0。Flow 介面更新頻繁，按鈕名稱與位置以上課當天畫面為準。</div>
+      </div><!-- u6-a END -->
+
+      <!-- u6-b -->
+      <div class="sub-block" id="u6-b">
+        <div class="sec-sub-title">2.試做：Yoyo 拜年片頭</div>
+        <div class="tip-card info"><strong>為什麼現在就做一段？</strong>確認 <code>@Yoyo</code> 在影片中的外觀是否穩定，也先熟悉 Flow「圖片 → 影片」的流程，接下來製作 3 段影片時會更順。這段影片在 S6 剪取約 3 秒，當拜年影片的片頭。</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Google Flow）</th></tr>
+          <tr><td>1</td><td>切到【圖片】，比例 16:9 → 貼上 6-1 AI 整理的第 3 項（片頭生圖）→ 確認 @角色名 變成標籤 → 生成（不扣點）</td></tr>
+          <tr><td>2</td><td>挑一張 Yoyo 外觀最接近組圖、背景沒有亂碼字的圖</td></tr>
+          <tr><td>3</td><td>切到【影片】＞【Frames（影格）】，模型【Veo 3.4 Lite】、8 秒、數量 1；【起始畫面】選剛才那張圖</td></tr>
+          <tr><td>4</td><td>貼上 6-1 AI 整理的第 4 項（片頭生影）→ 生成（扣 10 點）</td></tr>
+          <tr><td>5</td><td>檢查：Yoyo 外觀有沒有改變？有沒有開口說話或出現人聲？滿意後下載，檔名「片頭_Yoyo拜年」</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 範例｜片頭生圖（福羊茶舖；AI 整理的結果不理想時可直接使用）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">生成拜年影片片頭的起始畫面。
+- 使用 @Yoyo（請選取已建立角色），沿用固定外觀、配件及畫風。
+- 橫式 16:9；@Yoyo 位於右半部，面向鏡頭，雙手拱手拜年、開心微笑。
+- 背景：【紅色木門旁掛兩盞素面紅燈籠，搭配梅花枝/新春茶舖門口擺著梅花盆栽與金色祥雲裝飾】，柔和淺景深，少量金色光點。
+- 左半部保留較乾淨的空間，供 Canva 加店名及吉祥話字卡。
+- 畫面中不要出現春聯、門聯、福字或任何書法字；燈籠為素面，沒有文字或圖案字。
+- 不生成文字、數字、商標及真實人物。</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 範例｜片頭生影（起始畫面＝片頭生圖的圖）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">完全沿用起始圖片的角色外觀、配件、場景及畫風。
+@Yoyo 拱手拜年並輕輕點頭鞠躬，接著抬頭開心揮手。
+鏡頭平穩緩慢推近；背景燈籠輕微搖晃，金色光點緩緩飄落，只有輕微熱鬧的環境音。
+角色全程不說話，不加入人聲、旁白、對話、字幕或背景音樂，不改變角色及道具。</div>
+        </div>
+        <div class="tip-card note"><strong>📍 不滿意怎麼辦？</strong>一次只改一個地方，例如動作太大就改成「只輕輕點頭」；外觀跑掉時，先確認 @Yoyo 有被選取。重做 1 次仍不理想，先保留這段，S6 也可以改用靜態片頭。</div>
+        <div class="tip-card info"><strong>💡 順便做一張拜年動圖：</strong>Flow 下載影片時可以選【270p 動畫 GIF】（名稱以畫面為準），直接得到一張會動的拜年圖，可以傳 LINE 拜年。GIF 解析度較低，影片剪輯仍下載 MP4。</div>
+        <div class="content-h2">延伸：用 @Yoyo 重做海報主視覺（圖片不扣點）</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Google Flow）</th></tr>
+          <tr><td>1</td><td>切到【圖片】，比例選直式 3:4</td></tr>
+          <tr><td>2</td><td>複製 2-9 的海報主視覺提示詞，把第 1～3 行改成「使用 @Yoyo（請選取已建立角色），生成 A4 直式新春海報主視覺背景。」其他照舊 → 生成</td></tr>
+          <tr><td>3</td><td>和 2-9 的 Gemini 版並排比較：哪一張的 Yoyo 比較像組圖？版面留白哪一張比較好排字？挑一張用在 4-5 海報</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 比較重點：</strong>Gemini 靠「附件圖」記住角色，每次都要重新附圖；Flow 建立角色後只要輸入 @Yoyo，畫多張圖時外觀比較穩定。之後要畫很多張同一個角色的圖時，用 Flow 的角色功能比較省事。</div>
+      </div><!-- u6-b END -->
+
+      <!-- u6-c -->
+      <div class="sub-block" id="u6-c">
+        <div class="sec-sub-title">3.3 分鏡拜年腳本</div>
+        <div class="tip-card note"><strong>為什麼角色不說話？</strong>AI 影片最常出問題的就是聲音：講成英文、口音不對、無法生成音訊，重做又要花點數。讓 Yoyo 只用動作與表情演出，旁白交給 Gemini TTS，整支影片的聲音一致，失敗率也低很多。<br><strong>旁白長度：</strong>台灣華語每秒約 4 字，每格 8 秒的旁白寫 24 字內，留一點時間給畫面。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：3 分鏡拜年腳本（接續對話 ① 品牌）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">先不要生成圖片或影片。依吉祥物設定集規劃 16:9 新春拜年影片。
+- 片頭 3 秒（沿用已做好的 Yoyo 拜年片頭，只寫旁白）；分鏡 1 年前準備、分鏡 2 迎接客人或介紹禮盒、分鏡 3 對鏡頭拜年，各 8 秒；片尾 4 秒。全片約 31 秒。
+- 分鏡表：時間｜場景｜起始畫面｜主要動作與表情｜鏡頭運動｜結束畫面｜旁白｜重點字卡｜環境音。
+- 每格一個主要動作及一種鏡頭運動，起始畫面為動作尚未完成的狀態；角色外觀、畫風沿用設定集，全程不說話。
+- 旁白自然台灣華語，每格約 18～24 字；片頭約 3 秒、片尾約 4 秒，依實際語速調整。第三格帶出福羊茶舖新年祝福，片尾提醒營業資訊。
+- 畫面不生成文字、鈔票、鞭炮爆炸及火焰；不安排春聯、福字等有字的道具，改用燈籠、梅花、禮盒。
+事實（價格、日期、規格）依品牌資料；缺少的提供模擬建議並放在【】內。
+先輸出分鏡表，再將完整腳本整理為單一 Markdown 程式碼區塊，供另存 03-影片分鏡腳本.md。完成後停下來等我確認。
+
+# 品牌資料
+【貼上你的品牌資料卡（2-2 建立；課堂範例：1-2-福羊茶舖_品牌資料卡.txt）】</div>
+        </div>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>每格的旁白有沒有超過 24 字？Yoyo 每格是不是只有一個動作？旁白和畫面說的是同一件事嗎？</div>
+        <div class="tip-card note"><strong>📍 操作補充：</strong>確認後將腳本 Markdown 區塊複製至記事本，另存 03-影片分鏡腳本.md（所有檔案、UTF-8）。新對話上傳腳本與設定集即可，不必重新生成。</div>
+      </div><!-- u6-c END -->
+
+      <!-- u6-d -->
+      <div class="sub-block" id="u6-d">
+        <div class="sec-sub-title">4.Flow 提示詞與分鏡圖</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：Flow 生圖、生影提示詞（腳本確認後）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">只整理提示詞，不生成圖片或影片。依已確認的吉祥物設定集與三分鏡腳本，撰寫 Google Flow 生圖及生影提示詞，使用繁體中文。
+- 共通：16:9，使用 @Yoyo，沿用設定集的畫風（在每段生圖中寫出實際畫風）、色調及角色特徵，不增加未安排的角色或情節。
+- 生圖：場景、角色位置、動作開始前的靜態姿勢與表情、道具位置、景別、構圖、光線。無文字、字幕、商標及真實人物；不出現春聯、福字或書法字，燈籠與禮盒為素面或只有花紋。
+- 生影：沿用起始圖的角色、場景及畫風；描述 8 秒內一個主要動作、自然表情、一種鏡頭運動、結束狀態及環境音。角色不說話，無人聲、旁白、對話、字幕及背景音樂。
+- 依分鏡 1～3 輸出，每格的生圖、生影各用一個獨立程式碼區塊，共 6 個，方便逐段複製。旁白及字卡不寫入生影提示詞。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Google Flow）</th></tr>
+          <tr><td>1</td><td>回到「福羊茶舖_新春」專案 → 切到【圖片】，比例 16:9，數量 1～2</td></tr>
+          <tr><td>2</td><td>貼上【分鏡 1】的「生圖」；確認 @Yoyo 有被選取（變成標籤）</td></tr>
+          <tr><td>3</td><td>選不到角色時：點輸入框的【＋】加入「定稿_Yoyo組圖」當參考圖，提示詞改成「小羊依參考圖」</td></tr>
+          <tr><td>4</td><td>生成 → 挑一張 → 依序完成分鏡 2、3</td></tr>
+        </table>
+        <div class="tip-card note"><strong>📍 看什麼：</strong>3 張圖的 Yoyo 是同一隻嗎？燈籠、禮盒、背景有沒有亂碼字？有就追問：「把畫面中所有文字移除，燈籠改成素面，其他不要動」。</div>
+        <div class="tip-card note"><strong>📍 操作補充：</strong>生圖描述動作開始前的靜態畫面，生影描述接下來的動作。六個獨立區塊逐一複製，不要把旁白貼入 Flow。</div>
+      </div><!-- u6-d END -->
+
+      <!-- u6-e -->
+      <div class="sub-block" id="u6-e">
+        <div class="sec-sub-title">5.影片：動作與表情</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>Flow 切到【影片】＞【Frames（影格）】，模型【Veo 3.4 Lite】、8 秒、數量 1</td></tr>
+          <tr><td>2</td><td>【起始畫面】選分鏡 1 的圖；結束畫面留空</td></tr>
+          <tr><td>3</td><td>貼上【分鏡 1】的「生影」；確認 @Yoyo 有被選取 → 生成（扣 10 點）</td></tr>
+          <tr><td>4</td><td><strong>先生成 1 格確認效果</strong>：Yoyo 外觀有沒有變？有沒有開口說話或出現人聲？滿意再生成分鏡 2、3</td></tr>
+          <tr><td>5</td><td>每段點右上角【下載】存成 MP4，檔名依序改為「影片1」「影片2」「影片3」</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Flow：生影提示詞格式（範例：分鏡 1）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">完全沿用起始圖片的角色外觀、配件、場景及畫風。
+@Yoyo 踮起腳把手中的素面紅燈籠掛到門邊，掛好後輕輕撥一下燈籠，露出滿意微笑。
+鏡頭平穩緩慢推近，保持主要動作清楚可見；背景只有輕微自然環境音。
+角色全程不說話，不加入人聲、旁白、對話、字幕或背景音樂，不改變角色及道具。</div>
+        </div>
+        <div class="tip-card info"><strong>💡 等待時間：</strong>影片生成需要幾分鐘，等待時先看 S6 的 Canva 影片介紹（7-1）與 Gemini TTS（7-3），旁白可以先做。</div>
+      </div><!-- u6-e END -->
+
+      <!-- u6-f -->
+      <div class="sub-block" id="u6-f">
+        <div class="sec-sub-title">6.常見問題與修改</div>
+        <div class="tip-card info"><strong>💡 改提示詞時，一次只改一個地方</strong>，才知道是哪個改動有效。</div>
+        <table class="data-table">
+          <tr><th>狀況</th><th>原因</th><th>改法</th></tr>
+          <tr><td>春聯、燈籠、禮盒上出現亂碼字</td><td>只要畫面有春聯，AI 就會想寫字；燈籠也常被畫上「福」字</td><td>不使用春聯，改用素面燈籠、梅花、禮盒；提示詞寫明「不要春聯、福字或書法字，燈籠為素面」。吉祥話在 Canva 用字卡加</td></tr>
+          <tr><td>Yoyo 每格長得不一樣</td><td>@Yoyo 沒有被選取</td><td>確認 @Yoyo 變成標籤；選不到時加入組圖當參考圖</td></tr>
+          <tr><td>Yoyo 開口說話，或出現人聲</td><td>AI 預設會讓角色說話</td><td>結尾改成「<strong>嚴格要求</strong>：完全沒有任何說話聲，角色嘴巴保持閉合」；畫面滿意就保留，到 Canva 把影片音量調到 0</td></tr>
+          <tr><td>出現「可能違反我們的政策」</td><td>畫面出現鈔票、爆炸、火焰等</td><td>改成「紅包袋（封口）」「彩帶」「金色光點」</td></tr>
+          <tr><td>分鏡圖已經拿著禮盒，影片又去拿一次</td><td>分鏡圖＝影片第 0 秒</td><td>生影只寫「這張圖之後發生的動作」</td></tr>
+          <tr><td>越動越走樣</td><td>動作太大</td><td>肢體動作簡單，生動感改用表情與鏡頭推近</td></tr>
+          <tr><td>無法生成影片</td><td>尖峰時段或點數用完</td><td>先做圖片，改到非尖峰時段，或使用講師備用影片</td></tr>
+        </table>
+        <div class="tip-card note"><strong>之後想讓角色說話：</strong>Veo 模型同一段影片只有 1 個角色可以設定語音，其他角色不能有語音；角色說話時，提示詞要寫明「用台灣口音的中文（國語）說」，並把台詞放在引號裡。</div>
+      </div><!-- u6-f END -->
+    </div><!-- u6 END -->
+
+
+    <!-- ======== U7 S6 Canva 影片 ======== -->
+    <div class="content-section" id="u7">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-5)">7</span>
+        S6 Canva 影片：組合、旁白、字幕與輸出
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 手上有 3 段沒有對白的拜年短片，要組合成一支可以發布的拜年影片，加上旁白、片頭片尾、字幕與新春字卡。<br><strong class="blue">- 全部在 Canva 影片設計中完成：排序修剪 → 用 Gemini TTS 做整支旁白並對位 → 自動字幕、字卡與文字動畫 → 配樂 → 下載 MP4，再手動做直式版本。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 在 Canva 排好片頭、3 段影片、片尾<br>- 用 Google AI Studio 生成整支旁白，切開對齊每段畫面<br>- 加上字幕、字卡、文字動畫與配樂<br>- 下載 16:9 與 9:16 兩個版本</span></div>
+
+      <!-- u7-a -->
+      <div class="sub-block" id="u7-a">
+        <div class="sec-sub-title">1.Canva 影片：免費版功能</div>
+        <div class="tip-card info"><strong>多軌時間軸：</strong>影片、音訊、文字可以放在不同軌道上疊放，<strong>上方軌道會蓋住下方軌道</strong>。影片放主軌道，字卡放上方軌道，旁白和配樂放下方的音訊軌。</div>
+        <table class="data-table">
+          <tr><th>功能</th><th>免費版</th><th>本課程</th></tr>
+          <tr><td>多軌時間軸、分割、修剪、音量、速度</td><td>✅</td><td>7-2、7-3</td></tr>
+          <tr><td>自動產生字幕、修改字幕文字</td><td>✅</td><td>7-4</td></tr>
+          <tr><td>文字、元素、動畫、轉場、內建免費音樂</td><td>✅（沒有皇冠圖示的項目）</td><td>7-4、7-5</td></tr>
+          <tr><td>影片背景移除（去背）</td><td>❌</td><td>角色用 2-6 的去背 PNG，不需要影片去背</td></tr>
+          <tr><td>一鍵調整尺寸（16:9 改 9:16）</td><td>❌</td><td>直式版本另外建立設計（7-5）</td></tr>
+          <tr><td>下載 MP4</td><td>✅</td><td>7-5</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>【建立設計】＞【影片】，選 16:9（1920 × 1080），名稱「7-1-羊年拜年影片_16x9」</td></tr>
+          <tr><td>2</td><td>左側【上傳】＞【上傳檔案】，一次選取片頭_Yoyo拜年、影片1～3 與 Yoyo 素材</td></tr>
+        </table>
+      </div><!-- u7-a END -->
+
+      <!-- u7-b -->
+      <div class="sub-block" id="u7-b">
+        <div class="sec-sub-title">2.排序、修剪與音量</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1 片頭</td><td>把 6-2 的「片頭_Yoyo拜年」放在時間軸最前面，修剪成約 3 秒（保留拱手拜年的部分），左側加店名字卡；沒有這段影片時，改做 3 秒靜態片頭：紅色背景＋「1-拜年.png」＋店名</td></tr>
+          <tr><td>2 排序</td><td>依序把影片1、2、3 拖到主軌道，接在片頭後面</td></tr>
+          <tr><td>3 修剪</td><td>選取片段，拖曳左右邊緣去掉不要的開頭或結尾</td></tr>
+          <tr><td>4 分割</td><td>播放頭移到要切的位置 → 選取片段，按右鍵【分割】（或按 <strong>S</strong>）</td></tr>
+          <tr><td>5 音量</td><td>影片裡只有環境音：選取影片 → 上方工具列【音量】調到 20～30% 當襯底；出現不該有的人聲就調到 0</td></tr>
+          <tr><td>6 片尾</td><td>最後新增一頁 4 秒的片尾：「4-比讚.png」＋春節營業公告＋QR Code（從 S4 型錄複製）＋「本影片含 AI 生成內容」</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 頁面之間加轉場：</strong>滑鼠移到兩段之間 → 點出現的【新增轉場】→ 選【溶解】，整支影片用同一種。</div>
+      </div><!-- u7-b END -->
+
+      <!-- u7-c -->
+      <div class="sub-block" id="u7-c">
+        <div class="sec-sub-title">3.Gemini TTS：整支影片旁白</div>
+        <div class="tip-card note"><strong>一次生成整支旁白：</strong>片頭、3 個分鏡、片尾的旁白放在同一次生成，聲音、語氣、音量都一致。每段之間有停頓，到 Canva 再依停頓切開，對齊每段畫面。</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：整理成 AI Studio 語音塊（接續對話 ① 品牌）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">我要使用 Google AI Studio 的 Gemini TTS，依已確認腳本製作整支旁白。
+- Speaker 1：沿用設定集的性別、年齡感及聲音特色，全片同一講者。
+- 5 個語音塊：片頭約 3 秒、分鏡 1～3 各 8 秒、片尾約 4 秒。
+- 每塊 Style 使用相同英文核心描述：Speak in natural Taiwanese Mandarin with a Taiwan accent. Use a warm, friendly voice, relaxed intonation, a moderate speaking pace, no Beijing-style erhua, and no heavy retroflex sounds.
+- 各塊只微調情緒、停頓及語速，不改變講者特色。
+- 台詞保留確認稿原意，數字及符號可轉成朗讀用國字；文字框只放要唸的台詞。
+- 若台詞預估過長，另提精簡建議，不直接改稿。
+每塊輸出 Speaker、預計秒數、Style（獨立程式碼區塊）、台詞（另一區塊）。最後列出發音及語速注意事項。</div>
+        </div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Google AI Studio）</th></tr>
+          <tr><td>1</td><td>開啟右欄【Google AI Studio（旁白）】→ 選【Create new dialog】</td></tr>
+          <tr><td>2</td><td>右側 Speaker settings 替 Speaker 1 選聲音，先試聽一句，選語調柔和、不捲舌的</td></tr>
+          <tr><td>3</td><td>第一個語音塊：選 Speaker → 點 Style 貼上 → 文字框貼台詞 →【+ Add speech block】依序貼完 5 塊</td></tr>
+          <tr><td>4</td><td>執行 → 試聽 → 下載音檔，檔名「旁白_整支」</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（Canva 對位）</th></tr>
+          <tr><td>1</td><td>上傳「旁白_整支」→ 拖到影片下方的音訊軌，起點對齊片頭</td></tr>
+          <tr><td>2</td><td>放大時間軸（右下角縮放），看清楚聲音波形；在波形變平的停頓處按右鍵【分割】，切成 5 段</td></tr>
+          <tr><td>3</td><td>每段旁白拖到對應畫面的開頭，前面留約 0.5 秒</td></tr>
+          <tr><td>4</td><td>旁白比畫面長：選取影片 → 上方工具列【速度】調慢（例如 0.8 倍）；還是不夠就回 AI Studio 精簡那一句</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>Temperature（溫度）</th><th>效果</th></tr>
+          <tr><td>預設 1</td><td>保留自然的情緒起伏，<strong>先用預設試聽</strong></td></tr>
+          <tr><td>較低（約 0.7～0.8）</td><td>咬字工整、語調平穩；口音跑掉、詞唸不清楚時往下調</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 介面常改版：畫面和講義不同時，按【Win＋Shift＋S】截圖貼到 Gemini，問「我要做○○，應該點哪裡」。</div>
+        <div class="tip-card note"><strong>📍 操作補充：</strong>實際朗讀時間依生成音檔檢查；同一講者及聲音設定維持一致，必要時在 Canva 調整停頓及片段長度。</div>
+      </div><!-- u7-c END -->
+
+      <!-- u7-d -->
+      <div class="sub-block" id="u7-d">
+        <div class="sec-sub-title">4.字幕、字卡與文字動畫</div>
+        <div class="content-h2">① 自動字幕</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>旁白都對齊後，左側【文字】＞【動態文字】＞【字幕】＞【產生字幕】（名稱以畫面為準）</td></tr>
+          <tr><td>2</td><td>語言選中文 → 等待辨識完成，字幕會依說話時間出現在時間軸上</td></tr>
+          <tr><td>3</td><td>逐句播放，點字幕直接修改，<strong>對照腳本修正錯字</strong>（「洋洋得意」常被辨識成「揚揚得意」）</td></tr>
+          <tr><td>4</td><td>選取字幕 → 字型、大小、顏色、位置；放下方、加外框或陰影，手機上才看得清楚</td></tr>
+        </table>
+        <div class="content-h2">② AI 發想字卡詞彙</div>
+        <div class="skill-card"><b>🔹 Skill 快速用法</b>：<code>@canva-3-copy 依腳本撰寫片頭、3 個分鏡及片尾字卡，不逐字重複旁白字幕</code>（接續對話 ③ 文案，貼上「03-影片分鏡腳本.md」的內容）</div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 Gemini：影片字卡詞彙（沒有 Skill 時）</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">只整理文字，不生成圖片。依已確認的影片腳本設計 Canva 字卡。
+- 片頭：店名及一句新年問候。
+- 分鏡 1～3：每格一組符合情境的吉祥話或重點文字，8 字內。
+- 片尾：春節營業公告及「本影片含 AI 生成內容」。
+字卡強調情境，不逐字重複旁白字幕。事實（價格、日期、規格）依品牌資料；缺少的提供模擬建議並放在【】內。
+表格欄位：位置｜字卡｜字型風格｜色碼｜建議動畫｜Canva 元素搜尋關鍵字（英文）。最後將字卡文字依順序放入單一程式碼區塊。
+
+# 品牌資料
+【貼上你的品牌資料卡（2-2 建立；課堂範例：1-2-福羊茶舖_品牌資料卡.txt）】</div>
+        </div>
+        <div class="content-h2">③ 字卡與文字動畫</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>【文字】＞【新增文字方塊】，貼上第一組吉祥話，套用品牌字型與金色；文字自動放在影片上方的軌道</td></tr>
+          <tr><td>2</td><td>選取文字 →【效果】加紅色外框或陰影；需要底框時，到【元素】用下表關鍵字搜尋</td></tr>
+          <tr><td>3</td><td>選取文字 → 上方【動畫】選【彈跳】【打字機】等效果；整支影片用同一種，片頭可以特別一點</td></tr>
+          <tr><td>4</td><td>在時間軸拖曳字卡左右邊緣，和該格畫面同時出現與結束</td></tr>
+          <tr><td>5</td><td>第一張完成後 Ctrl＋C／Ctrl＋V，只改文字做下一張，風格就會一致</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>字卡類型</th><th>【元素】搜尋關鍵字</th></tr>
+          <tr><td>新春裝飾</td><td>lantern / plum blossom / firework / gold coin / chinese cloud</td></tr>
+          <tr><td>標題底框</td><td>ribbon banner / chinese frame / scroll / red label</td></tr>
+          <tr><td>動態元素</td><td>sparkle animation / confetti / firework animation（選沒有皇冠的）</td></tr>
+        </table>
+      </div><!-- u7-d END -->
+
+      <!-- u7-e -->
+      <div class="sub-block" id="u7-e">
+        <div class="sec-sub-title">5.配樂、輸出與直式版本</div>
+        <div class="content-h2">① 配樂</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>左側【音訊】搜尋「chinese new year」「festive」「happy」，選<strong>沒有皇冠圖示</strong>的免費音樂，拖到時間軸最下方</td></tr>
+          <tr><td>2</td><td>音量調到 10～20%，旁白聽得清楚；拖曳右邊緣裁到和影片一樣長</td></tr>
+          <tr><td>3</td><td>選取音訊 → 上方工具列【淡化】設定淡出（名稱以畫面為準）</td></tr>
+        </table>
+        <div class="tip-card warning">⚠️ 對外發布的影片，配樂用 Canva 內建的免費音樂；不要直接使用網路上下載的流行歌曲。</div>
+        <div class="content-h2">② 輸出 16:9</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>從頭播放一次，依 7-6 發布前檢查</td></tr>
+          <tr><td>2</td><td>右上角【分享】＞【下載】→ 檔案類型選【MP4 影片】→ 畫質選 1080p（以下載視窗的選項為準）→【下載】</td></tr>
+        </table>
+        <div class="content-h2">③ 直式 9:16 版本（手動）</div>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作</th></tr>
+          <tr><td>1</td><td>【建立設計】＞【自訂尺寸】1080 × 1920，名稱「7-2-羊年拜年影片_9x16」</td></tr>
+          <tr><td>2</td><td>上傳剛下載的 16:9 MP4，放在畫面中間（上下會空出來）</td></tr>
+          <tr><td>3</td><td>上方空白放店名與吉祥話標題，下方空白放「2-揮手.png」、QR Code 與「初四起正常營業」</td></tr>
+          <tr><td>4</td><td>背景設為品牌紅，或從【元素】加新春花紋；下載 MP4，上傳到 Reels、Shorts</td></tr>
+        </table>
+        <div class="tip-card info"><strong>💡 為什麼不重新剪一次？</strong>把 16:9 成品當成一個素材放進直式畫面，上下補標題與資訊，是免費版最快的直式做法，也是社群上常見的「上下標題框」版型。</div>
+      </div><!-- u7-e END -->
+
+      <!-- u7-f -->
+      <div class="sub-block" id="u7-f">
+        <div class="sec-sub-title">6.發布前檢查</div>
+        <table class="data-table">
+          <tr><th>檢查項目</th><th>怎麼做</th></tr>
+          <tr><td>內容</td><td>店名、品名、價格、公休日期和店家資料一致</td></tr>
+          <tr><td>字幕與字卡</td><td>逐句看完，沒有錯字、同音字、簡體字、大陸用語</td></tr>
+          <tr><td>畫面</td><td>沒有亂碼文字、他牌商標、真實人物；吉祥物每格外觀一致</td></tr>
+          <tr><td>聲音</td><td>沒有不該出現的人聲；旁白和畫面對得上；音樂不會蓋過旁白</td></tr>
+          <tr><td>授權</td><td>沒有使用付費素材（皇冠圖示），下載的影片沒有浮水印</td></tr>
+          <tr><td>揭露</td><td>片尾或貼文標示「本影片含 AI 生成內容」</td></tr>
+        </table>
+      </div><!-- u7-f END -->
+    </div><!-- u7 END -->
+
+
+    <!-- ======== U8 延伸 ======== -->
+    <div class="content-section" id="u8">
+      <div class="sec-title">
+        <span class="sec-badge" style="background:var(--sec-4)">8</span>
+        延伸：Affinity 去背與直式短影音
+      </div>
+      <div class="sec-desc">📌 工作情境：<br>- 型錄要印刷，真實產品照不能被 AI 改掉一個字；或想再多一支「一分鐘看懂禮盒」的直式短影音。<br><strong class="blue">- 課後自學：Affinity 是 Canva 推出的免費修圖軟體，去背時保留原始照片；Gemini Notebook 的影片摘要可以直接生成直式短片。</strong></div>
+      <div class="lesson-outcome"><strong>🎯 本單元完成成果</strong><span>- 知道 Affinity 和 ChatGPT 去背的差別<br>- 會用 Affinity 去背、匯出透明 PNG，再上傳 Canva<br>- 知道影片摘要短片格式的用途</span></div>
+
+      <!-- u8-a -->
+      <div class="sub-block" id="u8-a">
+        <div class="sec-sub-title">1.Affinity：保留原圖的去背</div>
+        <div class="tip-card info"><strong>Affinity 是什麼？</strong>Canva 推出的免費桌面設計軟體（Windows、Mac），用 Canva 帳號登入，裡面有 Pixel（修圖）、Vector（向量繪圖）、Layout（排版）三個工作區。<strong>只有「背景複雜的真實照片」才需要它</strong>，課堂素材用 2-7 的去背工具就夠了。</div>
+        <table class="data-table">
+          <tr><th>比較</th><th>去背切圖工具（2-7）</th><th>ChatGPT 去背</th><th>Affinity</th></tr>
+          <tr><td>會不會改到原圖</td><td>不會</td><td>會，重新畫一張</td><td>不會</td></tr>
+          <tr><td>背景要求</td><td>純色背景</td><td>不限</td><td>不限</td></tr>
+          <tr><td>上手難度</td><td>上傳就好</td><td>一句話</td><td>要安裝、手動選取</td></tr>
+          <tr><td>適合</td><td>課堂素材、吉祥物、綠幕拍攝的產品</td><td>AI 示意圖</td><td>桌面、陰影等複雜背景的真實照片</td></tr>
+        </table>
+        <div class="flow-steps">
+          <div class="flow-step"><span>1</span><b>開啟圖片</b>Affinity<br>切到 Pixel 工作區</div>
+          <div class="flow-step"><span>2</span><b>選取產品</b>選取筆刷<br>塗抹選取產品</div>
+          <div class="flow-step"><span>3</span><b>刪除背景</b>反轉選取<br>按 Delete</div>
+          <div class="flow-step"><span>4</span><b>匯出 PNG</b>透明背景<br>上傳 Canva</div>
+        </div>
+        <div class="tip-card note">下載：affinity.studio。工具名稱與位置以當下版本為準；生成式 AI 功能（生成填色、擴展）需要付費，去背、修圖、匯出都免費。</div>
+      </div><!-- u8-a END -->
+
+      <!-- u8-b -->
+      <div class="sub-block" id="u8-b">
+        <div class="sec-sub-title">2.Gemini Notebook 直式短影音</div>
+        <table class="data-table">
+          <tr><th>比較</th><th>S5～S6 Flow＋Canva</th><th>Gemini Notebook 影片摘要</th></tr>
+          <tr><td>起點</td><td>角色、分鏡圖，一格一格生成</td><td>上傳來源（店家資料、型錄文案），一次生成</td></tr>
+          <tr><td>畫面</td><td>吉祥物演出劇情</td><td>AI 旁白＋插圖、圖解動畫＋字幕</td></tr>
+          <tr><td>適合</td><td>拜年、品牌形象</td><td>禮盒介紹、「一分鐘看懂」說明</td></tr>
+        </table>
+        <table class="data-table">
+          <tr><th>步驟</th><th>操作（名稱以畫面為準）</th></tr>
+          <tr><td>1</td><td>開啟右欄【Gemini Notebook】→【新增筆記本】，名稱「福羊茶舖_禮盒短影音」</td></tr>
+          <tr><td>2</td><td>【新增來源】＞【複製的文字】，貼上 5-1 的型錄文案</td></tr>
+          <tr><td>3</td><td>右側【工作室】點【影片摘要】旁的鉛筆圖示 → 格式選【短片】→ 語言選中文（台灣）</td></tr>
+          <tr><td>4</td><td>提示詞欄位貼上下方引導提示詞 →【生成】→ 下載</td></tr>
+          <tr><td>5</td><td>放進 Canva 9:16 影片設計，最後加 2～3 秒片尾字卡（店名＋「本影片含 AI 生成內容」）</td></tr>
+        </table>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-card-title">📌 範例：影片摘要引導提示詞</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">複製</button>
+          </div>
+          <div class="prompt-code">依上傳來源製作適合手機直式觀看的新春短影音，主題：【福羊茶舖 3 款羊年禮盒怎麼挑】。
+開頭：「過年送禮，不知道挑哪一盒？」
+依序介紹三款禮盒：完整名稱、價格及來源支持的推薦送禮對象。
+結尾提醒：除夕至初三公休，初四起正常營業（須與來源一致）。
+視覺：【簡潔明亮插畫/溫暖質感插畫】，紅、金、米白，文字清楚。自然台灣華語、繁體中文。
+只使用來源提供的事實，不新增優惠、日期、電話、網址或未確認商品特色。</div>
+        </div>
+        <div class="tip-card warning">⚠️ 短片格式不一定每個帳號都有，請先用自己的帳號試試看；沒有時改用「說明」格式做橫式影片。生成可能需要數分鐘到 30 分鐘以上。</div>
+      </div><!-- u8-b END -->
+    </div><!-- u8 END -->
+
+
+  </div><!-- /content-area -->
+
+  <!-- ===== 右欄：工具列 ===== -->
+  <div class="tool-panel">
+    <div class="tool-section">
+      <div class="tool-section-title">課程範例下載</div>
+      <!-- 待補：課程範例（素材包、Skill 組合包）的雲端資料夾連結 -->
+      <a class="tool-btn p1-btn" href="#" target="_blank">
+        <span class="tool-name">課程範例下載</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">S1 素材準備</div>
+      <a class="tool-btn" href="https://gemini.google.com" target="_blank">
+        <span class="tool-name">Gemini</span>
+      </a>
+      <a class="tool-btn" href="https://chatgpt.com" target="_blank">
+        <span class="tool-name">ChatGPT</span>
+      </a>
+      <a class="tool-btn" href="https://zoego99.github.io/line-tools/cutimg.html" target="_blank">
+        <span class="tool-name">去背切圖工具</span>
+        <span class="tool-arrow">↗</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">S2～S4 設計與型錄</div>
+      <a class="tool-btn" href="https://www.canva.com" target="_blank">
+        <span class="tool-name">Canva</span>
+      </a>
+      <a class="tool-btn" href="https://zoego99.github.io/vizgo/index2.html" target="_blank">
+        <span class="tool-name">資訊圖 Prompt 生成器</span>
+        <span class="tool-arrow">↗</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">S5～S6 影片</div>
+      <a class="tool-btn" href="https://flow.google.com/" target="_blank">
+        <span class="tool-name">Google Flow</span>
+      </a>
+      <a class="tool-btn" href="https://aistudio.google.com/generate-speech?model=gemini-3.8-flash-tts" target="_blank">
+        <span class="tool-name">Google AI Studio（旁白）</span>
+      </a>
+      <a class="tool-btn" href="https://www.canva.com" target="_blank">
+        <span class="tool-name">Canva</span>
+      </a>
+    </div>
+
+    <div class="tool-section">
+      <div class="tool-section-title">延伸</div>
+      <a class="tool-btn" href="https://www.affinity.studio/" target="_blank">
+        <span class="tool-name">Affinity</span>
+        <span class="tool-arrow">↗</span>
+      </a>
+      <a class="tool-btn" href="https://notebooklm.google.com" target="_blank">
+        <span class="tool-name">Gemini Notebook</span>
+      </a>
+    </div>
+  </div><!-- /tool-panel -->
+
+</div><!-- /app-layout -->
+
+<script src="js/p2.js"></script>
+<script>
+  // 進頁面預設顯示第一個單元（避免因未觸發點擊事件導致中間內容區空白）
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      if (typeof showSection === 'function') { showSection('u1'); }
+      document.querySelectorAll('.sidebar .sec-group.open').forEach(function (g) { g.classList.remove('open'); });
+    } catch (e) { /* 若頁面 JS 尚未載入完成則忽略 */ }
+  });
+</script>
+</body>
+</html>
