@@ -5,7 +5,7 @@
    ============================================================ */
 
 html, body { overflow: hidden; }
-
+.nowrap{white-space: nowrap;}
 
 /* ===== 三欄版面 ===== */
 .app-layout {
@@ -533,4 +533,82 @@ html, body { overflow: hidden; }
   justify-content: center;
   text-align: center;
   /* font-size: 10px; */
+}
+/* ===================================================
+   圖片輪播 Slider（可多組；按鈕、圓點、頁數由頁面的 initSliders() 自動產生）
+   使用方式：
+   <div class="img-slider">
+     <div class="slider-track">
+       <figure class="slide"><img src="圖片網址" alt=""><figcaption>說明（可省略）</figcaption></figure>
+     </div>
+   </div>
+   寬度：加上 w90／w80／w70，例如 class="img-slider w80"
+   =================================================== */
+.img-slider {
+  width: 100%;
+  margin: 0 auto 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.img-slider.w90 { width: 90%; }
+.img-slider.w80 { width: 80%; }
+.img-slider.w70 { width: 70%; }
+.slider-viewport { position: relative; overflow: hidden; }
+.slider-track { display: flex; transition: transform 0.35s ease; }
+.slider-track .slide { flex: 0 0 100%; margin: 0; }
+.slider-track .slide img { width: 100%; display: block; }
+.slider-track .slide figcaption {
+  font-size: 0.722rem;          /* 13÷18 */
+  color: var(--text);
+  line-height: 1.6;
+  padding: 8px 14px;
+  background: var(--cream2);
+  border-top: 1px solid var(--border);
+}
+/* 左右切換按鈕 */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 1.111rem;          /* 20÷18 */
+  line-height: 1;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+  transition: background 0.15s, opacity 0.15s;
+}
+.slider-btn:hover { background: rgba(0, 0, 0, 0.7); }
+.slider-btn:disabled { opacity: 0.2; cursor: default; }
+.slider-btn.prev { left: 10px; }
+.slider-btn.next { right: 10px; }
+/* 下方圓點與頁數 */
+.slider-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  background: var(--cream2);
+}
+.slider-dot {
+  width: 9px; height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--cream3);
+  cursor: pointer;
+}
+.slider-dot.active { background: var(--indigo); }
+.slider-count {
+  margin-left: 6px;
+  font-size: 0.667rem;          /* 12÷18 */
+  color: var(--text-muted);
 }

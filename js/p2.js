@@ -356,12 +356,86 @@ function initToolPanel() {
   window.addEventListener('resize', applyFixedLayout);
 }
 
+/* ===== 圖片輪播 Slider：自動初始化頁面中所有 .img-slider（可多組） =====
+   HTML 只要寫 .img-slider > .slider-track > figure.slide（img＋可省略的 figcaption），
+   左右按鈕、圓點、頁數由這裡自動產生；只有 1 張圖時不加按鈕。樣式在 p2.css。 */
+function initSliders() {
+  document.querySelectorAll('.img-slider').forEach(sl => {
+    if (sl.dataset.ready) return;                 // 避免重複初始化
+    const track = sl.querySelector('.slider-track');
+    if (!track) return;
+    const slides = track.querySelectorAll('.slide');
+    const n = slides.length;
+    let i = 0;
+    sl.dataset.ready = '1';
+    if (n < 2) return;
+
+    // 外框：讓左右按鈕對齊圖片區
+    const vp = document.createElement('div');
+    vp.className = 'slider-viewport';
+    sl.insertBefore(vp, track);
+    vp.appendChild(track);
+
+    const makeBtn = (txt, cls, label) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slider-btn ' + cls;
+      b.textContent = txt;
+      b.setAttribute('aria-label', label);
+      vp.appendChild(b);
+      return b;
+    };
+    const prev = makeBtn('‹', 'prev', '上一張');
+    const next = makeBtn('›', 'next', '下一張');
+
+    // 下方圓點＋頁數
+    const nav = document.createElement('div');
+    nav.className = 'slider-nav';
+    const dots = [...slides].map((s, k) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'slider-dot';
+      d.setAttribute('aria-label', '第 ' + (k + 1) + ' 張');
+      d.addEventListener('click', () => go(k));
+      nav.appendChild(d);
+      return d;
+    });
+    const count = document.createElement('span');
+    count.className = 'slider-count';
+    nav.appendChild(count);
+    sl.appendChild(nav);
+
+    function go(k) {
+      i = Math.max(0, Math.min(n - 1, k));
+      track.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach((d, j) => d.classList.toggle('active', j === i));
+      count.textContent = `${i + 1} / ${n}`;
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1;
+    }
+    prev.addEventListener('click', () => go(i - 1));
+    next.addEventListener('click', () => go(i + 1));
+
+    // 手機左右滑動
+    let x0 = null;
+    vp.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    vp.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
+      x0 = null;
+    });
+    go(0);
+  });
+}
+
 /* ===== 啟動：先啟用編輯與摺疊，再顯示第一個章節 ===== */
 document.addEventListener('DOMContentLoaded', () => {
   initEditablePrompts();
   initCollapsibleSidebar();
   initToolPanel();
   initScrollSpy();
+  initSliders();
   if (!currentSec) {
     const first = document.querySelector('.content-section[id]');
     if (first) showSection(first.id);
